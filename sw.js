@@ -22,11 +22,12 @@ self.addEventListener('fetch', (event) => {
     url.hostname.includes('openstreetmap.org');
   const isLeaflet = url.hostname.includes('unpkg.com') && url.pathname.includes('leaflet');
   const isSameOrigin = url.origin === self.location.origin;
+  const isStaticAsset = isSameOrigin && url.pathname.endsWith('.js') && url.pathname.includes('master_gps_');
 
   if (!isSameOrigin && !isLeaflet && !isMapTile) return;
 
-  // Tiles & Leaflet assets: Cache-first (saves mobile data & works 100% offline!)
-  if (isMapTile || isLeaflet) {
+  // Tiles, Leaflet & hashed master_gps_*.js assets: Cache-first (saves mobile data & works 100% offline!)
+  if (isMapTile || isLeaflet || isStaticAsset) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(req, { ignoreVary: true }).then((cached) => {
