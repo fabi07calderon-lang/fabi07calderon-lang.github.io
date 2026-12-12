@@ -128,64 +128,102 @@
   .toggle-sb-btn.active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
   .toggle-sb-btn.auto-rot-on { background: #e8f0fe; color: #1967d2; border-color: #1a73e8; box-shadow: 0 0 0 1.5px rgba(26,115,232,0.28), 0 1px 5px rgba(0,0,0,0.2); }
   .gmaps-dual-cta {
-    display: flex; gap: 6px; width: 100%;
+    display: flex; gap: 6px; width: 100%; align-items: stretch;
   }
   .gmaps-quick-nav {
-    flex: 1.25; min-width: 0; border: none; border-radius: 18px; min-height: 44px; padding: 6px 10px 6px 11px;
+    flex: 1; min-width: 0; border: none; border-radius: 18px; min-height: 44px; padding: 6px 10px 6px 12px;
     background: linear-gradient(135deg, #1a73e8, #1557b0); color: #fff;
-    box-shadow: 0 3px 10px rgba(26,115,232,0.34); cursor: pointer;
+    box-shadow: 0 3px 11px rgba(26,115,232,0.38); cursor: pointer;
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
     font-family: inherit; text-align: left;
   }
   .gmaps-quick-nav.resuming {
     background: linear-gradient(135deg, #0b8043, #0f9d58);
-    box-shadow: 0 3px 10px rgba(15,157,88,0.34);
+    box-shadow: 0 3px 11px rgba(15,157,88,0.38);
   }
-  .gmaps-quick-nav:active, .gmaps-view-route-btn:active { transform: scale(0.99); }
+  .gmaps-quick-nav:active, .gmaps-app-maps-btn:active, .gmaps-view-route-btn:active { transform: scale(0.99); }
   .qnav-left { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-  .qnav-lbl { font-size: 12.2px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
-  .qnav-sub { font-size: 10px; opacity: 0.92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .qnav-lbl { font-size: 12.2px; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+  .qnav-sub { font-size: 10px; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
   .qnav-tag {
-    background: rgba(255,255,255,0.24); border-radius: 12px; padding: 4px 8px;
-    font-size: 11px; font-weight: 900; white-space: nowrap; flex-shrink: 0;
+    background: rgba(255,255,255,0.25); border-radius: 12px; padding: 4px 8px;
+    font-size: 10.6px; font-weight: 900; white-space: nowrap; flex-shrink: 0; text-transform: uppercase;
+  }
+  .gmaps-app-maps-btn {
+    flex-shrink: 0; border-radius: 18px; min-height: 44px; padding: 5px 10px;
+    background: #fff; color: #174ea6; border: 2px solid #1a73e8;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2); cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-family: inherit; font-size: 10.2px; font-weight: 900; line-height: 1.1; text-transform: uppercase;
   }
   .gmaps-view-route-btn {
-    flex: 0.9; min-width: 0; border-radius: 18px; min-height: 44px; padding: 6px 9px;
-    background: #ffffff; color: #174ea6; border: 1.5px solid #1a73e8;
-    box-shadow: 0 2px 7px rgba(0,0,0,0.18); cursor: pointer;
-    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    width: 100%; border-radius: 18px; min-height: 40px; padding: 7px 12px;
+    background: linear-gradient(135deg, #0b8043, #137333); color: #fff; border: none;
+    box-shadow: 0 3px 10px rgba(11,128,67,0.34); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
     font-family: inherit; text-align: left;
   }
-  .vroute-main { font-size: 11.8px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; line-height: 1.15; }
-  .vroute-sub { font-size: 9.8px; color: #5f6368; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; margin-top: 1px; }
+  .vroute-main { font-size: 12.5px; font-weight: 900; letter-spacing: 0.25px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vroute-sub { background: rgba(255,255,255,0.22); border-radius: 12px; padding: 3px 8px; font-size: 10px; font-weight: 800; white-space: nowrap; flex-shrink: 0; text-transform: uppercase; }
+  .near-suggest-pill {
+    display: none; width: 100%; border: 1.5px solid #0f9d58; background: #e6f4ea; color: #137333;
+    border-radius: 14px; padding: 5px 10px; font-size: 11px; font-weight: 800;
+    cursor: pointer; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+  }
+  .near-suggest-pill.show { display: block; }
   .offline-big-btn {
-    width: 100%; border-radius: 18px; min-height: 35px; padding: 6px 12px;
+    width: 100%; border-radius: 18px; min-height: 34px; padding: 5px 12px;
     background: #fff8e1; color: #7c4300; border: 1.5px solid #f9ab00;
     box-shadow: 0 2px 7px rgba(0,0,0,0.18); cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-family: inherit; font-size: 12.2px; font-weight: 800; white-space: nowrap;
+    font-family: inherit; font-size: 11.8px; font-weight: 900; text-transform: uppercase; white-space: nowrap;
   }
   .offline-big-btn:active { transform: scale(0.99); }
   .offline-big-btn.saved {
     background: #e6f4ea; color: #137333; border-color: #34a853;
   }
-  .gmaps-voice-row { display: flex; gap: 6px; width: 100%; }
+  .gmaps-voice-row { display: flex; gap: 5px; width: 100%; }
   .voice-big-btn {
-    flex: 1; min-width: 0; border-radius: 18px; min-height: 34px; padding: 5px 10px;
+    flex: 1; min-width: 0; border-radius: 18px; min-height: 33px; padding: 4px 8px;
     background: #e8f0fe; color: #1967d2; border: 1.5px solid #8ab4f8;
-    box-shadow: 0 2px 7px rgba(0,0,0,0.18); cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    font-family: inherit; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.16); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-family: inherit; font-size: 11.2px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .voice-big-btn:active, .voice-pick-btn:active { transform: scale(0.99); }
+  .voice-big-btn:active, .voice-pick-btn:active, .realizadas-top-btn:active { transform: scale(0.99); }
   .voice-big-btn.muted {
     background: #fce8e6; color: #c5221f; border-color: #f28b82;
   }
   .voice-pick-btn {
-    flex-shrink: 0; border-radius: 18px; min-height: 34px; padding: 5px 11px;
+    flex-shrink: 0; border-radius: 18px; min-height: 33px; padding: 4px 9px;
     background: #ffffff; color: #1967d2; border: 1.5px solid #8ab4f8;
-    box-shadow: 0 2px 7px rgba(0,0,0,0.16); cursor: pointer;
-    font-family: inherit; font-size: 11.4px; font-weight: 800; white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer;
+    font-family: inherit; font-size: 11px; font-weight: 800; white-space: nowrap;
+  }
+  .realizadas-top-btn {
+    flex: 1.05; min-width: 0; border-radius: 18px; min-height: 33px; padding: 4px 9px;
+    background: #e6f4ea; color: #137333; border: 1.5px solid #34a853;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.16); cursor: pointer;
+    font-family: inherit; font-size: 11.2px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .prog-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px 12px 6px; }
+  .prog-card {
+    border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px 10px; background: #fff;
+  }
+  .prog-card.ok { background: #e6f4ea; border-color: #81c995; }
+  .prog-card.pend { background: #fff8e1; border-color: #fdd663; }
+  .prog-card-lbl { font-size: 10px; font-weight: 800; color: #5f6368; text-transform: uppercase; }
+  .prog-card-val { font-size: 16px; font-weight: 900; color: #202124; margin-top: 2px; }
+  .prog-card.ok .prog-card-val { color: #137333; }
+  .prog-card.pend .prog-card-val { color: #b06000; }
+  .prog-card-sub { font-size: 10.5px; color: #3c4043; margin-top: 2px; font-weight: 600; }
+  .prog-tabs { display: flex; gap: 6px; padding: 6px 12px; border-bottom: 1px solid #e8eaed; background: #f8f9fa; flex-wrap: wrap; }
+  .prog-tab { border: 1px solid #dadce0; background: #fff; color: #3c4043; border-radius: 16px; padding: 5px 10px; font-size: 11.2px; font-weight: 800; cursor: pointer; }
+  .prog-tab.active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
+  .prog-tab.ok.active { background: #0f9d58; border-color: #0f9d58; }
+  .dist-near-tag {
+    display: inline-block; background: #e6f4ea; color: #137333; border: 1px solid #81c995;
+    border-radius: 10px; padding: 1px 6px; font-size: 9.8px; font-weight: 800; margin-left: 4px;
   }
   .voice-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .v-preset-btn {
@@ -213,7 +251,7 @@
   .guide-item.ok { border-left-color: #0f9d58; background: #f3fbf6; }
   .guide-item b { color: #174ea6; display: block; margin-bottom: 2px; font-size: 12.4px; }
   .guide-item.ok b { color: #137333; }
-  .leaflet-top.leaflet-right { top: 226px !important; }
+  .leaflet-top.leaflet-right { top: 266px !important; }
   .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 112px !important; }
   .map-wrap.is-general-map .leaflet-top.leaflet-right { top: 138px !important; }
 
@@ -460,6 +498,8 @@
   .gmaps-top-wrap.navigating .gmaps-search-pill,
   .gmaps-top-wrap.navigating .gmaps-dual-cta,
   .gmaps-top-wrap.navigating .gmaps-quick-nav,
+  .gmaps-top-wrap.navigating .gmaps-view-route-btn,
+  .gmaps-top-wrap.navigating .near-suggest-pill,
   .gmaps-top-wrap.navigating .offline-big-btn,
   .gmaps-top-wrap.navigating .gmaps-voice-row,
   .gmaps-top-wrap.navigating .voice-big-btn { display: none; }
@@ -1558,6 +1598,10 @@ function initMobileSheet(cfg) {
     const hc = histClass(nextOrder);
     const nom = nextOrder.nombre ? (' · ' + nextOrder.nombre) : '';
     const tipoShort = (nextOrder.tipo_tdc || '').toUpperCase().includes('RECONEX') ? 'Reconexión' : 'Corte';
+    const userLL = cfg.getUserLatLng ? cfg.getUserLatLng() : null;
+    const distTag = (userLL && typeof haversineMeters === 'function')
+      ? `<span class="dist-near-tag">📍 Más cercano: ${formatDist(haversineMeters(userLL[0], userLL[1], nextOrder.disp_lat, nextOrder.disp_lon))}</span>`
+      : '';
     const navQuickBtn = cfg.onNavigateOrder
       ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ Iniciar</button>`
       : '';
@@ -1565,7 +1609,7 @@ function initMobileSheet(cfg) {
       <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})"><div class="gms-handle-pill"></div></div>
       <div class="gms-peek-box">
         <div class="gms-peek-r1" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" style="cursor:pointer">
-          <div class="gms-peek-title">#${nextOrder.paso} · ${escHtml(nextOrder.cliente)}${escHtml(nom)}</div>
+          <div class="gms-peek-title">#${nextOrder.paso} · ${escHtml(nextOrder.cliente)}${escHtml(nom)}${distTag}</div>
           <div class="gms-peek-deuda">${fmtCop(nextOrder.deuda)}</div>
         </div>
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" style="cursor:pointer">
@@ -1675,27 +1719,38 @@ function initMobileSheet(cfg) {
     const nAlerts = cfg.orders.filter(o => !!o.is_alert).length;
     const trailInfo = cfg.getTrailInfo ? cfg.getTrailInfo() : null;
     const trailTxt = trailInfo ? ` · 👣 ${trailInfo.km.toFixed(1)} km (${trailInfo.count} pts)` : '';
+    const userLL = cfg.getUserLatLng ? cfg.getUserLatLng() : null;
+    const distOf = (o) => (userLL && typeof haversineMeters === 'function')
+      ? haversineMeters(userLL[0], userLL[1], o.disp_lat, o.disp_lon)
+      : null;
 
-    const items = cfg.orders.filter(o => {
+    let items = cfg.orders.filter(o => {
       const done = isDoneVal(doneMap[o.paso]);
-      if (listFilter === 'pending') return !done;
+      if (listFilter === 'pending' || listFilter === 'nearest') return !done;
       if (listFilter === 'visited') return done;
       if (listFilter === 'alert') return !!o.is_alert;
       return true;
     });
-    const cardsHtml = items.map(o => {
+    if (listFilter === 'nearest' && userLL) {
+      items = items.slice().sort((a, b) => (distOf(a) ?? 1e9) - (distOf(b) ?? 1e9));
+    }
+    const cardsHtml = items.map((o, idxOrd) => {
       const dv = doneMap[o.paso];
       const isDone = isDoneVal(dv);
       const dAt = doneTimeOf(dv);
+      const dM = !isDone ? distOf(o) : null;
+      const distBadge = (dM !== null && isFinite(dM))
+        ? `<span class="dist-near-tag">${listFilter === 'nearest' && idxOrd === 0 ? '⭐ ' : '📍 '}${formatDist(dM)}</span>`
+        : '';
       const hc = histClass(o);
       const bCol = (o.desenrutada || o.extreme_outlier) ? '#f9a825' : (o.is_recox ? '#188038' : o.color);
       return `
         <div class="stop-card ${isDone ? 'done' : ''} ${(o.desenrutada || o.extreme_outlier) ? 'warn' : ''}" style="border-left-color:${bCol}" onclick="window._gmsCtrl.pickFromSheet('${escHtml(o.id_cuadrilla)}', ${o.paso})">
           <div class="stop-top">
-            <div style="display:flex;align-items:center;gap:6px;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <input type="checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation(); window._gmsCtrl.markOrder(${o.paso}, this.checked)"/>
               <span class="stop-num ${o.is_recox ? 'recox' : ((o.desenrutada || o.extreme_outlier) ? 'warn' : '')}" style="${(!o.is_recox && !o.desenrutada && !o.extreme_outlier) ? 'background:'+o.color : ''}">Paso #${o.paso} · ${escHtml(o.tipo_tdc)}</span>
-              ${isDone ? `<span style="font-size:10px;font-weight:800;color:#137333">✓ ${escHtml(dAt || 'OK')}</span>` : ''}
+              ${isDone ? `<span style="font-size:10px;font-weight:800;color:#137333">✓ ${escHtml(dAt || 'OK')}</span>` : distBadge}
             </div>
             <span class="stop-deuda">${fmtCop(o.deuda)}</span>
           </div>
@@ -1719,12 +1774,13 @@ function initMobileSheet(cfg) {
         </div>
       </div>
       <div class="gms-list-summary">
-        <span>✅ ${nVisited} visitadas · ⏳ ${nPending} pend.${trailTxt}</span>
+        <span>✅ ${nVisited} realizadas · ⏳ ${nPending} pend.${trailTxt}</span>
       </div>
       <div class="gms-list-filters">
         <button class="gms-f-chip ${listFilter === 'all' ? 'active' : ''}" onclick="window._gmsCtrl.setListFilter('all')">Todas (${cfg.orders.length})</button>
+        <button class="gms-f-chip ${listFilter === 'nearest' ? 'active' : ''}" onclick="window._gmsCtrl.setListFilter('nearest')">📍 Más cercanos (${nPending})</button>
         <button class="gms-f-chip ${listFilter === 'pending' ? 'active' : ''}" onclick="window._gmsCtrl.setListFilter('pending')">Pendientes (${nPending})</button>
-        <button class="gms-f-chip ${listFilter === 'visited' ? 'active' : ''}" onclick="window._gmsCtrl.setListFilter('visited')">✓ Visitadas (${nVisited})</button>
+        <button class="gms-f-chip ${listFilter === 'visited' ? 'active' : ''}" onclick="window._gmsCtrl.setListFilter('visited')">✅ Realizadas / Ejecutadas (${nVisited})</button>
         <button class="gms-f-chip ${listFilter === 'alert' ? 'active' : ''}" onclick="window._gmsCtrl.setListFilter('alert')">Alertas (${nAlerts})</button>
       </div>
       <div class="gms-body-scroll">${cardsHtml}</div>`;
@@ -1797,7 +1853,9 @@ function initMobileSheet(cfg) {
     refreshPeek() {
       if (!cfg.allowDone || mode !== 'peek') return;
       const doneMap = cfg.getDoneMap ? cfg.getDoneMap() : {};
-      const next = cfg.orders.find(o => !isDoneVal(doneMap[o.paso])) || null;
+      let next = null;
+      if (cfg.getNearestPending) next = cfg.getNearestPending();
+      if (!next) next = cfg.orders.find(o => !isDoneVal(doneMap[o.paso])) || null;
       renderPeek(next, cfg.orders, doneMap);
     },
     syncIfDetailOrList() {
