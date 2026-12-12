@@ -77,13 +77,13 @@
   .map-wrap { flex: 1; position: relative; height: 100%; }
   #map { width: 100%; height: 100%; }
   .gmaps-top-wrap {
-    position: absolute; top: 10px; left: 10px; right: 10px; max-width: 560px;
-    z-index: 950; display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    position: absolute; top: 8px; left: 10px; right: 10px; max-width: 560px;
+    z-index: 950; display: flex; flex-direction: column; gap: 5px; pointer-events: none;
   }
   .gmaps-top-wrap > * { pointer-events: auto; }
   .gmaps-search-pill {
     display: flex; align-items: center; gap: 4px; background: #fff;
-    border-radius: 24px; height: 42px; padding: 0 8px 0 6px;
+    border-radius: 22px; height: 39px; padding: 0 8px 0 6px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.24); border: 1px solid rgba(60,64,67,0.12);
   }
   .gmaps-menu-btn {
@@ -131,52 +131,67 @@
     display: flex; gap: 6px; width: 100%; align-items: stretch;
   }
   .gmaps-quick-nav {
-    flex: 1; min-width: 0; border: none; border-radius: 18px; min-height: 44px; padding: 6px 10px 6px 12px;
+    flex: 0.98; min-width: 0; border: none; border-radius: 16px; min-height: 44px; padding: 5px 8px 5px 10px;
     background: linear-gradient(135deg, #1a73e8, #1557b0); color: #fff;
-    box-shadow: 0 3px 11px rgba(26,115,232,0.38); cursor: pointer;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    box-shadow: 0 3px 10px rgba(26,115,232,0.36); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 5px;
     font-family: inherit; text-align: left;
   }
   .gmaps-quick-nav.resuming {
     background: linear-gradient(135deg, #0b8043, #0f9d58);
-    box-shadow: 0 3px 11px rgba(15,157,88,0.38);
+    box-shadow: 0 3px 10px rgba(15,157,88,0.36);
   }
-  .gmaps-quick-nav:active, .gmaps-app-maps-btn:active, .gmaps-view-route-btn:active { transform: scale(0.99); }
+  .gmaps-quick-nav:active, .gmaps-app-maps-btn:active, .gmaps-view-route-btn:active, .top-more-btn:active { transform: scale(0.99); }
   .qnav-left { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-  .qnav-lbl { font-size: 12.2px; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
-  .qnav-sub { font-size: 10px; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .qnav-lbl { font-size: 11px; font-weight: 900; letter-spacing: 0.1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+  .qnav-sub { font-size: 9.6px; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
   .qnav-tag {
-    background: rgba(255,255,255,0.25); border-radius: 12px; padding: 4px 8px;
-    font-size: 10.6px; font-weight: 900; white-space: nowrap; flex-shrink: 0; text-transform: uppercase;
+    background: rgba(255,255,255,0.24); border-radius: 10px; padding: 3px 6px;
+    font-size: 9.8px; font-weight: 900; white-space: nowrap; flex-shrink: 0; text-transform: uppercase;
   }
   .gmaps-app-maps-btn {
-    flex-shrink: 0; border-radius: 18px; min-height: 44px; padding: 5px 10px;
-    background: #fff; color: #174ea6; border: 2px solid #1a73e8;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2); cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: inherit; font-size: 10.2px; font-weight: 900; line-height: 1.1; text-transform: uppercase;
-  }
-  .gmaps-view-route-btn {
-    width: 100%; border-radius: 18px; min-height: 40px; padding: 7px 12px;
-    background: linear-gradient(135deg, #0b8043, #137333); color: #fff; border: none;
-    box-shadow: 0 3px 10px rgba(11,128,67,0.34); cursor: pointer;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex: 1.08; min-width: 0; border-radius: 16px; min-height: 44px; padding: 5px 9px;
+    background: linear-gradient(135deg, #ffffff, #f0f6ff); color: #174ea6; border: 2px solid #1a73e8;
+    box-shadow: 0 3px 10px rgba(26,115,232,0.22); cursor: pointer;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
     font-family: inherit; text-align: left;
   }
-  .vroute-main { font-size: 12.5px; font-weight: 900; letter-spacing: 0.25px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .vroute-sub { background: rgba(255,255,255,0.22); border-radius: 12px; padding: 3px 8px; font-size: 10px; font-weight: 800; white-space: nowrap; flex-shrink: 0; text-transform: uppercase; }
+  .gapp-lbl { font-size: 10.7px; font-weight: 900; color: #174ea6; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; line-height: 1.15; }
+  .gapp-sub { font-size: 9.4px; font-weight: 700; color: #0b8043; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; margin-top: 1px; }
+  .gmaps-compact-strip {
+    display: flex; gap: 5px; width: 100%; align-items: stretch;
+  }
+  .gmaps-view-route-btn {
+    flex: 0.95; min-width: 0; border-radius: 16px; min-height: 33px; padding: 4px 8px;
+    background: linear-gradient(135deg, #0b8043, #137333); color: #fff; border: none;
+    box-shadow: 0 2px 8px rgba(11,128,67,0.3); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-family: inherit; text-align: center;
+  }
+  .vroute-main { font-size: 10.6px; font-weight: 900; letter-spacing: 0.1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vroute-sub { display: none; }
+  .top-more-btn {
+    flex: 0.65; min-width: 0; border-radius: 16px; min-height: 33px; padding: 4px 7px;
+    background: rgba(255,255,255,0.96); color: #3c4043; border: 1.5px solid #dadce0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer;
+    font-family: inherit; font-size: 10.4px; font-weight: 900; text-transform: uppercase; white-space: nowrap;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .top-more-btn.open { background: #e8f0fe; color: #1967d2; border-color: #1a73e8; }
+  .top-more-drawer { display: none; flex-direction: column; gap: 5px; width: 100%; }
+  .gmaps-top-wrap.tools-open .top-more-drawer { display: flex; }
   .near-suggest-pill {
     display: none; width: 100%; border: 1.5px solid #0f9d58; background: #e6f4ea; color: #137333;
-    border-radius: 14px; padding: 5px 10px; font-size: 11px; font-weight: 800;
+    border-radius: 14px; padding: 4px 8px; font-size: 10.4px; font-weight: 800;
     cursor: pointer; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.16);
   }
   .near-suggest-pill.show { display: block; }
   .offline-big-btn {
-    width: 100%; border-radius: 18px; min-height: 34px; padding: 5px 12px;
+    width: 100%; border-radius: 16px; min-height: 32px; padding: 4px 10px;
     background: #fff8e1; color: #7c4300; border: 1.5px solid #f9ab00;
     box-shadow: 0 2px 7px rgba(0,0,0,0.18); cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-family: inherit; font-size: 11.8px; font-weight: 900; text-transform: uppercase; white-space: nowrap;
+    font-family: inherit; font-size: 11px; font-weight: 900; text-transform: uppercase; white-space: nowrap;
   }
   .offline-big-btn:active { transform: scale(0.99); }
   .offline-big-btn.saved {
@@ -184,11 +199,11 @@
   }
   .gmaps-voice-row { display: flex; gap: 5px; width: 100%; }
   .voice-big-btn {
-    flex: 1; min-width: 0; border-radius: 18px; min-height: 33px; padding: 4px 8px;
+    flex: 1; min-width: 0; border-radius: 16px; min-height: 32px; padding: 4px 8px;
     background: #e8f0fe; color: #1967d2; border: 1.5px solid #8ab4f8;
     box-shadow: 0 2px 6px rgba(0,0,0,0.16); cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 4px;
-    font-family: inherit; font-size: 11.2px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: inherit; font-size: 10.8px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .voice-big-btn:active, .voice-pick-btn:active, .realizadas-top-btn:active { transform: scale(0.99); }
   .voice-big-btn.muted {
@@ -201,10 +216,10 @@
     font-family: inherit; font-size: 11px; font-weight: 800; white-space: nowrap;
   }
   .realizadas-top-btn {
-    flex: 1.05; min-width: 0; border-radius: 18px; min-height: 33px; padding: 4px 9px;
+    flex: 1.18; min-width: 0; border-radius: 16px; min-height: 33px; padding: 4px 7px;
     background: #e6f4ea; color: #137333; border: 1.5px solid #34a853;
     box-shadow: 0 2px 6px rgba(0,0,0,0.16); cursor: pointer;
-    font-family: inherit; font-size: 11.2px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: inherit; font-size: 10.3px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .prog-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px 12px 6px; }
   .prog-card {
@@ -218,9 +233,64 @@
   .prog-card.pend .prog-card-val { color: #b06000; }
   .prog-card-sub { font-size: 10.5px; color: #3c4043; margin-top: 2px; font-weight: 600; }
   .prog-tabs { display: flex; gap: 6px; padding: 6px 12px; border-bottom: 1px solid #e8eaed; background: #f8f9fa; flex-wrap: wrap; }
-  .prog-tab { border: 1px solid #dadce0; background: #fff; color: #3c4043; border-radius: 16px; padding: 5px 10px; font-size: 11.2px; font-weight: 800; cursor: pointer; }
+  .prog-tab { border: 1px solid #dadce0; background: #fff; color: #3c4043; border-radius: 14px; padding: 3px 9px; font-size: 10.8px; font-weight: 800; cursor: pointer; }
   .prog-tab.active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
   .prog-tab.ok.active { background: #0f9d58; border-color: #0f9d58; }
+  .compact-mark-modal { max-width: 430px !important; max-height: 82vh !important; border-radius: 10px; }
+  .prog-mini-hdr { padding: 8px 11px !important; }
+  .prog-mini-hdr h2 { font-size: 13.5px !important; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prog-mini-bar { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 5px 10px; background: #f8f9fa; border-bottom: 1px solid #e0e0e0; flex-wrap: wrap; font-size: 10.8px; }
+  .prog-pill-grp { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .prog-pill { border-radius: 10px; padding: 2px 7px; font-weight: 800; line-height: 1.3; }
+  .prog-pill.ok { background: #e6f4ea; color: #137333; border: 1px solid #81c995; }
+  .prog-pill.pend { background: #fff8e1; color: #b06000; border: 1px solid #fdd663; }
+  .prog-save-badge { font-size: 10.2px; font-weight: 800; padding: 2px 7px; border-radius: 10px; background: #e8f0fe; color: #1967d2; }
+  .prog-save-badge.dirty { background: #fef7e0; color: #b06000; border: 1px solid #f9ab00; }
+  .prog-save-badge.saved { background: #e6f4ea; color: #137333; border: 1px solid #81c995; }
+  .prog-filter-row { display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-bottom: 1px solid #e8eaed; background: #fff; flex-wrap: wrap; }
+  .prog-search-wrap { padding: 5px 10px; background: #fff; border-bottom: 1px solid #e0e0e0; }
+  .prog-search-inp { width: 100%; border: 1px solid #dadce0; border-radius: 6px; padding: 4px 8px; font-size: 11.5px; background: #f8f9fa; outline: none; font-family: inherit; }
+  .prog-search-inp:focus { border-color: #1a73e8; background: #fff; }
+  .mark-list-body { padding: 6px 8px !important; background: #f1f3f4; }
+  .mark-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #fff; border: 1px solid #e0e3e7; border-left: 3.5px solid #1a73e8;
+    border-radius: 7px; padding: 5px 8px; margin-bottom: 4px;
+  }
+  .mark-row.done { background: #edf7f0; border-color: #a8dab5; border-left-color: #0f9d58 !important; }
+  .mark-row-left { flex: 1; min-width: 0; cursor: pointer; }
+  .mark-row-top { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .mark-step { font-size: 10.2px; font-weight: 900; color: #fff; border-radius: 4px; padding: 1px 6px; line-height: 1.3; flex-shrink: 0; }
+  .mark-status { font-size: 10px; font-weight: 800; border-radius: 10px; padding: 1px 6px; line-height: 1.3; }
+  .mark-status.ok { background: #ceead6; color: #0d652d; }
+  .mark-status.pend { background: #fef7e0; color: #a15500; border: 1px solid #fde293; }
+  .mark-addr {
+    font-size: 11.4px; font-weight: 700; color: #202124; margin-top: 2px; line-height: 1.24;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .mark-row-acts { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .mark-btn {
+    border: 1px solid transparent; border-radius: 6px; padding: 5px 8px;
+    font-size: 10.6px; font-weight: 800; cursor: pointer; white-space: nowrap; font-family: inherit;
+  }
+  .mark-btn.do { background: #e6f4ea; color: #137333; border-color: #34a853; }
+  .mark-btn.undo { background: #fff3e0; color: #b06000; border-color: #f9ab00; }
+  .mark-btn:active { transform: scale(0.98); }
+  .prog-footer {
+    display: flex; align-items: center; gap: 6px; padding: 7px 10px;
+    background: #fff; border-top: 1px solid #dadce0; flex-shrink: 0;
+  }
+  .prog-save-btn {
+    flex: 1; background: #0f9d58; color: #fff; border: none; border-radius: 7px;
+    padding: 7px 10px; font-size: 11.8px; font-weight: 900; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 0.2px; font-family: inherit;
+  }
+  .prog-save-btn.dirty { background: #e37400; box-shadow: 0 2px 7px rgba(227,116,0,0.32); }
+  .prog-save-btn.saved { background: #137333; }
+  .prog-sec-btn {
+    border: 1px solid #dadce0; background: #f8f9fa; color: #3c4043; border-radius: 7px;
+    padding: 7px 8px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; font-family: inherit;
+  }
   .dist-near-tag {
     display: inline-block; background: #e6f4ea; color: #137333; border: 1px solid #81c995;
     border-radius: 10px; padding: 1px 6px; font-size: 9.8px; font-weight: 800; margin-left: 4px;
@@ -234,25 +304,57 @@
   .guide-item.ok { border-left-color: #0f9d58; background: #f3fbf6; }
   .guide-item b { color: #174ea6; display: block; margin-bottom: 2px; font-size: 12.4px; }
   .guide-item.ok b { color: #137333; }
+  .gmaps-top-wrap.panoramic .gmaps-search-pill,
+  .gmaps-top-wrap.panoramic .gmaps-dual-cta,
+  .gmaps-top-wrap.panoramic .gmaps-compact-strip,
+  .gmaps-top-wrap.panoramic .near-suggest-pill,
+  .gmaps-top-wrap.panoramic .gmaps-view-route-btn,
+  .gmaps-top-wrap.panoramic .offline-big-btn,
+  .gmaps-top-wrap.panoramic .gmaps-voice-row { display: none; }
+  .gmaps-top-wrap.panoramic .top-more-drawer { display: flex; }
+  .panoramic-bar {
+    display: none; background: linear-gradient(135deg, #0b8043, #137333); color: #fff;
+    border-radius: 16px; padding: 8px 10px; box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+    align-items: center; justify-content: space-between; gap: 7px;
+  }
+  .gmaps-top-wrap.panoramic .panoramic-bar { display: flex; }
+  .pan-info { min-width: 0; flex: 1; }
+  .pan-title { font-size: 12.2px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pan-sub { font-size: 10.4px; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .pan-acts { display: flex; gap: 5px; flex-shrink: 0; }
+  .pan-btn {
+    border: none; border-radius: 13px; padding: 6px 9px; font-size: 11px; font-weight: 900;
+    cursor: pointer; white-space: nowrap; text-transform: uppercase;
+  }
+  .pan-btn.nav { background: #1a73e8; color: #fff; }
+  .pan-btn.back { background: rgba(255,255,255,0.24); color: #fff; }
+  .map-wrap.is-panoramic .leaflet-top.leaflet-right { top: 104px !important; }
   .nav-quick-strip {
-    display: none; gap: 6px; width: 100%;
+    display: none; gap: 5px; width: 100%;
   }
   .gmaps-top-wrap.navigating .nav-quick-strip { display: flex; }
   .nav-done-btn {
-    flex: 1.15; min-width: 0; border-radius: 16px; min-height: 36px; padding: 5px 10px;
+    flex: 1.05; min-width: 0; border-radius: 16px; min-height: 34px; padding: 4px 8px;
     background: linear-gradient(135deg, #0f9d58, #0b8043); color: #fff; border: none;
     box-shadow: 0 3px 10px rgba(15,157,88,0.34); cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 4px;
-    font-family: inherit; font-size: 11.4px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    font-family: inherit; font-size: 10.6px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .nav-gmaps-btn {
+    flex: 1.08; min-width: 0; border-radius: 16px; min-height: 34px; padding: 4px 8px;
+    background: #fff; color: #174ea6; border: 2px solid #1a73e8;
+    box-shadow: 0 3px 10px rgba(26,115,232,0.24); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    font-family: inherit; font-size: 10.6px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .nav-day-route-btn {
-    flex: 0.9; min-width: 0; border-radius: 16px; min-height: 36px; padding: 5px 9px;
+    flex: 0.85; min-width: 0; border-radius: 16px; min-height: 34px; padding: 4px 8px;
     background: rgba(255,255,255,0.97); color: #0b8043; border: 2px solid #0f9d58;
     box-shadow: 0 3px 10px rgba(0,0,0,0.22); cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 4px;
-    font-family: inherit; font-size: 11.2px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    font-family: inherit; font-size: 10.4px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .nav-done-btn:active, .nav-day-route-btn:active, .gms-day-route-btn:active, .gms-peek-done-big:active { transform: scale(0.99); }
+  .nav-done-btn:active, .nav-gmaps-btn:active, .nav-day-route-btn:active, .gms-day-route-btn:active, .gms-peek-done-big:active { transform: scale(0.99); }
   .gms-day-route-bar { padding: 0 12px 6px; flex-shrink: 0; background: #fff; }
   .gms-day-route-btn {
     width: 100%; border-radius: 14px; min-height: 34px; padding: 6px 10px;
@@ -272,9 +374,10 @@
     border: 1.5px solid #0f9d58; background: #e6f4ea; color: #137333;
     border-radius: 12px; padding: 3px 9px; font-size: 10.6px; font-weight: 900; cursor: pointer;
   }
-  .list-mark-btn.done { background: #5f6368; color: #fff; border-color: #5f6368; }
-  .leaflet-top.leaflet-right { top: 266px !important; }
-  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 162px !important; }
+  .list-mark-btn.done { background: #fff3e0; color: #b06000; border-color: #f9ab00; }
+  .leaflet-top.leaflet-right { top: 136px !important; }
+  .map-wrap.top-tools-open .leaflet-top.leaflet-right { top: 248px !important; }
+  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 152px !important; }
   .map-wrap.is-general-map .leaflet-top.leaflet-right { top: 138px !important; }
 
   /* Google Maps Bottom Place Sheet (Mobile <= 720px) */
@@ -537,12 +640,14 @@
   }
   .gmaps-top-wrap.navigating .gmaps-search-pill,
   .gmaps-top-wrap.navigating .gmaps-dual-cta,
+  .gmaps-top-wrap.navigating .gmaps-compact-strip,
   .gmaps-top-wrap.navigating .gmaps-quick-nav,
   .gmaps-top-wrap.navigating .gmaps-view-route-btn,
   .gmaps-top-wrap.navigating .near-suggest-pill,
   .gmaps-top-wrap.navigating .offline-big-btn,
   .gmaps-top-wrap.navigating .gmaps-voice-row,
   .gmaps-top-wrap.navigating .voice-big-btn { display: none; }
+  .gmaps-top-wrap.navigating .top-more-drawer { display: flex; }
   .gmaps-nav-hud {
     display: none; background: linear-gradient(135deg, #0b8043, #0f9d58); color: #fff; border-radius: 18px;
     padding: 8px 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.32);
@@ -1666,10 +1771,10 @@ function initMobileSheet(cfg) {
     const titlePrefix = isPaused ? '⏸️ Guardada' : '🧭 En ruta';
     const titleCol = isPaused ? '#1967d2' : '#0f9d58';
     const subHint = isPaused
-      ? 'No se perdió · Toca ▶ Retomar para seguir'
+      ? 'Guardado · Toca ▶ Retomar o 🗺️ Maps (Atrás vuelve aquí)'
       : 'Toca ⌖ para centrar · Atrás no pierde la ruta';
     const midBtn = isPaused
-      ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${navO.paso})" title="Retomar navegación en curso">▶ Retomar</button>`
+      ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${navO.paso})" title="Retomar navegación en curso">▶ Retomar</button><button class="gms-mini-pill" style="border-color:#1a73e8;color:#174ea6" onclick="openTargetInGoogleMapsApp(${navO.paso})" title="Prefiero navegar en Google Maps">🗺️ Maps</button>`
       : `<button class="gms-mini-pill" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview()" title="Ver recorrido y punto de destino">🎯 Ver destino</button><button class="gms-mini-pill" onclick="window._gmsCtrl.openOrder(${navO.paso})" title="Ver ficha completa">Ficha</button>`;
     const exitBtn = isPaused
       ? `<button class="gms-mini-pill" onclick="if(typeof clearSavedNavigation==='function')clearSavedNavigation()" title="Quitar navegación guardada">✕</button>`
@@ -1712,11 +1817,12 @@ function initMobileSheet(cfg) {
           <div class="gms-peek-r1">
             <div class="gms-peek-title" style="color:#137333">✅ ¡Ruta completada! (${nDone}/${tot} visitadas)</div>
             <div class="gms-peek-btns">
+              ${cfg.allowDone ? '<button class="gms-mini-pill ok" onclick="openProgressModal()">✅ Marcar ruta</button>' : ''}
               <button class="gms-mini-pill" onclick="window._gmsCtrl.expandList()">📋 Lista</button>
               <button class="gms-mini-pill primary" onclick="if(window._gmsCtrl)window._gmsCtrl.triggerFullRoute()">🛣️ Ruta</button>
             </div>
           </div>
-          <div class="gms-peek-r2">Todas las órdenes visitadas. Toca <b>🛣️ Ruta</b> para ver recorrido y pines, o <b>📋 Lista</b> para revisar horarios.</div>
+          <div class="gms-peek-r2">Todas las órdenes visitadas. Toca <b>✅ Marcar ruta</b> para desmarcar o guardar, o <b>🛣️ Ruta</b> para ver el recorrido.</div>
         </div>`;
       requestAnimationFrame(syncFabsToSheet);
       return;
@@ -1730,6 +1836,7 @@ function initMobileSheet(cfg) {
     const distTag = (userLL && typeof haversineMeters === 'function')
       ? `<span class="dist-near-tag">📍 Más cercano: ${formatDist(haversineMeters(userLL[0], userLL[1], nextOrder.disp_lat, nextOrder.disp_lon))}</span>`
       : '';
+    const isPeekDone = !!(doneMap && isDoneVal(doneMap[nextOrder.paso]));
     const navQuickBtn = cfg.onNavigateOrder
       ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ Iniciar</button>`
       : '';
@@ -1747,10 +1854,11 @@ function initMobileSheet(cfg) {
           <div class="gms-peek-hist ${hc}">Vis Ant: ${escHtml(nextOrder.visita_anterior)}</div>
           <div class="gms-peek-btns">
             <button class="gms-mini-pill" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" title="Ver toda la ficha">▲ Info</button>
+            ${cfg.allowDone ? `<button class="gms-mini-pill" style="border-color:#1a73e8;color:#174ea6" onclick="openTargetInGoogleMapsApp(${nextOrder.paso})" title="Prefiero navegar en Google Maps">🗺️ Maps</button>` : ''}
             ${navQuickBtn}
           </div>
         </div>
-        ${cfg.allowDone ? `<button type="button" class="gms-peek-done-big" id="btnPeekDone" onclick="window._gmsCtrl.markOrder(${nextOrder.paso}, true)">✅ MARCAR EJECUTADA / REALIZADA (#${nextOrder.paso})</button>` : ''}
+        ${cfg.allowDone ? `<button type="button" class="gms-peek-done-big" id="btnPeekDone" style="${isPeekDone ? 'background:#e37400' : ''}" onclick="window._gmsCtrl.markOrder(${nextOrder.paso}, ${!isPeekDone})">${isPeekDone ? '↩ DESMARCAR REALIZADA' : '✅ MARCAR EJECUTADA / REALIZADA'} (#${nextOrder.paso})</button>` : ''}
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
   };
@@ -1805,7 +1913,7 @@ function initMobileSheet(cfg) {
       <div class="gms-actions-row">
         ${navPill}
         ${donePill}
-        <a class="gms-act-pill ${navPill ? '' : 'nav'}" href="${o.gps_url}" target="_blank" rel="noopener">${st.mapsBtnLabel}</a>
+        <a class="gms-act-pill ${navPill ? '' : 'nav'}" href="${o.gps_url}" target="_blank" rel="noopener" onclick="if(typeof openTargetInGoogleMapsApp==='function'){event.preventDefault();openTargetInGoogleMapsApp(${o.paso});}">${st.mapsBtnLabel}</a>
         ${st.svUrl ? `<a class="gms-act-pill" href="${st.svUrl}" target="_blank" rel="noopener">👁️ View</a>` : ''}
         ${listPill}
         <button class="gms-act-pill sec" onclick="openDataTable()">📊 Tabla</button>
@@ -1886,7 +1994,7 @@ function initMobileSheet(cfg) {
               ${isDone ? `<span style="font-size:10px;font-weight:800;color:#137333">✓ ${escHtml(dAt || 'OK')}</span>` : distBadge}
             </div>
             <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
-              ${cfg.allowDone ? `<button type="button" class="list-mark-btn ${isDone ? 'done' : ''}" onclick="event.stopPropagation(); window._gmsCtrl.markOrder(${o.paso}, ${!isDone})">${isDone ? '✓ Realizada' : '✅ Marcar'}</button>` : ''}
+              ${cfg.allowDone ? `<button type="button" class="list-mark-btn ${isDone ? 'done' : ''}" onclick="event.stopPropagation(); window._gmsCtrl.markOrder(${o.paso}, ${!isDone})">${isDone ? '↩ Desmarcar' : '✅ Marcar'}</button>` : ''}
               <span class="stop-deuda">${fmtCop(o.deuda)}</span>
             </div>
           </div>
@@ -1904,6 +2012,7 @@ function initMobileSheet(cfg) {
           <div class="gms-titular-big" style="color:#202124">📋 Ruta y Visitas (${items.length}/${cfg.orders.length})</div>
         </div>
         <div class="gms-head-nav">
+          ${cfg.allowDone ? '<button class="gms-mini-pill ok" onclick="openProgressModal()">💾 Marcar / Guardar</button>' : ''}
           <button class="gms-mini-pill" onclick="window._gmsCtrl.triggerFullRoute()">🛣️ Ver mapa</button>
           <button class="gms-mini-pill primary" onclick="openDataTable()">📊 Tabla</button>
           <button class="gms-icon-btn" onclick="${collapseAction}" title="Cerrar lista">✕</button>
@@ -3170,8 +3279,11 @@ function focusCuadrilla(cid) {
   if (use.length) map.fitBounds(L.latLngBounds(use.map(o => [o.lat, o.lon])), { padding: [45, 45], maxZoom: 16 });
 }
 function fitVisible() {
+  if (typeof map.setBearing === 'function') map.setBearing(0);
   const pts = []; Object.values(layerGroups).forEach(b => { if (b.visible) b.orderList.filter(o => o.gps_veridico && !o.gps_excluida_ruta && !o.extreme_outlier).forEach(o => pts.push([o.lat, o.lon])); });
-  if (pts.length) map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [24, 102], paddingBottomRight: [24, 30] });
+  const topEl = document.querySelector('.gmaps-top-wrap');
+  const topPad = (topEl ? topEl.offsetHeight : 96) + 18;
+  if (pts.length) map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [24, topPad], paddingBottomRight: [24, 36] });
 }
 window._lastGeneralMatches = [];
 function applyFilters() {

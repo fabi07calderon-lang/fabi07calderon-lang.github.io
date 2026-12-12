@@ -77,13 +77,13 @@
   .map-wrap { flex: 1; position: relative; height: 100%; }
   #map { width: 100%; height: 100%; }
   .gmaps-top-wrap {
-    position: absolute; top: 10px; left: 10px; right: 10px; max-width: 560px;
-    z-index: 950; display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    position: absolute; top: 8px; left: 10px; right: 10px; max-width: 560px;
+    z-index: 950; display: flex; flex-direction: column; gap: 5px; pointer-events: none;
   }
   .gmaps-top-wrap > * { pointer-events: auto; }
   .gmaps-search-pill {
     display: flex; align-items: center; gap: 4px; background: #fff;
-    border-radius: 24px; height: 42px; padding: 0 8px 0 6px;
+    border-radius: 22px; height: 39px; padding: 0 8px 0 6px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.24); border: 1px solid rgba(60,64,67,0.12);
   }
   .gmaps-menu-btn {
@@ -131,52 +131,67 @@
     display: flex; gap: 6px; width: 100%; align-items: stretch;
   }
   .gmaps-quick-nav {
-    flex: 1; min-width: 0; border: none; border-radius: 18px; min-height: 44px; padding: 6px 10px 6px 12px;
+    flex: 0.98; min-width: 0; border: none; border-radius: 16px; min-height: 44px; padding: 5px 8px 5px 10px;
     background: linear-gradient(135deg, #1a73e8, #1557b0); color: #fff;
-    box-shadow: 0 3px 11px rgba(26,115,232,0.38); cursor: pointer;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    box-shadow: 0 3px 10px rgba(26,115,232,0.36); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 5px;
     font-family: inherit; text-align: left;
   }
   .gmaps-quick-nav.resuming {
     background: linear-gradient(135deg, #0b8043, #0f9d58);
-    box-shadow: 0 3px 11px rgba(15,157,88,0.38);
+    box-shadow: 0 3px 10px rgba(15,157,88,0.36);
   }
-  .gmaps-quick-nav:active, .gmaps-app-maps-btn:active, .gmaps-view-route-btn:active { transform: scale(0.99); }
+  .gmaps-quick-nav:active, .gmaps-app-maps-btn:active, .gmaps-view-route-btn:active, .top-more-btn:active { transform: scale(0.99); }
   .qnav-left { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-  .qnav-lbl { font-size: 12.2px; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
-  .qnav-sub { font-size: 10px; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .qnav-lbl { font-size: 11px; font-weight: 900; letter-spacing: 0.1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+  .qnav-sub { font-size: 9.6px; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
   .qnav-tag {
-    background: rgba(255,255,255,0.25); border-radius: 12px; padding: 4px 8px;
-    font-size: 10.6px; font-weight: 900; white-space: nowrap; flex-shrink: 0; text-transform: uppercase;
+    background: rgba(255,255,255,0.24); border-radius: 10px; padding: 3px 6px;
+    font-size: 9.8px; font-weight: 900; white-space: nowrap; flex-shrink: 0; text-transform: uppercase;
   }
   .gmaps-app-maps-btn {
-    flex-shrink: 0; border-radius: 18px; min-height: 44px; padding: 5px 10px;
-    background: #fff; color: #174ea6; border: 2px solid #1a73e8;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2); cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: inherit; font-size: 10.2px; font-weight: 900; line-height: 1.1; text-transform: uppercase;
-  }
-  .gmaps-view-route-btn {
-    width: 100%; border-radius: 18px; min-height: 40px; padding: 7px 12px;
-    background: linear-gradient(135deg, #0b8043, #137333); color: #fff; border: none;
-    box-shadow: 0 3px 10px rgba(11,128,67,0.34); cursor: pointer;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    flex: 1.08; min-width: 0; border-radius: 16px; min-height: 44px; padding: 5px 9px;
+    background: linear-gradient(135deg, #ffffff, #f0f6ff); color: #174ea6; border: 2px solid #1a73e8;
+    box-shadow: 0 3px 10px rgba(26,115,232,0.22); cursor: pointer;
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
     font-family: inherit; text-align: left;
   }
-  .vroute-main { font-size: 12.5px; font-weight: 900; letter-spacing: 0.25px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .vroute-sub { background: rgba(255,255,255,0.22); border-radius: 12px; padding: 3px 8px; font-size: 10px; font-weight: 800; white-space: nowrap; flex-shrink: 0; text-transform: uppercase; }
+  .gapp-lbl { font-size: 10.7px; font-weight: 900; color: #174ea6; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; line-height: 1.15; }
+  .gapp-sub { font-size: 9.4px; font-weight: 700; color: #0b8043; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; margin-top: 1px; }
+  .gmaps-compact-strip {
+    display: flex; gap: 5px; width: 100%; align-items: stretch;
+  }
+  .gmaps-view-route-btn {
+    flex: 0.95; min-width: 0; border-radius: 16px; min-height: 33px; padding: 4px 8px;
+    background: linear-gradient(135deg, #0b8043, #137333); color: #fff; border: none;
+    box-shadow: 0 2px 8px rgba(11,128,67,0.3); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-family: inherit; text-align: center;
+  }
+  .vroute-main { font-size: 10.6px; font-weight: 900; letter-spacing: 0.1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vroute-sub { display: none; }
+  .top-more-btn {
+    flex: 0.65; min-width: 0; border-radius: 16px; min-height: 33px; padding: 4px 7px;
+    background: rgba(255,255,255,0.96); color: #3c4043; border: 1.5px solid #dadce0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer;
+    font-family: inherit; font-size: 10.4px; font-weight: 900; text-transform: uppercase; white-space: nowrap;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .top-more-btn.open { background: #e8f0fe; color: #1967d2; border-color: #1a73e8; }
+  .top-more-drawer { display: none; flex-direction: column; gap: 5px; width: 100%; }
+  .gmaps-top-wrap.tools-open .top-more-drawer { display: flex; }
   .near-suggest-pill {
     display: none; width: 100%; border: 1.5px solid #0f9d58; background: #e6f4ea; color: #137333;
-    border-radius: 14px; padding: 5px 10px; font-size: 11px; font-weight: 800;
+    border-radius: 14px; padding: 4px 8px; font-size: 10.4px; font-weight: 800;
     cursor: pointer; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.16);
   }
   .near-suggest-pill.show { display: block; }
   .offline-big-btn {
-    width: 100%; border-radius: 18px; min-height: 34px; padding: 5px 12px;
+    width: 100%; border-radius: 16px; min-height: 32px; padding: 4px 10px;
     background: #fff8e1; color: #7c4300; border: 1.5px solid #f9ab00;
     box-shadow: 0 2px 7px rgba(0,0,0,0.18); cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 6px;
-    font-family: inherit; font-size: 11.8px; font-weight: 900; text-transform: uppercase; white-space: nowrap;
+    font-family: inherit; font-size: 11px; font-weight: 900; text-transform: uppercase; white-space: nowrap;
   }
   .offline-big-btn:active { transform: scale(0.99); }
   .offline-big-btn.saved {
@@ -184,11 +199,11 @@
   }
   .gmaps-voice-row { display: flex; gap: 5px; width: 100%; }
   .voice-big-btn {
-    flex: 1; min-width: 0; border-radius: 18px; min-height: 33px; padding: 4px 8px;
+    flex: 1; min-width: 0; border-radius: 16px; min-height: 32px; padding: 4px 8px;
     background: #e8f0fe; color: #1967d2; border: 1.5px solid #8ab4f8;
     box-shadow: 0 2px 6px rgba(0,0,0,0.16); cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 4px;
-    font-family: inherit; font-size: 11.2px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: inherit; font-size: 10.8px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .voice-big-btn:active, .voice-pick-btn:active, .realizadas-top-btn:active { transform: scale(0.99); }
   .voice-big-btn.muted {
@@ -201,10 +216,10 @@
     font-family: inherit; font-size: 11px; font-weight: 800; white-space: nowrap;
   }
   .realizadas-top-btn {
-    flex: 1.05; min-width: 0; border-radius: 18px; min-height: 33px; padding: 4px 9px;
+    flex: 1.18; min-width: 0; border-radius: 16px; min-height: 33px; padding: 4px 7px;
     background: #e6f4ea; color: #137333; border: 1.5px solid #34a853;
     box-shadow: 0 2px 6px rgba(0,0,0,0.16); cursor: pointer;
-    font-family: inherit; font-size: 11.2px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: inherit; font-size: 10.3px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .prog-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px 12px 6px; }
   .prog-card {
@@ -218,9 +233,64 @@
   .prog-card.pend .prog-card-val { color: #b06000; }
   .prog-card-sub { font-size: 10.5px; color: #3c4043; margin-top: 2px; font-weight: 600; }
   .prog-tabs { display: flex; gap: 6px; padding: 6px 12px; border-bottom: 1px solid #e8eaed; background: #f8f9fa; flex-wrap: wrap; }
-  .prog-tab { border: 1px solid #dadce0; background: #fff; color: #3c4043; border-radius: 16px; padding: 5px 10px; font-size: 11.2px; font-weight: 800; cursor: pointer; }
+  .prog-tab { border: 1px solid #dadce0; background: #fff; color: #3c4043; border-radius: 14px; padding: 3px 9px; font-size: 10.8px; font-weight: 800; cursor: pointer; }
   .prog-tab.active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
   .prog-tab.ok.active { background: #0f9d58; border-color: #0f9d58; }
+  .compact-mark-modal { max-width: 430px !important; max-height: 82vh !important; border-radius: 10px; }
+  .prog-mini-hdr { padding: 8px 11px !important; }
+  .prog-mini-hdr h2 { font-size: 13.5px !important; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prog-mini-bar { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding: 5px 10px; background: #f8f9fa; border-bottom: 1px solid #e0e0e0; flex-wrap: wrap; font-size: 10.8px; }
+  .prog-pill-grp { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .prog-pill { border-radius: 10px; padding: 2px 7px; font-weight: 800; line-height: 1.3; }
+  .prog-pill.ok { background: #e6f4ea; color: #137333; border: 1px solid #81c995; }
+  .prog-pill.pend { background: #fff8e1; color: #b06000; border: 1px solid #fdd663; }
+  .prog-save-badge { font-size: 10.2px; font-weight: 800; padding: 2px 7px; border-radius: 10px; background: #e8f0fe; color: #1967d2; }
+  .prog-save-badge.dirty { background: #fef7e0; color: #b06000; border: 1px solid #f9ab00; }
+  .prog-save-badge.saved { background: #e6f4ea; color: #137333; border: 1px solid #81c995; }
+  .prog-filter-row { display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-bottom: 1px solid #e8eaed; background: #fff; flex-wrap: wrap; }
+  .prog-search-wrap { padding: 5px 10px; background: #fff; border-bottom: 1px solid #e0e0e0; }
+  .prog-search-inp { width: 100%; border: 1px solid #dadce0; border-radius: 6px; padding: 4px 8px; font-size: 11.5px; background: #f8f9fa; outline: none; font-family: inherit; }
+  .prog-search-inp:focus { border-color: #1a73e8; background: #fff; }
+  .mark-list-body { padding: 6px 8px !important; background: #f1f3f4; }
+  .mark-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    background: #fff; border: 1px solid #e0e3e7; border-left: 3.5px solid #1a73e8;
+    border-radius: 7px; padding: 5px 8px; margin-bottom: 4px;
+  }
+  .mark-row.done { background: #edf7f0; border-color: #a8dab5; border-left-color: #0f9d58 !important; }
+  .mark-row-left { flex: 1; min-width: 0; cursor: pointer; }
+  .mark-row-top { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .mark-step { font-size: 10.2px; font-weight: 900; color: #fff; border-radius: 4px; padding: 1px 6px; line-height: 1.3; flex-shrink: 0; }
+  .mark-status { font-size: 10px; font-weight: 800; border-radius: 10px; padding: 1px 6px; line-height: 1.3; }
+  .mark-status.ok { background: #ceead6; color: #0d652d; }
+  .mark-status.pend { background: #fef7e0; color: #a15500; border: 1px solid #fde293; }
+  .mark-addr {
+    font-size: 11.4px; font-weight: 700; color: #202124; margin-top: 2px; line-height: 1.24;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .mark-row-acts { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .mark-btn {
+    border: 1px solid transparent; border-radius: 6px; padding: 5px 8px;
+    font-size: 10.6px; font-weight: 800; cursor: pointer; white-space: nowrap; font-family: inherit;
+  }
+  .mark-btn.do { background: #e6f4ea; color: #137333; border-color: #34a853; }
+  .mark-btn.undo { background: #fff3e0; color: #b06000; border-color: #f9ab00; }
+  .mark-btn:active { transform: scale(0.98); }
+  .prog-footer {
+    display: flex; align-items: center; gap: 6px; padding: 7px 10px;
+    background: #fff; border-top: 1px solid #dadce0; flex-shrink: 0;
+  }
+  .prog-save-btn {
+    flex: 1; background: #0f9d58; color: #fff; border: none; border-radius: 7px;
+    padding: 7px 10px; font-size: 11.8px; font-weight: 900; cursor: pointer;
+    text-transform: uppercase; letter-spacing: 0.2px; font-family: inherit;
+  }
+  .prog-save-btn.dirty { background: #e37400; box-shadow: 0 2px 7px rgba(227,116,0,0.32); }
+  .prog-save-btn.saved { background: #137333; }
+  .prog-sec-btn {
+    border: 1px solid #dadce0; background: #f8f9fa; color: #3c4043; border-radius: 7px;
+    padding: 7px 8px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; font-family: inherit;
+  }
   .dist-near-tag {
     display: inline-block; background: #e6f4ea; color: #137333; border: 1px solid #81c995;
     border-radius: 10px; padding: 1px 6px; font-size: 9.8px; font-weight: 800; margin-left: 4px;
@@ -234,25 +304,57 @@
   .guide-item.ok { border-left-color: #0f9d58; background: #f3fbf6; }
   .guide-item b { color: #174ea6; display: block; margin-bottom: 2px; font-size: 12.4px; }
   .guide-item.ok b { color: #137333; }
+  .gmaps-top-wrap.panoramic .gmaps-search-pill,
+  .gmaps-top-wrap.panoramic .gmaps-dual-cta,
+  .gmaps-top-wrap.panoramic .gmaps-compact-strip,
+  .gmaps-top-wrap.panoramic .near-suggest-pill,
+  .gmaps-top-wrap.panoramic .gmaps-view-route-btn,
+  .gmaps-top-wrap.panoramic .offline-big-btn,
+  .gmaps-top-wrap.panoramic .gmaps-voice-row { display: none; }
+  .gmaps-top-wrap.panoramic .top-more-drawer { display: flex; }
+  .panoramic-bar {
+    display: none; background: linear-gradient(135deg, #0b8043, #137333); color: #fff;
+    border-radius: 16px; padding: 8px 10px; box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+    align-items: center; justify-content: space-between; gap: 7px;
+  }
+  .gmaps-top-wrap.panoramic .panoramic-bar { display: flex; }
+  .pan-info { min-width: 0; flex: 1; }
+  .pan-title { font-size: 12.2px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pan-sub { font-size: 10.4px; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .pan-acts { display: flex; gap: 5px; flex-shrink: 0; }
+  .pan-btn {
+    border: none; border-radius: 13px; padding: 6px 9px; font-size: 11px; font-weight: 900;
+    cursor: pointer; white-space: nowrap; text-transform: uppercase;
+  }
+  .pan-btn.nav { background: #1a73e8; color: #fff; }
+  .pan-btn.back { background: rgba(255,255,255,0.24); color: #fff; }
+  .map-wrap.is-panoramic .leaflet-top.leaflet-right { top: 104px !important; }
   .nav-quick-strip {
-    display: none; gap: 6px; width: 100%;
+    display: none; gap: 5px; width: 100%;
   }
   .gmaps-top-wrap.navigating .nav-quick-strip { display: flex; }
   .nav-done-btn {
-    flex: 1.15; min-width: 0; border-radius: 16px; min-height: 36px; padding: 5px 10px;
+    flex: 1.05; min-width: 0; border-radius: 16px; min-height: 34px; padding: 4px 8px;
     background: linear-gradient(135deg, #0f9d58, #0b8043); color: #fff; border: none;
     box-shadow: 0 3px 10px rgba(15,157,88,0.34); cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 4px;
-    font-family: inherit; font-size: 11.4px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    font-family: inherit; font-size: 10.6px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .nav-gmaps-btn {
+    flex: 1.08; min-width: 0; border-radius: 16px; min-height: 34px; padding: 4px 8px;
+    background: #fff; color: #174ea6; border: 2px solid #1a73e8;
+    box-shadow: 0 3px 10px rgba(26,115,232,0.24); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    font-family: inherit; font-size: 10.6px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .nav-day-route-btn {
-    flex: 0.9; min-width: 0; border-radius: 16px; min-height: 36px; padding: 5px 9px;
+    flex: 0.85; min-width: 0; border-radius: 16px; min-height: 34px; padding: 4px 8px;
     background: rgba(255,255,255,0.97); color: #0b8043; border: 2px solid #0f9d58;
     box-shadow: 0 3px 10px rgba(0,0,0,0.22); cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 4px;
-    font-family: inherit; font-size: 11.2px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    font-family: inherit; font-size: 10.4px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .nav-done-btn:active, .nav-day-route-btn:active, .gms-day-route-btn:active, .gms-peek-done-big:active { transform: scale(0.99); }
+  .nav-done-btn:active, .nav-gmaps-btn:active, .nav-day-route-btn:active, .gms-day-route-btn:active, .gms-peek-done-big:active { transform: scale(0.99); }
   .gms-day-route-bar { padding: 0 12px 6px; flex-shrink: 0; background: #fff; }
   .gms-day-route-btn {
     width: 100%; border-radius: 14px; min-height: 34px; padding: 6px 10px;
@@ -272,9 +374,10 @@
     border: 1.5px solid #0f9d58; background: #e6f4ea; color: #137333;
     border-radius: 12px; padding: 3px 9px; font-size: 10.6px; font-weight: 900; cursor: pointer;
   }
-  .list-mark-btn.done { background: #5f6368; color: #fff; border-color: #5f6368; }
-  .leaflet-top.leaflet-right { top: 266px !important; }
-  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 162px !important; }
+  .list-mark-btn.done { background: #fff3e0; color: #b06000; border-color: #f9ab00; }
+  .leaflet-top.leaflet-right { top: 136px !important; }
+  .map-wrap.top-tools-open .leaflet-top.leaflet-right { top: 248px !important; }
+  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 152px !important; }
   .map-wrap.is-general-map .leaflet-top.leaflet-right { top: 138px !important; }
 
   /* Google Maps Bottom Place Sheet (Mobile <= 720px) */
@@ -537,12 +640,14 @@
   }
   .gmaps-top-wrap.navigating .gmaps-search-pill,
   .gmaps-top-wrap.navigating .gmaps-dual-cta,
+  .gmaps-top-wrap.navigating .gmaps-compact-strip,
   .gmaps-top-wrap.navigating .gmaps-quick-nav,
   .gmaps-top-wrap.navigating .gmaps-view-route-btn,
   .gmaps-top-wrap.navigating .near-suggest-pill,
   .gmaps-top-wrap.navigating .offline-big-btn,
   .gmaps-top-wrap.navigating .gmaps-voice-row,
   .gmaps-top-wrap.navigating .voice-big-btn { display: none; }
+  .gmaps-top-wrap.navigating .top-more-drawer { display: flex; }
   .gmaps-nav-hud {
     display: none; background: linear-gradient(135deg, #0b8043, #0f9d58); color: #fff; border-radius: 18px;
     padding: 8px 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.32);
@@ -665,41 +770,57 @@
         </div>
       </div>
       <div class="nav-quick-strip">
-        <button type="button" class="nav-done-btn" id="btnNavMarkDone" onclick="markActiveNavExecuted()" title="Marcar esta parada como ejecutada / realizada">✅ MARCAR REALIZADA</button>
-        <button type="button" class="nav-day-route-btn" id="btnNavDayRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver todas las paradas de la ruta del día">🛣️ RUTA DEL DÍA (28)</button>
+        <button type="button" class="nav-done-btn" id="btnNavMarkDone" onclick="markActiveNavExecuted()" title="Marcar esta parada como ejecutada / realizada">✅ REALIZADA</button>
+        <button type="button" class="nav-gmaps-btn" id="btnNavAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en la App Google Maps (al darle Atrás vuelves guardado)">🗺️ GOOGLE MAPS</button>
+        <button type="button" class="nav-day-route-btn" id="btnNavDayRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver todas las paradas de la ruta del día">🛣️ RUTA (28)</button>
+      </div>
+      <div class="panoramic-bar" id="panoramicBar">
+        <div class="pan-info">
+          <div class="pan-title">🛣️ RUTA DEL DÍA · 28 PARADAS</div>
+          <div class="pan-sub" id="panoramicSub">Vista panorámica · Toca un pin para ver o navega</div>
+        </div>
+        <div class="pan-acts">
+          <button type="button" class="pan-btn nav" id="btnPanNav" onclick="exitPanoramicAndNav()">🧭 Enrutar</button>
+          <button type="button" class="pan-btn back" onclick="setPanoramicMode(false)">◀ Menú</button>
+        </div>
       </div>
       <div class="gmaps-search-pill">
         <button class="gmaps-menu-btn" onclick="toggleSidebar()" title="Lista de ruta (28)">☰</button>
         <input type="text" id="topSearchBox" class="gmaps-search-inp" placeholder="Buscar cliente, titular, medidor, dir..." autocomplete="off"/>
-        <button type="button" class="gmaps-top-done-pill" id="doneTopPill" onclick="openProgressModal()" title="Ver Realizadas / Ejecutadas y Pendientes">✅ 0/28</button>
+        <button type="button" class="gmaps-top-done-pill" id="doneTopPill" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada">✅ 0/28</button>
         <button type="button" class="gmaps-clear-btn" id="topSearchClr" onclick="clearTopSearch()" title="Limpiar búsqueda">✕</button>
       </div>
       <div class="gmaps-dual-cta">
-        <button type="button" class="gmaps-quick-nav" id="btnQuickNav" onclick="startQuickNavigation()" title="Navegar paso a paso estilo Google Maps al punto más cercano o elegido">
-          <span class="qnav-left"><span class="qnav-lbl">🧭 NAVEGAR MAPS · #1</span><span class="qnav-sub">Sugiere paso más cercano</span></span>
-          <span class="qnav-tag">INICIAR ▶</span>
+        <button type="button" class="gmaps-quick-nav" id="btnQuickNav" onclick="startQuickNavigation()" title="Navegar paso a paso estilo Google Maps dentro de esta página">
+          <span class="qnav-left"><span class="qnav-lbl">🧭 NAVEGAR AQUÍ · #1</span><span class="qnav-sub">Sugiere paso más cercano</span></span>
+          <span class="qnav-tag">IR ▶</span>
         </button>
-        <button type="button" class="gmaps-app-maps-btn" id="btnAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Abrir parada sugerida directamente en la App Google Maps">
-          <span>🗺️ APP</span>
-          <span>MAPS</span>
+        <button type="button" class="gmaps-app-maps-btn" id="btnAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado aquí)">
+          <span class="gapp-lbl">🗺️ PREFIERO GOOGLE MAPS</span>
+          <span class="gapp-sub" id="gappSubLbl">Llévame allá · Atrás vuelve ▶</span>
         </button>
       </div>
       <button type="button" class="near-suggest-pill" id="nearSuggestPill" onclick="focusNearestPendingStop()"></button>
-      <button type="button" class="gmaps-view-route-btn" id="btnViewRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver toda la ruta del día y paradas">
-        <span class="vroute-main">🛣️ VER RUTA DEL DÍA</span>
-        <span class="vroute-sub">28 PARADAS</span>
-      </button>
-      <button type="button" class="offline-big-btn" id="btnOffline" onclick="saveMapOffline(DATA.orders)" title="Descargar calles y ruta para abrir sin datos móviles">📥 GUARDAR RUTA PARA VER SIN INTERNET</button>
-      <div class="gmaps-voice-row">
-        <button type="button" class="voice-big-btn" id="btnVoiceTop" onclick="toggleNavVoice()" title="Activar o desactivar indicaciones por voz">🔊 VOZ: ACTIVA</button>
-        <button type="button" class="realizadas-top-btn" id="btnRealizadasTop" onclick="openProgressModal()" title="Ver realizadas, ejecutadas, pendientes y deuda">✅ REALIZADAS 0/28</button>
+      <div class="gmaps-compact-strip">
+        <button type="button" class="gmaps-view-route-btn" id="btnViewRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver toda la ruta del día y paradas">
+          <span class="vroute-main">🛣️ RUTA DEL DÍA</span>
+          <span class="vroute-sub">28 PARADAS</span>
+        </button>
+        <button type="button" class="realizadas-top-btn" id="btnRealizadasTop" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada y guardar">✅ MARCAR RUTA 0/28</button>
+        <button type="button" class="top-more-btn" id="btnTopMore" onclick="toggleTopMoreTools()" title="Abrir u ocultar Voz, Offline, Tabla y Opciones para dejar libre el mapa">⚙️ MÁS ▾</button>
       </div>
-      <div class="gmaps-chips">
-        <button class="toggle-sb-btn" id="btnGuideHelp" onclick="openGuideModal()" title="Ver para qué sirve cada botón y pestaña">❓ Ayuda</button>
-        <button class="toggle-sb-btn auto-rot-on" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Rotar y autocentrar el mapa hacia tu dirección">🧭 Giro + Centro: ON</button>
-        <button class="toggle-sb-btn active" id="btnTopLabels" onclick="cycleLabelMode()" title="Cambiar etiquetas en mapa: Direcciones → +Info → Oculto">📍 Direcciones</button>
-        <button class="toggle-sb-btn" onclick="openDataTable()" title="Lista completa de clientes, medidores, deudas y direcciones">📊 Tabla</button>
-        <button class="toggle-sb-btn active" id="btnLegend" onclick="toggleLegend()" title="Mostrar / ocultar significado de colores">📌 Colores</button>
+      <div class="top-more-drawer" id="topMoreDrawer">
+        <button type="button" class="offline-big-btn" id="btnOffline" onclick="saveMapOffline(DATA.orders)" title="Descargar calles y ruta para abrir sin datos móviles">📥 GUARDAR RUTA PARA VER SIN INTERNET</button>
+        <div class="gmaps-voice-row">
+          <button type="button" class="voice-big-btn" id="btnVoiceTop" onclick="toggleNavVoice()" title="Activar o desactivar indicaciones por voz">🔊 VOZ: ACTIVA</button>
+        </div>
+        <div class="gmaps-chips">
+          <button class="toggle-sb-btn" id="btnGuideHelp" onclick="openGuideModal()" title="Ver para qué sirve cada botón y pestaña">❓ Ayuda</button>
+          <button class="toggle-sb-btn auto-rot-on" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Rotar y autocentrar el mapa hacia tu dirección">🧭 Giro + Centro: ON</button>
+          <button class="toggle-sb-btn active" id="btnTopLabels" onclick="cycleLabelMode()" title="Cambiar etiquetas en mapa: Direcciones → +Info → Oculto">📍 Direcciones</button>
+          <button class="toggle-sb-btn" onclick="openDataTable()" title="Lista completa de clientes, medidores, deudas y direcciones">📊 Tabla</button>
+          <button class="toggle-sb-btn active" id="btnLegend" onclick="toggleLegend()" title="Mostrar / ocultar significado de colores">📌 Colores</button>
+        </div>
       </div>
     </div>
     <div class="legend-box" id="legendBox">
@@ -752,9 +873,9 @@
       <button class="modal-close" onclick="closeGuideModal()">✖ Cerrar</button>
     </div>
     <div class="guide-list">
-      <div class="guide-item"><b>🧭 NAVEGAR MAPS / 🗺️ APP MAPS</b>Te sugiere automáticamente la parada pendiente más cercana a tu ubicación GPS actual (no sigue solo 1→2→3). Puedes navegar aquí mismo o abrirla en la App Google Maps.</div>
-      <div class="guide-item"><b>🛣️ VER TODA LA RUTA Y PARADAS</b>Aleja el mapa para ver las 28 paradas completas, la línea de ruta y tu recorrido real en verde.</div>
-      <div class="guide-item"><b>✅ REALIZADAS / EJECUTADAS</b>Abre el resumen de cuántas órdenes llevas ejecutadas, pendientes, cortes, reconexiones, deuda gestionada y lista filtrada.</div>
+      <div class="guide-item"><b>🧭 NAVEGAR AQUÍ / 🗺️ PREFIERO GOOGLE MAPS</b>Te sugiere automáticamente la parada pendiente más cercana a tu ubicación GPS actual. Puedes navegar aquí mismo o tocar <b>🗺️ PREFIERO GOOGLE MAPS</b> (disponible también dentro de la ruta) para que te lleve a la App y al darle <b>Atrás</b> vuelvas justo donde estabas guardado.</div>
+      <div class="guide-item"><b>🛣️ RUTA DEL DÍA · ⚙️ MÁS ▾</b><b>Ruta del día</b> muestra todo el recorrido panorámico; <b>⚙️ MÁS ▾</b> agrupa <b>Offline</b>, <b>Voz</b>, <b>Tabla</b> y opciones sin tapar el mapa.</div>
+      <div class="guide-item"><b>✅ MARCAR RUTA / REALIZADAS</b>Abre la ventana compacta con paso y dirección de toda la ruta para ver realizadas / pendientes, <b>Marcar</b>, <b>Desmarcar</b> y <b>Guardar</b>.</div>
       <div class="guide-item"><b>📥 GUARDAR RUTA PARA VER SIN INTERNET</b>Descarga las calles y el mapa antes de entrar a zona sin señal.</div>
       <div class="guide-item"><b>🔊 VOZ</b>Enciende o silencia las indicaciones por voz ágiles durante el recorrido.</div>
       <div class="guide-item"><b>➕➖ Zoom y 🎯 Ver destino</b>Puedes acercar o alejar libremente el mapa con dedos o botones <b>+ / −</b> en cualquier momento, y tocar <b>🎯 Ver destino</b> para ver dónde queda la llegada.</div>
@@ -764,23 +885,28 @@
   </div>
 </div>
 
-<!-- MODAL REALIZADAS / EJECUTADAS Y PENDIENTES -->
+<!-- MODAL COMPACTO MARCAR RUTA · REALIZADAS / EJECUTADAS -->
 <div class="modal-bg" id="progressModal" onclick="if(event.target===this) closeProgressModal()">
-  <div class="modal-box" style="max-width:600px">
-    <div class="modal-hdr" style="background:#137333">
-      <h2>✅ Realizadas / Ejecutadas y Pendientes · MOTO-SP-04</h2>
-      <div style="display:flex;gap:6px;align-items:center">
-        <button class="modal-close" onclick="copyProgressSummary()" style="background:rgba(255,255,255,0.28)">📋 Copiar</button>
-        <button class="modal-close" onclick="closeProgressModal()">✖ Cerrar</button>
-      </div>
+  <div class="modal-box compact-mark-modal">
+    <div class="modal-hdr prog-mini-hdr" style="background:#137333">
+      <h2>✅ Marcar Ruta · MOTO-SP-04</h2>
+      <button class="modal-close" onclick="closeProgressModal()" title="Cerrar">✖</button>
     </div>
-    <div class="prog-cards" id="progCards"></div>
-    <div class="prog-tabs" id="progTabs">
-      <button type="button" class="prog-tab ok active" data-tab="visited" onclick="setProgressTab('visited')">✅ Realizadas / Ejecutadas</button>
-      <button type="button" class="prog-tab" data-tab="pending" onclick="setProgressTab('pending')">⏳ Pendientes (más cercanas)</button>
-      <button type="button" class="prog-tab" data-tab="all" onclick="setProgressTab('all')">📋 Todas</button>
+    <div class="prog-mini-bar" id="progMiniBar"></div>
+    <div class="prog-tabs prog-filter-row" id="progTabs">
+      <button type="button" class="prog-tab active" data-tab="all" onclick="setProgressTab('all')">Todas</button>
+      <button type="button" class="prog-tab" data-tab="pending" onclick="setProgressTab('pending')">⏳ Pend.</button>
+      <button type="button" class="prog-tab ok" data-tab="visited" onclick="setProgressTab('visited')">✅ Realizadas</button>
     </div>
-    <div class="modal-body" id="progBody" style="padding:10px 12px"></div>
+    <div class="prog-search-wrap">
+      <input type="text" id="progSearchInp" class="prog-search-inp" placeholder="Buscar paso # o dirección..." autocomplete="off" oninput="renderProgressModal()"/>
+    </div>
+    <div class="modal-body mark-list-body" id="progBody"></div>
+    <div class="prog-footer">
+      <button type="button" class="prog-sec-btn" onclick="copyProgressSummary()" title="Copiar resumen para WhatsApp">📋 Copiar</button>
+      <button type="button" class="prog-save-btn" id="btnProgSave" onclick="saveProgressChecklist()">💾 GUARDAR</button>
+      <button type="button" class="prog-sec-btn" onclick="closeProgressModal()">✖ Cerrar</button>
+    </div>
   </div>
 </div>
 
@@ -1708,10 +1834,10 @@ function initMobileSheet(cfg) {
     const titlePrefix = isPaused ? '⏸️ Guardada' : '🧭 En ruta';
     const titleCol = isPaused ? '#1967d2' : '#0f9d58';
     const subHint = isPaused
-      ? 'No se perdió · Toca ▶ Retomar para seguir'
+      ? 'Guardado · Toca ▶ Retomar o 🗺️ Maps (Atrás vuelve aquí)'
       : 'Toca ⌖ para centrar · Atrás no pierde la ruta';
     const midBtn = isPaused
-      ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${navO.paso})" title="Retomar navegación en curso">▶ Retomar</button>`
+      ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${navO.paso})" title="Retomar navegación en curso">▶ Retomar</button><button class="gms-mini-pill" style="border-color:#1a73e8;color:#174ea6" onclick="openTargetInGoogleMapsApp(${navO.paso})" title="Prefiero navegar en Google Maps">🗺️ Maps</button>`
       : `<button class="gms-mini-pill" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview()" title="Ver recorrido y punto de destino">🎯 Ver destino</button><button class="gms-mini-pill" onclick="window._gmsCtrl.openOrder(${navO.paso})" title="Ver ficha completa">Ficha</button>`;
     const exitBtn = isPaused
       ? `<button class="gms-mini-pill" onclick="if(typeof clearSavedNavigation==='function')clearSavedNavigation()" title="Quitar navegación guardada">✕</button>`
@@ -1754,11 +1880,12 @@ function initMobileSheet(cfg) {
           <div class="gms-peek-r1">
             <div class="gms-peek-title" style="color:#137333">✅ ¡Ruta completada! (${nDone}/${tot} visitadas)</div>
             <div class="gms-peek-btns">
+              ${cfg.allowDone ? '<button class="gms-mini-pill ok" onclick="openProgressModal()">✅ Marcar ruta</button>' : ''}
               <button class="gms-mini-pill" onclick="window._gmsCtrl.expandList()">📋 Lista</button>
               <button class="gms-mini-pill primary" onclick="if(window._gmsCtrl)window._gmsCtrl.triggerFullRoute()">🛣️ Ruta</button>
             </div>
           </div>
-          <div class="gms-peek-r2">Todas las órdenes visitadas. Toca <b>🛣️ Ruta</b> para ver recorrido y pines, o <b>📋 Lista</b> para revisar horarios.</div>
+          <div class="gms-peek-r2">Todas las órdenes visitadas. Toca <b>✅ Marcar ruta</b> para desmarcar o guardar, o <b>🛣️ Ruta</b> para ver el recorrido.</div>
         </div>`;
       requestAnimationFrame(syncFabsToSheet);
       return;
@@ -1772,6 +1899,7 @@ function initMobileSheet(cfg) {
     const distTag = (userLL && typeof haversineMeters === 'function')
       ? `<span class="dist-near-tag">📍 Más cercano: ${formatDist(haversineMeters(userLL[0], userLL[1], nextOrder.disp_lat, nextOrder.disp_lon))}</span>`
       : '';
+    const isPeekDone = !!(doneMap && isDoneVal(doneMap[nextOrder.paso]));
     const navQuickBtn = cfg.onNavigateOrder
       ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ Iniciar</button>`
       : '';
@@ -1789,10 +1917,11 @@ function initMobileSheet(cfg) {
           <div class="gms-peek-hist ${hc}">Vis Ant: ${escHtml(nextOrder.visita_anterior)}</div>
           <div class="gms-peek-btns">
             <button class="gms-mini-pill" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" title="Ver toda la ficha">▲ Info</button>
+            ${cfg.allowDone ? `<button class="gms-mini-pill" style="border-color:#1a73e8;color:#174ea6" onclick="openTargetInGoogleMapsApp(${nextOrder.paso})" title="Prefiero navegar en Google Maps">🗺️ Maps</button>` : ''}
             ${navQuickBtn}
           </div>
         </div>
-        ${cfg.allowDone ? `<button type="button" class="gms-peek-done-big" id="btnPeekDone" onclick="window._gmsCtrl.markOrder(${nextOrder.paso}, true)">✅ MARCAR EJECUTADA / REALIZADA (#${nextOrder.paso})</button>` : ''}
+        ${cfg.allowDone ? `<button type="button" class="gms-peek-done-big" id="btnPeekDone" style="${isPeekDone ? 'background:#e37400' : ''}" onclick="window._gmsCtrl.markOrder(${nextOrder.paso}, ${!isPeekDone})">${isPeekDone ? '↩ DESMARCAR REALIZADA' : '✅ MARCAR EJECUTADA / REALIZADA'} (#${nextOrder.paso})</button>` : ''}
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
   };
@@ -1847,7 +1976,7 @@ function initMobileSheet(cfg) {
       <div class="gms-actions-row">
         ${navPill}
         ${donePill}
-        <a class="gms-act-pill ${navPill ? '' : 'nav'}" href="${o.gps_url}" target="_blank" rel="noopener">${st.mapsBtnLabel}</a>
+        <a class="gms-act-pill ${navPill ? '' : 'nav'}" href="${o.gps_url}" target="_blank" rel="noopener" onclick="if(typeof openTargetInGoogleMapsApp==='function'){event.preventDefault();openTargetInGoogleMapsApp(${o.paso});}">${st.mapsBtnLabel}</a>
         ${st.svUrl ? `<a class="gms-act-pill" href="${st.svUrl}" target="_blank" rel="noopener">👁️ View</a>` : ''}
         ${listPill}
         <button class="gms-act-pill sec" onclick="openDataTable()">📊 Tabla</button>
@@ -1928,7 +2057,7 @@ function initMobileSheet(cfg) {
               ${isDone ? `<span style="font-size:10px;font-weight:800;color:#137333">✓ ${escHtml(dAt || 'OK')}</span>` : distBadge}
             </div>
             <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
-              ${cfg.allowDone ? `<button type="button" class="list-mark-btn ${isDone ? 'done' : ''}" onclick="event.stopPropagation(); window._gmsCtrl.markOrder(${o.paso}, ${!isDone})">${isDone ? '✓ Realizada' : '✅ Marcar'}</button>` : ''}
+              ${cfg.allowDone ? `<button type="button" class="list-mark-btn ${isDone ? 'done' : ''}" onclick="event.stopPropagation(); window._gmsCtrl.markOrder(${o.paso}, ${!isDone})">${isDone ? '↩ Desmarcar' : '✅ Marcar'}</button>` : ''}
               <span class="stop-deuda">${fmtCop(o.deuda)}</span>
             </div>
           </div>
@@ -1946,6 +2075,7 @@ function initMobileSheet(cfg) {
           <div class="gms-titular-big" style="color:#202124">📋 Ruta y Visitas (${items.length}/${cfg.orders.length})</div>
         </div>
         <div class="gms-head-nav">
+          ${cfg.allowDone ? '<button class="gms-mini-pill ok" onclick="openProgressModal()">💾 Marcar / Guardar</button>' : ''}
           <button class="gms-mini-pill" onclick="window._gmsCtrl.triggerFullRoute()">🛣️ Ver mapa</button>
           <button class="gms-mini-pill primary" onclick="openDataTable()">📊 Tabla</button>
           <button class="gms-icon-btn" onclick="${collapseAction}" title="Cerrar lista">✕</button>
@@ -2053,6 +2183,7 @@ const STORAGE_KEY = 'deltec_done_2026-12-11_' + DATA.meta.id;
 const TRAIL_KEY = 'deltec_trail_2026-12-11_' + DATA.meta.id;
 const NAV_KEY = 'deltec_nav_2026-12-11_' + DATA.meta.id;
 const VIEW_KEY = 'deltec_view_2026-12-11_' + DATA.meta.id;
+const GMAPS_EXT_KEY = 'deltec_ext_gmaps_2026-12-11_' + DATA.meta.id;
 let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 let trailPts = JSON.parse(localStorage.getItem(TRAIL_KEY) || '[]');
 const map = L.map('map', { preferCanvas: true, zoomControl: false, rotate: true, touchRotate: true, shiftKeyRotate: true, rotateControl: false }).setView([4.335, -74.367], 14);
@@ -2067,7 +2198,7 @@ const trailLayer = L.layerGroup().addTo(map);
 const navRouteLayer = L.layerGroup().addTo(map);
 const markerByPaso = {};
 let selectedPaso = null;
-let labelMode = 'codes';
+let labelMode = 'codes', forceLabelsAtLowZoom = false;
 let activeNavOrder = null, activeNavPaused = false, lastOsrmFetchMs = 0, lastOsrmFrom = null;
 let navOsrmRoute = null, navFetching = false, navStartedAt = 0, navDestViewToggle = false;
 let navVoiceEnabled = (localStorage.getItem('deltec_nav_voice') !== '0');
@@ -2127,10 +2258,7 @@ function updateNavDirectionOnly() {
   updateLiveTurnHud();
 }
 map.on('rotate', updateNavDirectionOnly);
-map.on('moveend', () => {
-  const now = Date.now();
-  if (now - lastViewSaveMs < 600) return;
-  lastViewSaveMs = now;
+function saveCurrentViewNow() {
   try {
     const c = map.getCenter();
     localStorage.setItem(VIEW_KEY, JSON.stringify({
@@ -2138,6 +2266,25 @@ map.on('moveend', () => {
       z: map.getZoom(), b: (typeof map.getBearing === 'function') ? Math.round(map.getBearing() || 0) : 0
     }));
   } catch (e) {}
+}
+window.toggleTopMoreTools = function(forceState) {
+  const topWrap = document.getElementById('gmapsTopWrap');
+  const mapWrap = document.querySelector('.map-wrap');
+  const btn = document.getElementById('btnTopMore');
+  if (!topWrap) return;
+  const next = (typeof forceState === 'boolean') ? forceState : !topWrap.classList.contains('tools-open');
+  topWrap.classList.toggle('tools-open', next);
+  if (mapWrap) mapWrap.classList.toggle('top-tools-open', next);
+  if (btn) {
+    btn.classList.toggle('open', next);
+    btn.textContent = next ? '⚙️ MENOS ▴' : '⚙️ MÁS ▾';
+  }
+};
+map.on('moveend', () => {
+  const now = Date.now();
+  if (now - lastViewSaveMs < 600) return;
+  lastViewSaveMs = now;
+  saveCurrentViewNow();
 });
 
 function syncNavVoiceBtn() {
@@ -2570,11 +2717,57 @@ window.focusNearestPendingStop = function() {
   showOfflineToast('📍 Parada más cercana: Paso #' + near.order.paso + distT, 2600);
 };
 
-window.openTargetInGoogleMapsApp = function() {
-  const p = getNextNavTargetPaso();
+let _lastExtWelcomeKey = '';
+window.checkReturnFromGoogleMaps = function(fromResumeEvt) {
+  try {
+    const ext = JSON.parse(localStorage.getItem(GMAPS_EXT_KEY) || 'null');
+    if (!ext || !ext.paso) return;
+    if (ext.ts && (Date.now() - ext.ts > 8 * 3600 * 1000)) {
+      localStorage.removeItem(GMAPS_EXT_KEY);
+      return;
+    }
+    if (isDoneVal(doneMap[ext.paso]) || !markerByPaso[ext.paso]) {
+      localStorage.removeItem(GMAPS_EXT_KEY);
+      return;
+    }
+    const ord = markerByPaso[ext.paso]._order;
+    if (!activeNavOrder) {
+      activeNavOrder = ord;
+      activeNavPaused = true;
+    }
+    setSelectedPaso(ext.paso);
+    updateQuickNavBtn();
+    if (window._gmsCtrl) window._gmsCtrl.refreshPeek();
+    const noticeKey = `${ext.paso}_${ext.ts || ext.at || ''}`;
+    if (_lastExtWelcomeKey !== noticeKey) {
+      _lastExtWelcomeKey = noticeKey;
+      const dirShort = ord.direccion ? (' · ' + ord.direccion) : '';
+      showOfflineToast(`↩ Volviste de Google Maps · Paso #${ext.paso}${dirShort} guardado aquí`, 3400);
+    }
+  } catch (e) {}
+};
+
+window.openTargetInGoogleMapsApp = function(pasoOverride) {
+  const p = (pasoOverride !== undefined && pasoOverride !== null)
+    ? pasoOverride
+    : (activeNavOrder ? activeNavOrder.paso : getNextNavTargetPaso());
   const m = (p !== null) ? markerByPaso[p] : null;
   const ord = m ? m._order : (window.getNearestPendingInfo().order || (DATA.orders && DATA.orders[0]));
   if (ord && ord.gps_url) {
+    saveCurrentViewNow();
+    saveTrailNow();
+    const keepActive = !!(activeNavOrder && !activeNavPaused && activeNavOrder.paso === ord.paso);
+    activeNavOrder = ord;
+    activeNavPaused = !keepActive;
+    _lastExtWelcomeKey = '';
+    try {
+      localStorage.setItem(NAV_KEY, JSON.stringify({ paso: ord.paso, active: keepActive, viaGmaps: true, at: fmtTimeHHMM() }));
+      localStorage.setItem(GMAPS_EXT_KEY, JSON.stringify({ paso: ord.paso, direccion: ord.direccion || '', at: fmtTimeHHMM(), ts: Date.now() }));
+    } catch (e) {}
+    setSelectedPaso(ord.paso);
+    updateQuickNavBtn();
+    if (window._gmsCtrl) window._gmsCtrl.refreshPeek();
+    showOfflineToast(`🗺️ Llevando Paso #${ord.paso} a Google Maps · Al darle Atrás vuelves guardado`, 2800);
     window.open(ord.gps_url, '_blank', 'noopener');
   } else {
     showOfflineToast('No hay enlace Google Maps disponible para esta orden.', 2400);
@@ -2584,6 +2777,7 @@ window.openTargetInGoogleMapsApp = function() {
 function updateQuickNavBtn() {
   const btn = document.getElementById('btnQuickNav');
   const nearPill = document.getElementById('nearSuggestPill');
+  const gappSub = document.getElementById('gappSubLbl');
   if (!btn) return;
   const lbl = btn.querySelector('.qnav-lbl');
   const sub = btn.querySelector('.qnav-sub');
@@ -2593,10 +2787,11 @@ function updateQuickNavBtn() {
 
   if (activeNavOrder && activeNavPaused) {
     btn.classList.add('resuming');
-    const dirP = activeNavOrder.direccion ? activeNavOrder.direccion.slice(0, 24) : 'Navegación guardada';
-    if (lbl) lbl.textContent = `▶ RETOMAR PASO #${activeNavOrder.paso}`;
+    const dirP = activeNavOrder.direccion ? activeNavOrder.direccion.slice(0, 22) : 'Navegación guardada';
+    if (lbl) lbl.textContent = `▶ RETOMAR · #${activeNavOrder.paso}`;
     if (sub) sub.textContent = dirP;
-    if (tag) tag.textContent = 'RETOMAR';
+    if (tag) tag.textContent = 'SEGUIR';
+    if (gappSub) gappSub.textContent = `Paso #${activeNavOrder.paso} · Ir allá (Atrás vuelve) ▶`;
     if (nearPill) nearPill.classList.remove('show');
     return;
   }
@@ -2606,32 +2801,34 @@ function updateQuickNavBtn() {
     if (lbl) lbl.textContent = '🏁 RUTA COMPLETADA';
     if (sub) sub.textContent = 'Todas marcadas OK';
     if (tag) tag.textContent = 'VER';
+    if (gappSub) gappSub.textContent = 'Abrir en App Maps ▶';
     if (nearPill) nearPill.classList.remove('show');
     return;
   }
   const p = getNextNavTargetPaso();
   if (p !== null) {
     const ord = markerByPaso[p] ? markerByPaso[p]._order : null;
-    const dirShort = (ord && ord.direccion) ? ord.direccion.slice(0, 26) : 'Navegación estilo Maps';
+    const dirShort = (ord && ord.direccion) ? ord.direccion.slice(0, 22) : 'En este mapa';
     const dThis = (gps && ord) ? haversineMeters(gps[0], gps[1], ord.disp_lat, ord.disp_lon) : null;
     const isNearest = near.hasGps && near.order && near.order.paso === p;
     if (isNearest) {
-      if (lbl) lbl.textContent = `🧭 MÁS CERCANO · PASO #${p} (${formatDist(near.distM)})`;
-      if (sub) sub.textContent = dirShort + ' · Sugerido por ubicación';
+      if (lbl) lbl.textContent = `🧭 CERCANO · #${p} (${formatDist(near.distM)})`;
+      if (sub) sub.textContent = dirShort + ' · Por ubicación';
       if (nearPill) nearPill.classList.remove('show');
     } else if (near.hasGps && near.order) {
-      if (lbl) lbl.textContent = `🧭 NAVEGAR MAPS · PASO #${p}${dThis !== null ? (' (' + formatDist(dThis) + ')') : ''}`;
+      if (lbl) lbl.textContent = `🧭 NAVEGAR AQUÍ · #${p}${dThis !== null ? (' (' + formatDist(dThis) + ')') : ''}`;
       if (sub) sub.textContent = dirShort;
       if (nearPill) {
-        nearPill.textContent = `📍 Más cercano a tu ubicación: Paso #${near.order.paso} (a ${formatDist(near.distM)}) · Tocar para cambiar`;
+        nearPill.textContent = `📍 Más cercano: Paso #${near.order.paso} (a ${formatDist(near.distM)}) · Tocar para cambiar`;
         nearPill.classList.add('show');
       }
     } else {
-      if (lbl) lbl.textContent = `🧭 NAVEGAR MAPS · PASO #${p}`;
-      if (sub) sub.textContent = dirShort + ' · Toca para iniciar';
+      if (lbl) lbl.textContent = `🧭 NAVEGAR AQUÍ · #${p}`;
+      if (sub) sub.textContent = dirShort + ' · En este mapa';
       if (nearPill) nearPill.classList.remove('show');
     }
-    if (tag) tag.textContent = 'INICIAR ▶';
+    if (tag) tag.textContent = 'IR ▶';
+    if (gappSub) gappSub.textContent = `Paso #${p} · Ir allá (Atrás vuelve) ▶`;
   }
 }
 
@@ -2653,6 +2850,7 @@ window.startQuickNavigation = function() {
 window.startInPageNavigation = function(paso, fromResume) {
   const m = markerByPaso[paso];
   if (!m) return;
+  if (typeof setPanoramicMode === 'function') setPanoramicMode(false);
   const navSnap = appHistory.takeSnap();
   const isNewStop = !activeNavOrder || activeNavOrder.paso !== paso;
   activeNavOrder = m._order;
@@ -2694,9 +2892,10 @@ window.startInPageNavigation = function(paso, fromResume) {
   const mainEl = document.getElementById('navHudMain');
   const subEl = document.getElementById('navHudSub');
   const markBtn = document.getElementById('btnNavMarkDone');
-  if (markBtn) markBtn.textContent = `✅ MARCAR REALIZADA (#${paso})`;
+  if (markBtn) markBtn.textContent = `✅ REALIZ. #${paso}`;
   if (mainEl) mainEl.textContent = `Iniciando ruta · Paso #${paso}`;
   if (subEl) subEl.textContent = `📍 ${activeNavOrder.direccion || ''}${activeNavOrder.barrio ? (' · ' + activeNavOrder.barrio) : ''}`;
+  if (typeof toggleTopMoreTools === 'function') toggleTopMoreTools(false);
   if (hud) hud.classList.add('open');
   if (topWrap) topWrap.classList.add('navigating');
   if (mapWrap) mapWrap.classList.add('is-navigating');
@@ -2761,7 +2960,7 @@ window.clearSavedNavigation = function() {
   lastOsrmFrom = null;
   navOsrmRoute = null;
   navSpokenMap = {};
-  try { localStorage.removeItem(NAV_KEY); } catch (e) {}
+  try { localStorage.removeItem(NAV_KEY); localStorage.removeItem(GMAPS_EXT_KEY); } catch (e) {}
   navRouteLayer.clearLayers();
   const hud = document.getElementById('navHud');
   const topWrap = document.getElementById('gmapsTopWrap');
@@ -2775,17 +2974,46 @@ window.clearSavedNavigation = function() {
   if (window._gmsCtrl) window._gmsCtrl.refreshPeek();
 };
 
+function setPanoramicMode(on, fromPop) {
+  if (on && typeof toggleTopMoreTools === 'function') toggleTopMoreTools(false);
+  const topWrap = document.getElementById('gmapsTopWrap');
+  const mapWrap = document.querySelector('.map-wrap');
+  if (topWrap) topWrap.classList.toggle('panoramic', !!on);
+  if (mapWrap) mapWrap.classList.toggle('is-panoramic', !!on);
+  if (on) {
+    if (!fromPop) appHistory.push('panoramic', () => setPanoramicMode(false, true));
+  } else if (!fromPop) {
+    appHistory.popFromUi('panoramic');
+  }
+}
+
+window.exitPanoramicAndNav = function() {
+  setPanoramicMode(false);
+  startQuickNavigation();
+};
+
 function showFullRouteOverview() {
   if (activeNavOrder && !activeNavPaused) stopInPageNavigation();
+  if (window.setAutoRotate) window.setAutoRotate(false, true);
+  if (typeof map.setBearing === 'function') map.setBearing(0);
+  forceLabelsAtLowZoom = false;
+  setPanoramicMode(true);
+  const sb = document.getElementById('sidebar');
+  if (sb && window.innerWidth <= 720) sb.classList.add('collapsed');
   const lr = document.getElementById('lyRoute'); if (lr && !lr.checked) lr.checked = true;
   const lt = document.getElementById('lyTrail'); if (lt && !lt.checked) lt.checked = true;
   const lh = document.getElementById('lyHideDone'); if (lh && lh.checked) lh.checked = false;
   if (window._gmsCtrl) window._gmsCtrl.collapseToPeek(true);
   syncLayers();
-  fitRoute();
+  requestAnimationFrame(() => {
+    fitRoute();
+    applyZoomAwareTooltips();
+  });
   const nDone = DATA.orders.filter(o => isDoneVal(doneMap[o.paso])).length;
   const kmTxt = calcTrailKm(trailPts).toFixed(1);
-  showOfflineToast(`🛣️ Ruta completa: ${nDone}/${DATA.orders.length} visitadas · Recorrido: ${kmTxt} km`, 3200);
+  const subEl = document.getElementById('panoramicSub');
+  if (subEl) subEl.textContent = `${nDone}/${DATA.orders.length} realizadas · Recorrido: ${kmTxt} km · Acerca con + para detalle`;
+  showOfflineToast(`🛣️ Vista panorámica: ${nDone}/${DATA.orders.length} realizadas · Recorrido: ${kmTxt} km`, 2800);
 }
 
 function handleLiveGpsFix(lat, lon, acc, heading, speed) {
@@ -2835,6 +3063,23 @@ DATA.orders.forEach(o => {
   markerByPaso[o.paso] = m;
 });
 
+function applyZoomAwareTooltips() {
+  const z = map.getZoom();
+  const showNow = (labelMode !== 'none') && (z >= 15 || forceLabelsAtLowZoom);
+  Object.values(markerByPaso).forEach(m => {
+    m.unbindTooltip();
+    if (!showNow) return;
+    const o = m._order;
+    if (labelMode === 'codes') {
+      const cls = 'map-code-tip' + (!o.gps_veridico ? ' warn' : (o.is_recox ? ' recox' : ''));
+      m.bindTooltip(buildCodeLabelHtml(o), { permanent: true, direction: 'right', offset: [8, -12], className: cls }).openTooltip();
+    } else if (labelMode === 'info') {
+      m.bindTooltip(buildInfoLabelHtml(o), { permanent: true, direction: 'right', offset: [8, -12], className: 'map-info-tip' }).openTooltip();
+    }
+  });
+}
+map.on('zoomend', () => { if (labelMode !== 'none') applyZoomAwareTooltips(); });
+
 function setLabelMode(mode) {
   labelMode = mode;
   const cb = document.getElementById('lyLabels');
@@ -2844,22 +3089,15 @@ function setLabelMode(mode) {
     tb.classList.toggle('active', mode !== 'none');
     tb.textContent = mode === 'info' ? '📋 +Info' : (mode === 'codes' ? '📍 Direcciones' : '🏷️ Oculto');
   }
-  Object.values(markerByPaso).forEach(m => {
-    m.unbindTooltip();
-    const o = m._order;
-    if (mode === 'codes') {
-      const cls = 'map-code-tip' + (!o.gps_veridico ? ' warn' : (o.is_recox ? ' recox' : ''));
-      m.bindTooltip(buildCodeLabelHtml(o), { permanent: true, direction: 'right', offset: [8, -12], className: cls }).openTooltip();
-    } else if (mode === 'info') {
-      m.bindTooltip(buildInfoLabelHtml(o), { permanent: true, direction: 'right', offset: [8, -12], className: 'map-info-tip' }).openTooltip();
-    }
-  });
+  applyZoomAwareTooltips();
 }
 function toggleLabels(show) {
+  forceLabelsAtLowZoom = !!show;
   setLabelMode(show ? (labelMode === 'none' ? 'codes' : labelMode) : 'none');
 }
 function cycleLabelMode() {
   const next = labelMode === 'codes' ? 'info' : (labelMode === 'info' ? 'none' : 'codes');
+  forceLabelsAtLowZoom = (next !== 'none' && map.getZoom() < 15);
   setLabelMode(next);
   if (next === 'info') showOfflineToast('📋 Mostrando Titular, Deuda y Medidor en el mapa.', 2400);
 }
@@ -2894,7 +3132,7 @@ function updateDoneCounter() {
   const topPill = document.getElementById('doneTopPill');
   if (topPill) topPill.textContent = '✅ ' + txt;
   const rBtn = document.getElementById('btnRealizadasTop');
-  if (rBtn) rBtn.textContent = '✅ REALIZADAS ' + txt;
+  if (rBtn) rBtn.textContent = '✅ MARCAR RUTA ' + txt;
 }
 
 function syncLayers() {
@@ -3030,6 +3268,12 @@ function toggleDone(paso, val) {
   if (activeNavOrder && activeNavOrder.paso === paso && val) {
     clearSavedNavigation();
   }
+  if (val) {
+    try {
+      const ext = JSON.parse(localStorage.getItem(GMAPS_EXT_KEY) || 'null');
+      if (ext && ext.paso === paso) localStorage.removeItem(GMAPS_EXT_KEY);
+    } catch (e) {}
+  }
   if (val && selectedPaso === paso) {
     selectedPaso = null;
   }
@@ -3045,15 +3289,49 @@ function toggleDone(paso, val) {
   }
 }
 function fitRoute() {
-  const use = validStops.length ? validStops : DATA.orders;
-  const pts = use.map(o => [o.lat, o.lon]);
+  const allDisp = (DATA.orders || []).filter(o => !o.extreme_outlier && typeof o.disp_lat === 'number' && typeof o.disp_lon === 'number');
+  const use = allDisp.length ? allDisp : (validStops.length ? validStops : DATA.orders);
+  const pts = use.map(o => [o.disp_lat || o.lat, o.disp_lon || o.lon]);
   if (trailPts && trailPts.length) trailPts.forEach(pt => pts.push([pt[0], pt[1]]));
   if (!pts.length) return;
-  const padB = window.innerWidth <= 720 ? 118 : 40;
-  map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [20, 98], paddingBottomRight: [20, padB], maxZoom: 16 });
+  const isMob = window.innerWidth <= 720;
+  const topEl = document.getElementById('gmapsTopWrap');
+  const sheetEl = document.getElementById('gmapsSheet');
+  const padT = isMob ? Math.min(290, (topEl ? topEl.offsetHeight : 95) + 26) : 34;
+  const padB = isMob ? Math.min(210, (sheetEl ? sheetEl.offsetHeight : 145) + 24) : 40;
+  const padL = isMob ? 34 : 36;
+  const padR = isMob ? 58 : 40;
+  map.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [padL, padT], paddingBottomRight: [padR, padB], maxZoom: 16, animate: false });
 }
 
-let progressTab = 'visited';
+let progressTab = 'all';
+let progDirty = false;
+let progSavedAt = '';
+try {
+  const sm = JSON.parse(localStorage.getItem(STORAGE_KEY + '_meta') || 'null');
+  if (sm && sm.at) progSavedAt = sm.at;
+} catch (e) {}
+
+function checklistToggleDone(paso, val) {
+  progDirty = true;
+  toggleDone(paso, val);
+}
+function saveProgressChecklist() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch (e) {}
+  const nDone = DATA.orders.filter(o => isDoneVal(doneMap[o.paso])).length;
+  const nowStr = fmtTimeHHMM();
+  progSavedAt = nowStr;
+  progDirty = false;
+  try { localStorage.setItem(STORAGE_KEY + '_meta', JSON.stringify({ at: nowStr, count: nDone })); } catch (e) {}
+  updateDoneCounter();
+  syncLayers();
+  renderProgressModal();
+  showOfflineToast(`💾 Ruta guardada: ${nDone}/${DATA.orders.length} realizadas / ejecutadas (${nowStr})`, 2600);
+}
+function focusOrderFromChecklist(paso) {
+  closeProgressModal();
+  focusOrder(paso);
+}
 function openProgressModal(tab) {
   if (tab) progressTab = tab;
   const pm = document.getElementById('progressModal');
@@ -3090,54 +3368,44 @@ function copyProgressSummary() {
   }
 }
 function renderProgressModal() {
-  const cardsEl = document.getElementById('progCards');
+  const miniBarEl = document.getElementById('progMiniBar');
   const tabsEl = document.getElementById('progTabs');
   const bodyEl = document.getElementById('progBody');
-  if (!cardsEl || !bodyEl) return;
+  const saveBtn = document.getElementById('btnProgSave');
+  const qInp = document.getElementById('progSearchInp');
+  if (!bodyEl) return;
+  const prevScroll = bodyEl.scrollTop;
   const doneOrds = DATA.orders.filter(o => isDoneVal(doneMap[o.paso]));
   const pendOrds = DATA.orders.filter(o => !isDoneVal(doneMap[o.paso]));
-  const deudaDone = doneOrds.reduce((s, o) => s + (o.deuda || 0), 0);
-  const deudaPend = pendOrds.reduce((s, o) => s + (o.deuda || 0), 0);
-  const cortesTot = DATA.orders.filter(o => !o.is_recox).length;
-  const cortesDone = doneOrds.filter(o => !o.is_recox).length;
-  const recoxTot = DATA.orders.filter(o => o.is_recox).length;
-  const recoxDone = doneOrds.filter(o => o.is_recox).length;
-  const novTot = DATA.orders.filter(o => o.is_alert).length;
-  const novDone = doneOrds.filter(o => o.is_alert).length;
   const pct = DATA.orders.length ? Math.round((doneOrds.length / DATA.orders.length) * 100) : 0;
-  const near = window.getNearestPendingInfo ? window.getNearestPendingInfo() : null;
-  const nearHint = (near && near.hasGps && near.order) ? (`Más cercana: #${near.order.paso} (${formatDist(near.distM)})`) : 'Por gestionar';
-  const kmTxt = calcTrailKm(trailPts).toFixed(1);
 
-  cardsEl.innerHTML = `
-    <div class="prog-card ok">
-      <div class="prog-card-lbl">✅ Realizadas / Ejecutadas</div>
-      <div class="prog-card-val">${doneOrds.length} / ${DATA.orders.length} (${pct}%)</div>
-      <div class="prog-card-sub">Deuda: ${fmtCop(deudaDone)}</div>
-    </div>
-    <div class="prog-card pend">
-      <div class="prog-card-lbl">⏳ Pendientes</div>
-      <div class="prog-card-val">${pendOrds.length} órdenes</div>
-      <div class="prog-card-sub">${nearHint} · ${fmtCop(deudaPend)}</div>
-    </div>
-    <div class="prog-card">
-      <div class="prog-card-lbl">✂️ Cortes · ⚡ Reconexiones</div>
-      <div class="prog-card-val" style="font-size:13.5px">Cortes: ${cortesDone}/${cortesTot} · Recox: ${recoxDone}/${recoxTot}</div>
-      <div class="prog-card-sub">Novedades GPS: ${novDone}/${novTot}</div>
-    </div>
-    <div class="prog-card">
-      <div class="prog-card-lbl">👣 Recorrido hoy · Guardado</div>
-      <div class="prog-card-val" style="font-size:13.5px">${kmTxt} km</div>
-      <div class="prog-card-sub">Guardado automático activo ✓</div>
-    </div>`;
+  if (miniBarEl) {
+    const saveBadgeCls = progDirty ? 'dirty' : (progSavedAt ? 'saved' : '');
+    const saveBadgeTxt = progDirty
+      ? '● Toca Guardar'
+      : (progSavedAt ? `✅ Guardado ${progSavedAt}` : '💾 Listo para guardar');
+    miniBarEl.innerHTML = `
+      <div class="prog-pill-grp">
+        <span class="prog-pill ok">✅ ${doneOrds.length}/${DATA.orders.length} (${pct}%)</span>
+        <span class="prog-pill pend">⏳ ${pendOrds.length} pend.</span>
+      </div>
+      <span class="prog-save-badge ${saveBadgeCls}" id="progSaveBadge">${saveBadgeTxt}</span>`;
+  }
+
+  if (saveBtn) {
+    saveBtn.className = 'prog-save-btn ' + (progDirty ? 'dirty' : (progSavedAt ? 'saved' : ''));
+    saveBtn.textContent = progDirty
+      ? `💾 GUARDAR CAMBIOS (${doneOrds.length}/${DATA.orders.length})`
+      : (progSavedAt ? `✅ GUARDADO · ${progSavedAt} (${doneOrds.length}/${DATA.orders.length})` : `💾 GUARDAR (${doneOrds.length}/${DATA.orders.length})`);
+  }
 
   if (tabsEl) {
     tabsEl.querySelectorAll('.prog-tab').forEach(tb => {
       const t = tb.getAttribute('data-tab');
       tb.classList.toggle('active', t === progressTab);
-      if (t === 'visited') tb.textContent = `✅ Realizadas / Ejecutadas (${doneOrds.length})`;
-      if (t === 'pending') tb.textContent = `⏳ Pendientes (${pendOrds.length})`;
-      if (t === 'all') tb.textContent = `📋 Todas (${DATA.orders.length})`;
+      if (t === 'all') tb.textContent = `Todas (${DATA.orders.length})`;
+      if (t === 'pending') tb.textContent = `⏳ Pend. (${pendOrds.length})`;
+      if (t === 'visited') tb.textContent = `✅ Realizadas (${doneOrds.length})`;
     });
   }
 
@@ -3146,8 +3414,12 @@ function renderProgressModal() {
   if (progressTab === 'pending' && gps) {
     list.sort((a, b) => haversineMeters(gps[0], gps[1], a.disp_lat, a.disp_lon) - haversineMeters(gps[0], gps[1], b.disp_lat, b.disp_lon));
   }
+  const q = (qInp && qInp.value ? qInp.value : '').trim().toLowerCase();
+  if (q) {
+    list = list.filter(o => `${o.paso} ${o.direccion} ${o.barrio || ''} ${o.cliente} ${o.nombre || ''} ${o.tipo_tdc || ''}`.toLowerCase().includes(q));
+  }
   if (!list.length) {
-    bodyEl.innerHTML = `<div style="padding:20px;text-align:center;color:#5f6368;font-size:12.5px">${progressTab === 'visited' ? 'Todavía no has marcado paradas como realizadas (✓ OK).' : 'No hay órdenes en esta lista.'}</div>`;
+    bodyEl.innerHTML = `<div style="padding:18px;text-align:center;color:#5f6368;font-size:12px">${progressTab === 'visited' ? 'Todavía no hay paradas marcadas como realizadas / ejecutadas.' : 'No hay paradas que coincidan.'}</div>`;
     return;
   }
   bodyEl.innerHTML = list.map(o => {
@@ -3156,24 +3428,28 @@ function renderProgressModal() {
     const dAt = doneTimeOf(dv);
     const dM = (!isD && gps) ? haversineMeters(gps[0], gps[1], o.disp_lat, o.disp_lon) : null;
     const bCol = (o.desenrutada || o.extreme_outlier) ? '#f9a825' : (o.is_recox ? '#188038' : DATA.meta.color);
+    const stepBg = (o.desenrutada || o.extreme_outlier) ? '#e37400' : (o.is_recox ? '#188038' : DATA.meta.color);
+    const statTxt = isD
+      ? (`✅ Realizada / Ejecutada` + (dAt ? ` · ${escHtml(dAt)}` : ''))
+      : (`⏳ Pendiente` + (dM !== null ? ` · ${formatDist(dM)}` : ''));
+    const addrTxt = `${escHtml(o.direccion)}${o.barrio ? (' · ' + escHtml(o.barrio)) : ''}`;
+    const btnCls = isD ? 'undo' : 'do';
+    const btnTxt = isD ? '↩ Desmarcar' : '✅ Marcar';
     return `
-      <div class="stop-card ${isD ? 'done' : ''}" style="border-left-color:${bCol}" onclick="closeProgressModal(); focusOrder(${o.paso});">
-        <div class="stop-top">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <input type="checkbox" ${isD ? 'checked' : ''} onclick="event.stopPropagation(); toggleDone(${o.paso}, this.checked)"/>
-            <span class="stop-num ${o.is_recox ? 'recox' : ''}" style="${!o.is_recox ? 'background:'+DATA.meta.color : ''}">Paso #${o.paso} · ${escHtml(o.tipo_tdc)}</span>
-            ${o.codigo_tdc ? `<span class="tdc-code-pill">TdC ${escHtml(o.codigo_tdc)}</span>` : ''}
-            ${isD ? `<span style="font-size:10.5px;font-weight:900;color:#137333">✓ Realizada ${escHtml(dAt || 'OK')}</span>` : (dM !== null ? `<span class="dist-near-tag">📍 ${formatDist(dM)}</span>` : '')}
+      <div class="mark-row ${isD ? 'done' : ''}" style="border-left-color:${bCol}">
+        <div class="mark-row-left" onclick="focusOrderFromChecklist(${o.paso})" title="Toca para ver en el mapa">
+          <div class="mark-row-top">
+            <span class="mark-step" style="background:${stepBg}">Paso #${o.paso}</span>
+            <span class="mark-status ${isD ? 'ok' : 'pend'}">${statTxt}</span>
           </div>
-          <span class="stop-deuda">${fmtCop(o.deuda)}</span>
+          <div class="mark-addr">📍 ${addrTxt}</div>
         </div>
-        <div class="stop-addr">📍 ${escHtml(o.direccion)} · <b>${escHtml(o.cliente)}</b>${o.nombre ? (' · ' + escHtml(o.nombre)) : ''}</div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:11px;color:#5f6368">
-          <span>Med: ${escHtml(o.medidor)} · ${fmtCop(o.deuda)}</span>
-          <button type="button" class="mini-btn" style="padding:2px 8px" onclick="event.stopPropagation(); closeProgressModal(); startInPageNavigation(${o.paso});">🧭 Ir</button>
+        <div class="mark-row-acts">
+          <button type="button" class="mark-btn ${btnCls}" onclick="event.stopPropagation(); checklistToggleDone(${o.paso}, ${!isD})">${btnTxt}</button>
         </div>
       </div>`;
   }).join('');
+  bodyEl.scrollTop = prevScroll;
 }
 function openGuideModal() {
   const gm = document.getElementById('guideModal');
@@ -3285,4 +3561,10 @@ try {
   }
 } catch (e) {}
 updateQuickNavBtn();
+checkReturnFromGoogleMaps(false);
+window.addEventListener('pageshow', () => checkReturnFromGoogleMaps(true));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) saveCurrentViewNow();
+  else checkReturnFromGoogleMaps(true);
+});
 </script></body></html>
