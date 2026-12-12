@@ -225,24 +225,7 @@
     display: inline-block; background: #e6f4ea; color: #137333; border: 1px solid #81c995;
     border-radius: 10px; padding: 1px 6px; font-size: 9.8px; font-weight: 800; margin-left: 4px;
   }
-  .voice-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-  .v-preset-btn {
-    flex: 1; min-width: 92px; padding: 7px 8px; border-radius: 8px; border: 1.5px solid #dadce0;
-    background: #f8f9fa; color: #202124; font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center;
-  }
-  .v-preset-btn.active { background: #e8f0fe; color: #174ea6; border-color: #1a73e8; }
-  .v-choice {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 8px 10px; border: 1px solid #e8eaed; border-radius: 8px; background: #fff; cursor: pointer;
-  }
-  .v-choice.active { border-color: #1a73e8; background: #eef4ff; }
-  .v-choice-meta { min-width: 0; flex: 1; }
-  .v-choice-name { font-size: 12px; font-weight: 800; color: #202124; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .v-choice-lang { font-size: 10.2px; color: #5f6368; }
-  .v-choice-btn {
-    border: none; background: #1a73e8; color: #fff; border-radius: 14px;
-    padding: 5px 10px; font-size: 11px; font-weight: 800; cursor: pointer; flex-shrink: 0;
-  }
+  .voice-presets, .v-preset-btn, .v-choice { display: none; }
   .guide-list { display: flex; flex-direction: column; gap: 8px; padding: 12px; overflow-y: auto; }
   .guide-item {
     border: 1px solid #e8eaed; border-left: 4px solid #1a73e8; border-radius: 8px;
@@ -251,8 +234,47 @@
   .guide-item.ok { border-left-color: #0f9d58; background: #f3fbf6; }
   .guide-item b { color: #174ea6; display: block; margin-bottom: 2px; font-size: 12.4px; }
   .guide-item.ok b { color: #137333; }
+  .nav-quick-strip {
+    display: none; gap: 6px; width: 100%;
+  }
+  .gmaps-top-wrap.navigating .nav-quick-strip { display: flex; }
+  .nav-done-btn {
+    flex: 1.15; min-width: 0; border-radius: 16px; min-height: 36px; padding: 5px 10px;
+    background: linear-gradient(135deg, #0f9d58, #0b8043); color: #fff; border: none;
+    box-shadow: 0 3px 10px rgba(15,157,88,0.34); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-family: inherit; font-size: 11.4px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .nav-day-route-btn {
+    flex: 0.9; min-width: 0; border-radius: 16px; min-height: 36px; padding: 5px 9px;
+    background: rgba(255,255,255,0.97); color: #0b8043; border: 2px solid #0f9d58;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.22); cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+    font-family: inherit; font-size: 11.2px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .nav-done-btn:active, .nav-day-route-btn:active, .gms-day-route-btn:active, .gms-peek-done-big:active { transform: scale(0.99); }
+  .gms-day-route-bar { padding: 0 12px 6px; flex-shrink: 0; background: #fff; }
+  .gms-day-route-btn {
+    width: 100%; border-radius: 14px; min-height: 34px; padding: 6px 10px;
+    background: linear-gradient(135deg, #0b8043, #137333); color: #fff; border: none;
+    font-family: inherit; font-size: 11.8px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: 0 2px 6px rgba(11,128,67,0.28);
+  }
+  .gms-peek-done-big {
+    width: 100%; border-radius: 12px; min-height: 34px; padding: 6px 10px; margin-top: 3px;
+    background: linear-gradient(135deg, #0f9d58, #0b8043); color: #fff; border: none;
+    box-shadow: 0 2px 7px rgba(15,157,88,0.3); cursor: pointer;
+    font-family: inherit; font-size: 11.8px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.2px;
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .list-mark-btn {
+    border: 1.5px solid #0f9d58; background: #e6f4ea; color: #137333;
+    border-radius: 12px; padding: 3px 9px; font-size: 10.6px; font-weight: 900; cursor: pointer;
+  }
+  .list-mark-btn.done { background: #5f6368; color: #fff; border-color: #5f6368; }
   .leaflet-top.leaflet-right { top: 266px !important; }
-  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 112px !important; }
+  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 162px !important; }
   .map-wrap.is-general-map .leaflet-top.leaflet-right { top: 138px !important; }
 
   /* Google Maps Bottom Place Sheet (Mobile <= 720px) */
@@ -365,9 +387,23 @@
   .pop-lbl { font-weight: 700; color: #5f6368; width: 41%; font-size: 10.5px; text-transform: uppercase; padding-right: 6px !important; }
   .pop-val { color: #202124; font-weight: 500; word-break: break-word; }
   .pop-val.deuda { color: #c62828; font-weight: 700; font-size: 12.5px; }
-  .pop-tag { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 10.5px; font-weight: 700; }
-  .pop-tag.corte { background: #fce8e6; color: #c5221f; }
-  .pop-tag.recox { background: #e6f4ea; color: #137333; }
+  .pop-tag { display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 900; letter-spacing: 0.2px; text-transform: uppercase; }
+  .pop-tag.corte { background: #c62828; color: #fff; box-shadow: 0 1px 3px rgba(198,40,40,0.35); }
+  .pop-tag.recox { background: #137333; color: #fff; box-shadow: 0 1px 3px rgba(19,115,51,0.35); }
+  .tdc-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900;
+    letter-spacing: 0.2px; text-transform: uppercase; line-height: 1.15;
+  }
+  .tdc-badge.corte { background: #b71c1c; color: #ffffff; box-shadow: 0 1px 3px rgba(183,28,28,0.35); }
+  .tdc-badge.recox { background: #137333; color: #ffffff; box-shadow: 0 1px 3px rgba(19,115,51,0.35); }
+  .tdc-code-pill {
+    display: inline-block; background: #102a43; color: #ffffff;
+    border-radius: 6px; padding: 2px 7px; font-size: 10.6px; font-weight: 900;
+    letter-spacing: 0.2px;
+  }
+  .gms-info-card.tdc-hi-card { background: #fff5f5; border: 2px solid #c62828; }
+  .gms-info-card.tdc-hi-card.recox { background: #eefaf1; border: 2px solid #137333; }
   .pop-warn { background: #fef7e0; color: #b06000; padding: 5px 8px; border-radius: 5px; font-size: 10.8px; margin-top: 5px; font-weight: 600; }
   .pop-foot { display: flex; gap: 6px; margin-top: 7px; }
   .pop-btn { flex: 1; text-align: center; text-decoration: none; padding: 6px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff !important; background: #1a73e8; border: none; cursor: pointer; }
@@ -393,7 +429,9 @@
     .sidebar { position: absolute; height: 100%; width: 325px; }
     .sb-header { position: relative; padding-right: 40px; }
     .sb-close-mob { display: inline-block; }
-    .leaflet-control-zoom { display: none !important; }
+    .leaflet-bottom.leaflet-right { bottom: 126px; right: 10px !important; margin: 0 !important; z-index: 965 !important; }
+    .leaflet-control-zoom { margin: 0 !important; border: 1px solid #dadce0 !important; border-radius: 14px !important; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.28) !important; }
+    .leaflet-control-zoom a { width: 38px !important; height: 34px !important; line-height: 34px !important; font-size: 19px !important; font-weight: 900 !important; color: #174ea6 !important; }
     .leaflet-top, .leaflet-bottom { z-index: 940 !important; }
     .toggle-sb-btn { padding: 5px 9px; font-size: 11px; border-radius: 18px; }
     .gps-fab { bottom: 26px; width: 42px; height: 42px; transition: opacity 0.15s; }
@@ -402,11 +440,13 @@
     .offline-toast { bottom: 26px; }
     .map-wrap.sheet-is-peek .gps-fab { bottom: 112px; }
     .map-wrap.sheet-is-peek .compass-fab { bottom: 162px; }
+    .map-wrap.sheet-is-peek .leaflet-bottom.leaflet-right { bottom: 256px; }
     .map-wrap.sheet-is-peek .legend-box, .map-wrap.sheet-is-peek .offline-toast { bottom: 112px; }
     .map-wrap.sheet-is-half .gps-fab { bottom: calc(49vh + 12px); }
     .map-wrap.sheet-is-half .compass-fab { bottom: calc(49vh + 62px); }
+    .map-wrap.sheet-is-half .leaflet-bottom.leaflet-right { bottom: calc(49vh + 114px); }
     .map-wrap.sheet-is-half .legend-box, .map-wrap.sheet-is-half .offline-toast { bottom: calc(49vh + 12px); }
-    .map-wrap.sheet-is-list .gps-fab, .map-wrap.sheet-is-list .compass-fab { opacity: 0; pointer-events: none; }
+    .map-wrap.sheet-is-list .gps-fab, .map-wrap.sheet-is-list .compass-fab, .map-wrap.sheet-is-list .leaflet-control-zoom { opacity: 0; pointer-events: none; }
     .map-wrap.sheet-is-list .offline-toast { bottom: calc(74vh + 10px); }
 
     .gmaps-sheet {
@@ -418,7 +458,7 @@
       overflow: hidden;
     }
     .map-wrap.sheet-is-closed .gmaps-sheet { display: none !important; }
-    .map-wrap.sheet-is-peek .gmaps-sheet { max-height: 98px; }
+    .map-wrap.sheet-is-peek .gmaps-sheet { max-height: 158px; }
     .map-wrap.sheet-is-half .gmaps-sheet { max-height: 49vh; }
     .map-wrap.sheet-is-list .gmaps-sheet { max-height: 74vh; }
 
@@ -624,6 +664,10 @@
           <button type="button" class="nav-hud-exit" onclick="stopInPageNavigation()" title="Volver al mapa sin perder esta ruta">⏸ Mapa</button>
         </div>
       </div>
+      <div class="nav-quick-strip">
+        <button type="button" class="nav-done-btn" id="btnNavMarkDone" onclick="markActiveNavExecuted()" title="Marcar esta parada como ejecutada / realizada">✅ MARCAR REALIZADA</button>
+        <button type="button" class="nav-day-route-btn" id="btnNavDayRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver todas las paradas de la ruta del día">🛣️ RUTA DEL DÍA (29)</button>
+      </div>
       <div class="gmaps-search-pill">
         <button class="gmaps-menu-btn" onclick="toggleSidebar()" title="Lista de ruta (29)">☰</button>
         <input type="text" id="topSearchBox" class="gmaps-search-inp" placeholder="Buscar cliente, titular, medidor, dir..." autocomplete="off"/>
@@ -641,19 +685,18 @@
         </button>
       </div>
       <button type="button" class="near-suggest-pill" id="nearSuggestPill" onclick="focusNearestPendingStop()"></button>
-      <button type="button" class="gmaps-view-route-btn" id="btnViewRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver toda la ruta y paradas">
-        <span class="vroute-main">🛣️ VER TODA LA RUTA Y PARADAS</span>
+      <button type="button" class="gmaps-view-route-btn" id="btnViewRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver toda la ruta del día y paradas">
+        <span class="vroute-main">🛣️ VER RUTA DEL DÍA</span>
         <span class="vroute-sub">29 PARADAS</span>
       </button>
       <button type="button" class="offline-big-btn" id="btnOffline" onclick="saveMapOffline(DATA.orders)" title="Descargar calles y ruta para abrir sin datos móviles">📥 GUARDAR RUTA PARA VER SIN INTERNET</button>
       <div class="gmaps-voice-row">
         <button type="button" class="voice-big-btn" id="btnVoiceTop" onclick="toggleNavVoice()" title="Activar o desactivar indicaciones por voz">🔊 VOZ: ACTIVA</button>
-        <button type="button" class="voice-pick-btn" id="btnVoicePick" onclick="openVoiceModal()" title="Elegir tono y voz agradable">🎙️ TONO</button>
         <button type="button" class="realizadas-top-btn" id="btnRealizadasTop" onclick="openProgressModal()" title="Ver realizadas, ejecutadas, pendientes y deuda">✅ REALIZADAS 0/29</button>
       </div>
       <div class="gmaps-chips">
         <button class="toggle-sb-btn" id="btnGuideHelp" onclick="openGuideModal()" title="Ver para qué sirve cada botón y pestaña">❓ Ayuda</button>
-        <button class="toggle-sb-btn auto-rot-on" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Rotar mapa automáticamente hacia tu dirección">🧭 Auto-giro: ON</button>
+        <button class="toggle-sb-btn auto-rot-on" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Rotar y autocentrar el mapa hacia tu dirección">🧭 Giro + Centro: ON</button>
         <button class="toggle-sb-btn active" id="btnTopLabels" onclick="cycleLabelMode()" title="Cambiar etiquetas en mapa: Direcciones → +Info → Oculto">📍 Direcciones</button>
         <button class="toggle-sb-btn" onclick="openDataTable()" title="Lista completa de clientes, medidores, deudas y direcciones">📊 Tabla</button>
         <button class="toggle-sb-btn active" id="btnLegend" onclick="toggleLegend()" title="Mostrar / ocultar significado de colores">📌 Colores</button>
@@ -713,8 +756,9 @@
       <div class="guide-item"><b>🛣️ VER TODA LA RUTA Y PARADAS</b>Aleja el mapa para ver las 29 paradas completas, la línea de ruta y tu recorrido real en verde.</div>
       <div class="guide-item"><b>✅ REALIZADAS / EJECUTADAS</b>Abre el resumen de cuántas órdenes llevas ejecutadas, pendientes, cortes, reconexiones, deuda gestionada y lista filtrada.</div>
       <div class="guide-item"><b>📥 GUARDAR RUTA PARA VER SIN INTERNET</b>Descarga las calles y el mapa antes de entrar a zona sin señal.</div>
-      <div class="guide-item"><b>🔊 VOZ / 🎙️ TONO</b>Enciende o silencia la voz guía y permite elegir tono cálido o probar voces del celular.</div>
-      <div class="guide-item"><b>📊 Tabla / 📍 Direcciones / 🧭 Auto-giro / 📌 Colores</b><b>Tabla</b> abre la lista completa con deudas; <b>Direcciones</b> muestra direcciones en pines; <b>Auto-giro</b> rota con tu movimiento; <b>Colores</b> explica los pines.</div>
+      <div class="guide-item"><b>🔊 VOZ</b>Enciende o silencia las indicaciones por voz ágiles durante el recorrido.</div>
+      <div class="guide-item"><b>➕➖ Zoom y 🎯 Ver destino</b>Puedes acercar o alejar libremente el mapa con dedos o botones <b>+ / −</b> en cualquier momento, y tocar <b>🎯 Ver destino</b> para ver dónde queda la llegada.</div>
+      <div class="guide-item"><b>📊 Tabla / 📍 Direcciones / 🧭 Giro + Centro / 📌 Colores</b><b>Tabla</b> abre la lista completa con deudas; <b>Direcciones</b> muestra direcciones en pines; <b>Giro + Centro</b> rota con tu avance; <b>Colores</b> explica los pines.</div>
       <div class="guide-item ok"><b>💾 ¿Se guarda todo automático?</b>¡Sí! Cada parada marcada <b>✓ OK</b>, tu recorrido GPS y tu ruta en curso se <b>guardan solos en este celular</b>. Si le das Atrás o cierras Chrome, al volver retomas donde ibas.</div>
     </div>
   </div>
@@ -737,26 +781,6 @@
       <button type="button" class="prog-tab" data-tab="all" onclick="setProgressTab('all')">📋 Todas</button>
     </div>
     <div class="modal-body" id="progBody" style="padding:10px 12px"></div>
-  </div>
-</div>
-
-<!-- MODAL SELECTOR DE VOZ Y TONO -->
-<div class="modal-bg" id="voiceModal" onclick="if(event.target===this) closeVoiceModal()">
-  <div class="modal-box" style="max-width:480px">
-    <div class="modal-hdr" style="background:#C2185B">
-      <h2>🎙️ Elegir tono y voz agradable</h2>
-      <button class="modal-close" onclick="closeVoiceModal()">✖ Cerrar</button>
-    </div>
-    <div class="guide-list">
-      <div style="font-size:11.5px;color:#3c4043">Elige el estilo que más te guste y prueba las voces instaladas en tu celular o navegador:</div>
-      <div class="voice-presets" id="voicePresets">
-        <button type="button" class="v-preset-btn" data-style="calida" onclick="setVoiceStyle('calida')">✨ Cálida suave</button>
-        <button type="button" class="v-preset-btn" data-style="natural" onclick="setVoiceStyle('natural')">😊 Natural</button>
-        <button type="button" class="v-preset-btn" data-style="agil" onclick="setVoiceStyle('agil')">⚡ Ágil</button>
-      </div>
-      <div id="voiceListBox" style="display:flex;flex-direction:column;gap:6px"></div>
-      <div style="font-size:10.5px;color:#5f6368;background:#f8f9fa;border-radius:7px;padding:7px 9px">💡 En <b>Chrome Android</b> o <b>Edge</b>, las voces marcadas <i>Natural / Online / Google</i> suenan mucho más fluidas y agradables.</div>
-    </div>
   </div>
 </div>
 
@@ -834,10 +858,10 @@ function buildPopupHtml(o, allowDone, doneVal) {
         <tr><td class="pop-lbl">N° Cliente</td><td class="pop-val"><b>${escHtml(o.cliente)}</b> <span style="color:#5f6368;font-size:10.5px">(Cta: ${escHtml(o.cuenta)})</span></td></tr>
         <tr><td class="pop-lbl">Medidor</td><td class="pop-val"><b>${escHtml(o.medidor)}</b></td></tr>
         <tr><td class="pop-lbl">Deuda</td><td class="pop-val deuda">${fmtCop(o.deuda)}</td></tr>
-        <tr><td class="pop-lbl">Tipo de TdC</td><td class="pop-val"><span class="pop-tag ${st.tagCls}">${escHtml(o.tipo_tdc)}</span><div style="font-size:10px;color:#5f6368;margin-top:2px">${escHtml(o.ciclo_trabajo)}</div></td></tr>
+        <tr><td class="pop-lbl">Tipo de TdC</td><td class="pop-val"><span class="tdc-badge ${st.tagCls}">${escHtml(o.tipo_tdc)}</span><div style="font-size:10.5px;color:#202124;font-weight:700;margin-top:3px">${escHtml(o.ciclo_trabajo)}</div></td></tr>
         <tr><td class="pop-lbl">Visita Anterior</td><td class="pop-val"><b>${escHtml(o.visita_anterior)}</b><div style="font-size:10px;color:#5f6368;margin-top:2px">${escHtml(o.tipificacion)}</div></td></tr>
         <tr><td class="pop-lbl">Dirección</td><td class="pop-val"><b>${escHtml(o.direccion)}</b><div style="font-size:10.5px;color:#5f6368">${escHtml(o.barrio)} · ${escHtml(o.municipio)}</div></td></tr>
-        <tr><td class="pop-lbl">TdC / Ruta</td><td class="pop-val" style="font-size:10.5px">TdC: ${escHtml(o.codigo_tdc)} · Ciclo ${escHtml(o.ciclo)} · Gpo ${escHtml(o.grupo)}</td></tr>
+        <tr><td class="pop-lbl">TdC / Ruta</td><td class="pop-val" style="font-size:11px"><span class="tdc-code-pill">TdC ${escHtml(o.codigo_tdc)}</span> · <b>Ciclo ${escHtml(o.ciclo)} · Gpo ${escHtml(o.grupo)}</b></td></tr>
       </table>
       ${warnBox}
       ${doneAction}
@@ -1000,7 +1024,7 @@ function initRotateAndCompass(map, startAuto) {
     if (btn) btn.classList.toggle('auto', autoRotate);
     if (chip) {
       chip.classList.toggle('auto-rot-on', autoRotate);
-      chip.textContent = autoRotate ? '🧭 Auto-giro: ON' : '🧭 Auto-giro';
+      chip.textContent = autoRotate ? '🧭 Giro + Centro: ON' : '🧭 Giro + Centro';
     }
   };
 
@@ -1018,16 +1042,31 @@ function initRotateAndCompass(map, startAuto) {
     map.setBearing(next);
   };
 
-  const onDeviceOrient = (e) => {
-    let h = null;
+  let didAbsOrient = false;
+  const parseOrientHeading = (e) => {
     if (typeof e.webkitCompassHeading === 'number' && isFinite(e.webkitCompassHeading)) {
-      h = e.webkitCompassHeading;
-    } else if (typeof e.alpha === 'number' && isFinite(e.alpha)) {
+      return e.webkitCompassHeading;
+    }
+    if (typeof e.alpha === 'number' && isFinite(e.alpha)) {
       const screenAngle = (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number')
         ? window.screen.orientation.angle
         : (typeof window.orientation === 'number' ? window.orientation : 0);
-      h = (360 - e.alpha + screenAngle + 360) % 360;
+      return (360 - e.alpha + screenAngle + 360) % 360;
     }
+    return null;
+  };
+  const onDeviceOrientAbs = (e) => {
+    const h = parseOrientHeading(e);
+    if (h === null || !isFinite(h)) return;
+    didAbsOrient = true;
+    if (window._gpsSetHeading) window._gpsSetHeading(h);
+    if (autoRotate && (Date.now() - lastGpsHeadingMs > 3500)) {
+      smoothRotateToHeading(h);
+    }
+  };
+  const onDeviceOrientRel = (e) => {
+    if (didAbsOrient && e.absolute !== true && typeof e.webkitCompassHeading !== 'number') return;
+    const h = parseOrientHeading(e);
     if (h === null || !isFinite(h)) return;
     if (window._gpsSetHeading) window._gpsSetHeading(h);
     if (autoRotate && (Date.now() - lastGpsHeadingMs > 3500)) {
@@ -1039,8 +1078,12 @@ function initRotateAndCompass(map, startAuto) {
     if (compassBound) return;
     if (!('ondeviceorientationabsolute' in window || 'ondeviceorientation' in window)) return;
     compassBound = true;
-    const evName = ('ondeviceorientationabsolute' in window) ? 'deviceorientationabsolute' : 'deviceorientation';
-    window.addEventListener(evName, onDeviceOrient, true);
+    if ('ondeviceorientationabsolute' in window) {
+      window.addEventListener('deviceorientationabsolute', onDeviceOrientAbs, true);
+    }
+    if ('ondeviceorientation' in window) {
+      window.addEventListener('deviceorientation', onDeviceOrientRel, true);
+    }
   };
 
   window.feedGpsHeading = function(headingDeg, speedMps) {
@@ -1075,7 +1118,8 @@ function initRotateAndCompass(map, startAuto) {
     if (map.touchRotate) map.touchRotate.enable();
     ensureCompassListener();
     updateAutoUi();
-    if (!silent) showOfflineToast('🧭 Auto-giro ACTIVO: el mapa rota solo al moverte o girar el celular.', 3200);
+    if (window._onAutoRotateActivated) window._onAutoRotateActivated();
+    if (!silent) showOfflineToast('🧭 Giro + Autocentrado ACTIVO: el mapa rota y centra hacia donde vas.', 3200);
   };
 
   window.toggleAutoRotate = function() {
@@ -1156,7 +1200,9 @@ function initRotateAndCompass(map, startAuto) {
 
 function initLiveGps(map, autoStart, opts) {
   let watchId = null, userMarker = null, accCircle = null, followMe = false, gpsWanted = false, everFocused = false, userDraggedOffCenter = false;
-  let lastHeading = null, lastFix = null, lastCamUserLL = null;
+  let lastHeading = null, lastFix = null, lastCamUserLL = null, lastCamBearing = null, prevMotionLL = null;
+  let rotateCenterTimer = null, dragAutoRecenterTimer = null, explicitOverview = false;
+  let userPreferredZoom = null, programmaticZoom = false;
   const fab = document.getElementById('gpsFab');
   const sbBtn = document.getElementById('btnGpsSb');
   const recenterEl = document.getElementById('recenterPill');
@@ -1219,26 +1265,50 @@ function initLiveGps(map, autoStart, opts) {
     const dLon = (distAheadM * Math.sin(rad)) / (111320 * Math.max(0.15, Math.cos(lat * Math.PI / 180)));
     return [lat + dLat, lon + dLon];
   };
-  const snapCameraToUser = (ll, forceZoom) => {
+  map.on('zoomend', () => {
+    if (!programmaticZoom) userPreferredZoom = map.getZoom();
+  });
+  const snapCameraToUser = (ll, forceZoom, resetZoom) => {
     const lat = Array.isArray(ll) ? ll[0] : ll.lat;
     const lon = Array.isArray(ll) ? ll[1] : ll.lng;
+    if (resetZoom) userPreferredZoom = null;
     const curZ = map.getZoom();
     const minNavZ = getTargetNavZoom();
-    const targetZ = forceZoom ? Math.max(curZ, minNavZ) : Math.max(curZ, window._isNavigatingActive ? 17 : 16);
+    const targetZ = resetZoom ? minNavZ : (userPreferredZoom !== null ? userPreferredZoom : (forceZoom ? Math.max(curZ, minNavZ) : curZ));
     lastCamUserLL = [lat, lon];
-    map.setView(computeNavCameraCenter(lastCamUserLL, targetZ), targetZ, { animate: false });
+    lastCamBearing = (typeof map.getBearing === 'function') ? (map.getBearing() || 0) : 0;
+    programmaticZoom = true;
+    try {
+      map.setView(computeNavCameraCenter(lastCamUserLL, targetZ), targetZ, { animate: false });
+    } finally {
+      programmaticZoom = false;
+    }
   };
   const centerMapOnUser = (ll) => {
-    const z = map.getZoom();
-    const minZ = getTargetNavZoom();
-    if (z < (minZ - 1)) {
-      snapCameraToUser(ll, true);
-      return;
-    }
     if (!lastCamUserLL || haversineMeters(lastCamUserLL[0], lastCamUserLL[1], ll[0], ll[1]) >= 6) {
-      snapCameraToUser(ll, false);
+      snapCameraToUser(ll, false, false);
     }
   };
+  // Re-center ahead automatically whenever the phone/map rotates in place (> 8 deg)
+  map.on('rotate', () => {
+    if (!followMe || !userMarker || !window._isNavigatingActive) return;
+    const curB = (typeof map.getBearing === 'function') ? (map.getBearing() || 0) : 0;
+    const diff = (lastCamBearing === null) ? 999 : Math.abs((((curB - lastCamBearing + 540) % 360) - 180));
+    if (diff >= 8) {
+      clearTimeout(rotateCenterTimer);
+      rotateCenterTimer = setTimeout(() => {
+        if (followMe && userMarker && window._isNavigatingActive) {
+          snapCameraToUser(userMarker.getLatLng(), false);
+        }
+      }, 140);
+    }
+  });
+  const handleViewportTurn = debounceFn(() => {
+    try { map.invalidateSize({ pan: false }); } catch (e) {}
+    if (followMe && userMarker) snapCameraToUser(userMarker.getLatLng(), false);
+  }, 180);
+  window.addEventListener('orientationchange', handleViewportTurn);
+  map.on('resize', handleViewportTurn);
   const startWatch = (silentErr) => {
     if (!navigator.geolocation || watchId !== null) return;
     const dotIcon = L.divIcon({
@@ -1255,6 +1325,13 @@ function initLiveGps(map, autoStart, opts) {
         if (typeof pos.coords.heading === 'number' && isFinite(pos.coords.heading) && pos.coords.heading >= 0) {
           if (window.feedGpsHeading) window.feedGpsHeading(pos.coords.heading, pos.coords.speed);
           else lastHeading = pos.coords.heading;
+        } else if (prevMotionLL && haversineMeters(prevMotionLL[0], prevMotionLL[1], ll[0], ll[1]) >= 4) {
+          const moveBrg = bearingDeg(prevMotionLL[0], prevMotionLL[1], ll[0], ll[1]);
+          if (window.feedGpsHeading) window.feedGpsHeading(moveBrg, (typeof pos.coords.speed === 'number' && isFinite(pos.coords.speed)) ? pos.coords.speed : 1.5);
+          else lastHeading = moveBrg;
+        }
+        if (!prevMotionLL || haversineMeters(prevMotionLL[0], prevMotionLL[1], ll[0], ll[1]) >= 4) {
+          prevMotionLL = ll;
         }
         if (!userMarker) {
           accCircle = L.circle(ll, { radius: acc, color: '#1a73e8', fillColor: '#4285f4', fillOpacity: 0.16, weight: 1 }).addTo(map);
@@ -1279,7 +1356,20 @@ function initLiveGps(map, autoStart, opts) {
   window.snapNavCameraBearing = function() {
     if (followMe && userMarker) snapCameraToUser(userMarker.getLatLng(), true);
   };
+  window._onAutoRotateActivated = function() {
+    clearTimeout(dragAutoRecenterTimer);
+    explicitOverview = false;
+    if (gpsWanted || window._isNavigatingActive) {
+      followMe = true;
+      everFocused = true;
+      userDraggedOffCenter = false;
+      syncRecenter();
+      if (userMarker) snapCameraToUser(userMarker.getLatLng(), false);
+    }
+  };
   window.pauseGpsFollowForOverview = function() {
+    clearTimeout(dragAutoRecenterTimer);
+    explicitOverview = true;
     followMe = false;
     if (window._isNavigatingActive || (gpsWanted && everFocused)) {
       userDraggedOffCenter = true;
@@ -1288,18 +1378,22 @@ function initLiveGps(map, autoStart, opts) {
   };
   window.ensureGpsFollowAndRotate = function() {
     if (!navigator.geolocation) return false;
+    clearTimeout(dragAutoRecenterTimer);
+    explicitOverview = false;
     gpsWanted = true;
     followMe = true;
     everFocused = true;
     userDraggedOffCenter = false;
     setUi(true);
     if (window.setAutoRotate) window.setAutoRotate(true, true);
-    if (userMarker) snapCameraToUser(userMarker.getLatLng(), true);
+    if (userMarker) snapCameraToUser(userMarker.getLatLng(), true, true);
     startWatch(true);
     return true;
   };
   window.recenterNavigation = function() {
     if (!navigator.geolocation) { showOfflineToast('Tu navegador no soporta ubicación GPS.', 3000); return; }
+    clearTimeout(dragAutoRecenterTimer);
+    explicitOverview = false;
     gpsWanted = true;
     followMe = true;
     everFocused = true;
@@ -1307,11 +1401,12 @@ function initLiveGps(map, autoStart, opts) {
     setUi(true);
     if (window.setAutoRotate) window.setAutoRotate(true, true);
     if (userMarker) {
-      snapCameraToUser(userMarker.getLatLng(), true);
-      showOfflineToast('⌖ Vista cercana con giro automático.', 2000);
+      snapCameraToUser(userMarker.getLatLng(), true, true);
+      showOfflineToast('⌖ Vista cercana con giro y autocentrado.', 2000);
     } else if (opts && typeof opts.getNavFallbackLatLng === 'function' && opts.getNavFallbackLatLng()) {
       const fb = opts.getNavFallbackLatLng();
-      map.setView(fb, Math.max(map.getZoom(), getTargetNavZoom()), { animate: false });
+      programmaticZoom = true;
+      try { map.setView(fb, Math.max(map.getZoom(), getTargetNavZoom()), { animate: false }); } finally { programmaticZoom = false; }
       startWatch(true);
       showOfflineToast('📍 Buscando tu GPS · Centrado en destino actual.', 2400);
     } else {
@@ -1329,9 +1424,20 @@ function initLiveGps(map, autoStart, opts) {
   });
   map.on('dragstart', () => {
     followMe = false;
+    clearTimeout(dragAutoRecenterTimer);
     if (window._isNavigatingActive || (gpsWanted && everFocused)) {
       userDraggedOffCenter = true;
       syncRecenter();
+      if (window._isNavigatingActive && !explicitOverview) {
+        dragAutoRecenterTimer = setTimeout(() => {
+          if (window._isNavigatingActive && !explicitOverview && !followMe) {
+            followMe = true;
+            userDraggedOffCenter = false;
+            syncRecenter();
+            if (userMarker) snapCameraToUser(userMarker.getLatLng(), false);
+          }
+        }, 8000);
+      }
     }
   });
   window.toggleMyLocation = function(explicitOff) {
@@ -1573,6 +1679,7 @@ function initMobileSheet(cfg) {
     if (window.innerWidth > 720) return;
     const gpsEl = document.getElementById('gpsFab');
     const cmpEl = document.getElementById('compassFab');
+    const zoomWrap = document.querySelector('.leaflet-bottom.leaflet-right');
     const legEl = document.getElementById('legendBox');
     const tstEl = document.getElementById('offlineToast');
     const recEl = document.getElementById('recenterPill');
@@ -1580,6 +1687,7 @@ function initMobileSheet(cfg) {
     const b = (mode === 'closed' ? 24 : (h + 12));
     if (gpsEl) gpsEl.style.bottom = b + 'px';
     if (cmpEl) cmpEl.style.bottom = (b + 50) + 'px';
+    if (zoomWrap) zoomWrap.style.bottom = (b + 102) + 'px';
     if (legEl) legEl.style.bottom = b + 'px';
     if (tstEl) tstEl.style.bottom = b + 'px';
     if (recEl) recEl.style.bottom = b + 'px';
@@ -1594,7 +1702,9 @@ function initMobileSheet(cfg) {
 
   const renderNavPeek = (navO, isPaused) => {
     const nom = navO.nombre ? (' · ' + navO.nombre) : '';
-    const tipoShort = (navO.tipo_tdc || '').toUpperCase().includes('RECONEX') ? 'Reconexión' : 'Corte';
+    const isRecox = (navO.tipo_tdc || '').toUpperCase().includes('RECONEX');
+    const tipoShort = navO.tipo_tdc || (isRecox ? 'Reconexión' : 'Corte');
+    const tdcPill = `<span class="tdc-badge ${isRecox ? 'recox' : 'corte'}">${escHtml(tipoShort)}</span>${navO.codigo_tdc ? (' <span class="tdc-code-pill">TdC ' + escHtml(navO.codigo_tdc) + '</span>') : ''}`;
     const titlePrefix = isPaused ? '⏸️ Guardada' : '🧭 En ruta';
     const titleCol = isPaused ? '#1967d2' : '#0f9d58';
     const subHint = isPaused
@@ -1602,10 +1712,10 @@ function initMobileSheet(cfg) {
       : 'Toca ⌖ para centrar · Atrás no pierde la ruta';
     const midBtn = isPaused
       ? `<button class="gms-mini-pill primary" onclick="window._gmsCtrl.navigateOrder(${navO.paso})" title="Retomar navegación en curso">▶ Retomar</button>`
-      : `<button class="gms-mini-pill" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview()" title="Ver recorrido completo hasta el destino">🎯 Ruta</button><button class="gms-mini-pill" onclick="window._gmsCtrl.openOrder(${navO.paso})" title="Ver ficha completa">Ficha</button>`;
+      : `<button class="gms-mini-pill" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview()" title="Ver recorrido y punto de destino">🎯 Ver destino</button><button class="gms-mini-pill" onclick="window._gmsCtrl.openOrder(${navO.paso})" title="Ver ficha completa">Ficha</button>`;
     const exitBtn = isPaused
       ? `<button class="gms-mini-pill" onclick="if(typeof clearSavedNavigation==='function')clearSavedNavigation()" title="Quitar navegación guardada">✕</button>`
-      : `<button class="gms-mini-pill" onclick="stopInPageNavigation()" title="Ver mapa sin perder la ruta">🗺️</button>`;
+      : `<button class="gms-mini-pill" onclick="showFullRouteOverview()" title="Ver toda la ruta del día">🛣️ Ruta del día</button>`;
     sheet.innerHTML = `
       <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${navO.paso})"><div class="gms-handle-pill"></div></div>
       <div class="gms-peek-box" style="background:#f8fbff">
@@ -1614,16 +1724,16 @@ function initMobileSheet(cfg) {
           <div class="gms-peek-deuda">${fmtCop(navO.deuda)}</div>
         </div>
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${navO.paso})" style="cursor:pointer">
-          <b>${tipoShort}</b> · 📍 ${escHtml(navO.direccion)}${navO.barrio ? (' · ' + escHtml(navO.barrio)) : ''} · Med: <b>${escHtml(navO.medidor)}</b>
+          ${tdcPill} · 📍 <b>${escHtml(navO.direccion)}</b>${navO.barrio ? (' · ' + escHtml(navO.barrio)) : ''} · Med: <b>${escHtml(navO.medidor)}</b>
         </div>
         <div class="gms-peek-r3">
           <div class="gms-peek-hist">${subHint}</div>
           <div class="gms-peek-btns">
             ${midBtn}
             ${exitBtn}
-            <button class="gms-mini-pill ok" onclick="window._gmsCtrl.markOrder(${navO.paso}, true)" title="Marcar visitada OK">✓ OK</button>
           </div>
         </div>
+        <button type="button" class="gms-peek-done-big" id="btnPeekDone" onclick="window._gmsCtrl.markOrder(${navO.paso}, true)">✅ MARCAR EJECUTADA / REALIZADA (#${navO.paso})</button>
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
   };
@@ -1655,7 +1765,9 @@ function initMobileSheet(cfg) {
     }
     const hc = histClass(nextOrder);
     const nom = nextOrder.nombre ? (' · ' + nextOrder.nombre) : '';
-    const tipoShort = (nextOrder.tipo_tdc || '').toUpperCase().includes('RECONEX') ? 'Reconexión' : 'Corte';
+    const isRecox = (nextOrder.tipo_tdc || '').toUpperCase().includes('RECONEX');
+    const tipoShort = nextOrder.tipo_tdc || (isRecox ? 'Reconexión' : 'Corte');
+    const tdcPill = `<span class="tdc-badge ${isRecox ? 'recox' : 'corte'}">${escHtml(tipoShort)}</span>${nextOrder.codigo_tdc ? (' <span class="tdc-code-pill">TdC ' + escHtml(nextOrder.codigo_tdc) + '</span>') : ''}`;
     const userLL = cfg.getUserLatLng ? cfg.getUserLatLng() : null;
     const distTag = (userLL && typeof haversineMeters === 'function')
       ? `<span class="dist-near-tag">📍 Más cercano: ${formatDist(haversineMeters(userLL[0], userLL[1], nextOrder.disp_lat, nextOrder.disp_lon))}</span>`
@@ -1671,16 +1783,16 @@ function initMobileSheet(cfg) {
           <div class="gms-peek-deuda">${fmtCop(nextOrder.deuda)}</div>
         </div>
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" style="cursor:pointer">
-          <b>${tipoShort}</b> · 📍 ${escHtml(nextOrder.direccion)}${nextOrder.barrio ? (' · ' + escHtml(nextOrder.barrio)) : ''} · Med: <b>${escHtml(nextOrder.medidor)}</b>
+          ${tdcPill} · 📍 <b>${escHtml(nextOrder.direccion)}</b>${nextOrder.barrio ? (' · ' + escHtml(nextOrder.barrio)) : ''} · Med: <b>${escHtml(nextOrder.medidor)}</b>
         </div>
         <div class="gms-peek-r3">
           <div class="gms-peek-hist ${hc}">Vis Ant: ${escHtml(nextOrder.visita_anterior)}</div>
           <div class="gms-peek-btns">
             <button class="gms-mini-pill" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" title="Ver toda la ficha">▲ Info</button>
             ${navQuickBtn}
-            <button class="gms-mini-pill ok" onclick="window._gmsCtrl.markOrder(${nextOrder.paso}, true)" title="Marcar OK y avanzar">✓ OK</button>
           </div>
         </div>
+        ${cfg.allowDone ? `<button type="button" class="gms-peek-done-big" id="btnPeekDone" onclick="window._gmsCtrl.markOrder(${nextOrder.paso}, true)">✅ MARCAR EJECUTADA / REALIZADA (#${nextOrder.paso})</button>` : ''}
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
   };
@@ -1699,10 +1811,13 @@ function initMobileSheet(cfg) {
       ? `<button class="gms-act-pill nav" onclick="window._gmsCtrl.navigateOrder(${o.paso})">▶ Iniciar</button>`
       : '';
     const donePill = cfg.allowDone
-      ? `<button class="gms-act-pill done ${isDone ? 'is-done' : ''}" onclick="window._gmsCtrl.markOrder(${o.paso}, ${!isDone}, true)">${isDone ? ('✓ Visitada' + (doneAt ? ' ' + doneAt : ' OK')) : '✅ Marcar OK'}</button>`
+      ? `<button class="gms-act-pill done ${isDone ? 'is-done' : ''}" onclick="window._gmsCtrl.markOrder(${o.paso}, ${!isDone}, true)">${isDone ? ('✓ Realizada' + (doneAt ? ' ' + doneAt : ' OK')) : '✅ MARCAR EJECUTADA / REALIZADA'}</button>`
       : '';
     const listPill = cfg.allowDone
       ? `<button class="gms-act-pill sec" onclick="window._gmsCtrl.expandList()">📋 Lista (${cfg.orders.length})</button>`
+      : '';
+    const dayRouteBar = cfg.allowDone
+      ? `<div class="gms-day-route-bar"><button type="button" class="gms-day-route-btn" id="btnStepDayRoute" onclick="window._gmsCtrl.triggerFullRoute()">🛣️ VER RUTA DEL DÍA (${cfg.orders.length} PARADAS)</button></div>`
       : '';
     const prevBtn = prevO ? `<button class="gms-icon-btn" onclick="window._gmsCtrl.pickFromSheet('${escHtml(prevO.id_cuadrilla)}', ${prevO.paso})" title="Anterior">◀</button>` : '';
     const nextBtn = nextO ? `<button class="gms-icon-btn" onclick="window._gmsCtrl.pickFromSheet('${escHtml(nextO.id_cuadrilla)}', ${nextO.paso})" title="Siguiente">▶</button>` : '';
@@ -1737,6 +1852,7 @@ function initMobileSheet(cfg) {
         ${listPill}
         <button class="gms-act-pill sec" onclick="openDataTable()">📊 Tabla</button>
       </div>
+      ${dayRouteBar}
       <div class="gms-body-scroll">
         ${st.warnTxt ? `<div class="pop-warn" style="margin-bottom:7px;margin-top:0">⚠️ ${escHtml(st.warnTxt)}</div>` : ''}
         <div class="gms-info-grid">
@@ -1745,10 +1861,10 @@ function initMobileSheet(cfg) {
             <div class="gms-val deuda">${fmtCop(o.deuda)}</div>
             <div class="gms-sub">${escHtml(o.ciclo_trabajo)}</div>
           </div>
-          <div class="gms-info-card">
-            <div class="gms-lbl">Tipo de TdC</div>
-            <div class="gms-val"><span class="pop-tag ${st.tagCls}">${escHtml(o.tipo_tdc)}</span></div>
-            <div class="gms-sub">Medidor: <b>${escHtml(o.medidor)}</b></div>
+          <div class="gms-info-card tdc-hi-card ${st.tagCls}">
+            <div class="gms-lbl" style="color:${st.isRecox ? '#137333' : '#b71c1c'}">Tipo de TdC</div>
+            <div class="gms-val"><span class="tdc-badge ${st.tagCls}">${escHtml(o.tipo_tdc)}</span></div>
+            <div class="gms-sub" style="color:#202124;font-weight:700;margin-top:4px">Medidor: <b>${escHtml(o.medidor)}</b></div>
           </div>
           <div class="gms-info-card full">
             <div class="gms-lbl">Dirección</div>
@@ -1760,9 +1876,9 @@ function initMobileSheet(cfg) {
             <div class="gms-val">${escHtml(o.visita_anterior)}</div>
             <div class="gms-sub">${escHtml(o.tipificacion || 'Sin detalle')}</div>
           </div>
-          <div class="gms-info-card full">
-            <div class="gms-lbl">Datos Técnicos TdC / Ruta</div>
-            <div class="gms-val" style="font-size:11px">TdC: ${escHtml(o.codigo_tdc)} · Ciclo ${escHtml(o.ciclo)} · Grupo ${escHtml(o.grupo)}</div>
+          <div class="gms-info-card full" style="background:#f0f4f8;border:1.5px solid #9fb3c8">
+            <div class="gms-lbl" style="color:#102a43">Datos Técnicos TdC / Ruta</div>
+            <div class="gms-val" style="font-size:11.5px;margin-top:3px"><span class="tdc-code-pill">TdC ${escHtml(o.codigo_tdc)}</span> · <b>Ciclo ${escHtml(o.ciclo)} · Grupo ${escHtml(o.grupo)}</b></div>
           </div>
         </div>
       </div>`;
@@ -1808,9 +1924,13 @@ function initMobileSheet(cfg) {
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <input type="checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation(); window._gmsCtrl.markOrder(${o.paso}, this.checked)"/>
               <span class="stop-num ${o.is_recox ? 'recox' : ((o.desenrutada || o.extreme_outlier) ? 'warn' : '')}" style="${(!o.is_recox && !o.desenrutada && !o.extreme_outlier) ? 'background:'+o.color : ''}">Paso #${o.paso} · ${escHtml(o.tipo_tdc)}</span>
+              ${o.codigo_tdc ? `<span class="tdc-code-pill">TdC ${escHtml(o.codigo_tdc)}</span>` : ''}
               ${isDone ? `<span style="font-size:10px;font-weight:800;color:#137333">✓ ${escHtml(dAt || 'OK')}</span>` : distBadge}
             </div>
-            <span class="stop-deuda">${fmtCop(o.deuda)}</span>
+            <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+              ${cfg.allowDone ? `<button type="button" class="list-mark-btn ${isDone ? 'done' : ''}" onclick="event.stopPropagation(); window._gmsCtrl.markOrder(${o.paso}, ${!isDone})">${isDone ? '✓ Realizada' : '✅ Marcar'}</button>` : ''}
+              <span class="stop-deuda">${fmtCop(o.deuda)}</span>
+            </div>
           </div>
           ${o.nombre ? `<div style="font-size:11px;font-weight:700;color:#1967d2;margin-top:3px">👤 ${escHtml(o.nombre)}</div>` : ''}
           <div class="stop-addr">📍 ${escHtml(o.direccion)} <span style="font-weight:400;color:#5f6368">(${escHtml(o.barrio)})</span></div>
@@ -1949,7 +2069,7 @@ const markerByPaso = {};
 let selectedPaso = null;
 let labelMode = 'codes';
 let activeNavOrder = null, activeNavPaused = false, lastOsrmFetchMs = 0, lastOsrmFrom = null;
-let navOsrmRoute = null, navFetching = false;
+let navOsrmRoute = null, navFetching = false, navStartedAt = 0, navDestViewToggle = false;
 let navVoiceEnabled = (localStorage.getItem('deltec_nav_voice') !== '0');
 let navSpokenMap = {}, navVoiceLastAt = 0, cachedEsVoice = null, navInitBearingDone = false;
 let trailPoly = null, trailStartMarker = null, lastTrailSaveMs = 0, lastViewSaveMs = 0;
@@ -2036,13 +2156,8 @@ function syncNavVoiceBtn() {
 }
 syncNavVoiceBtn();
 
-let voiceStyle = localStorage.getItem('deltec_voice_style') || 'calida';
-let chosenVoiceName = localStorage.getItem('deltec_voice_name') || '';
-
 function getVoiceTuning() {
-  if (voiceStyle === 'agil') return { pitch: 1.0, rate: 1.07 };
-  if (voiceStyle === 'natural') return { pitch: 0.99, rate: 0.97 };
-  return { pitch: 0.92, rate: 0.91 }; // calida suave por defecto
+  return { pitch: 1.0, rate: 1.08 }; // tono agil por defecto
 }
 
 function scoreSpanishVoice(v) {
@@ -2052,7 +2167,6 @@ function scoreSpanishVoice(v) {
   const name = String(v.name || '').toLowerCase();
   const uri = String(v.voiceURI || '').toLowerCase();
   let sc = 10;
-  // Prioritize Neural / Online / Natural engines first (warmest human prosody)
   if (name.includes('natural') || name.includes('online')) sc += 80;
   if (name.includes('google')) sc += 55;
   if (lang === 'es-es') sc += 25;
@@ -2069,10 +2183,6 @@ function scoreSpanishVoice(v) {
 function pickSpanishVoice() {
   try {
     const voices = (window.speechSynthesis && window.speechSynthesis.getVoices) ? window.speechSynthesis.getVoices() : [];
-    if (chosenVoiceName) {
-      const manual = voices.find(v => v.name === chosenVoiceName);
-      if (manual) return manual;
-    }
     if (cachedEsVoice) return cachedEsVoice;
     let best = null, bestSc = -1;
     voices.forEach(v => {
@@ -2085,83 +2195,15 @@ function pickSpanishVoice() {
 }
 try {
   if ('speechSynthesis' in window && window.speechSynthesis && typeof window.speechSynthesis.addEventListener === 'function') {
-    window.speechSynthesis.addEventListener('voiceschanged', () => { cachedEsVoice = null; pickSpanishVoice(); renderVoiceModalList(); });
+    window.speechSynthesis.addEventListener('voiceschanged', () => { cachedEsVoice = null; pickSpanishVoice(); });
   }
 } catch (e) {}
 
 function formatNaturalSpeech(txt) {
   let s = expandStreetForSpeech(txt);
-  // Subtle comma pauses before "hacia" / "por" make speech flow warmly rather than robotic
   s = s.replace(/\s+(hacia|por)\s+/gi, ', $1 ');
   return s;
 }
-
-function renderVoiceModalList() {
-  const pBox = document.getElementById('voicePresets');
-  if (pBox) {
-    pBox.querySelectorAll('.v-preset-btn').forEach(b => {
-      b.classList.toggle('active', b.getAttribute('data-style') === voiceStyle);
-    });
-  }
-  const box = document.getElementById('voiceListBox');
-  if (!box) return;
-  const voices = (window.speechSynthesis && window.speechSynthesis.getVoices) ? window.speechSynthesis.getVoices() : [];
-  const esVoices = voices
-    .filter(v => String(v.lang || '').toLowerCase().startsWith('es'))
-    .sort((a, b) => scoreSpanishVoice(b) - scoreSpanishVoice(a));
-  const cur = pickSpanishVoice();
-  if (!esVoices.length) {
-    box.innerHTML = '<div style="font-size:11.5px;color:#5f6368;padding:8px;text-align:center">Tu dispositivo usa la voz predeterminada automática del navegador.</div>';
-    return;
-  }
-  box.innerHTML = esVoices.map((v, idx) => {
-    const isAct = cur && cur.name === v.name;
-    const safeName = escHtml(v.name);
-    const encName = encodeURIComponent(v.name);
-    return `<div class="v-choice ${isAct ? 'active' : ''}" onclick="selectNamedVoice('${encName}')">
-      <div class="v-choice-meta">
-        <div class="v-choice-name">${idx === 0 ? '⭐ ' : ''}${safeName}</div>
-        <div class="v-choice-lang">${escHtml(v.lang || '')}${isAct ? ' · En uso' : ''}</div>
-      </div>
-      <button type="button" class="v-choice-btn">${isAct ? '🔊 Probar' : 'Elegir'}</button>
-    </div>`;
-  }).join('');
-}
-
-window.openVoiceModal = function() {
-  const vm = document.getElementById('voiceModal');
-  if (!vm) return;
-  renderVoiceModalList();
-  vm.classList.add('open');
-  appHistory.push('voice', () => closeVoiceModal(true));
-};
-window.closeVoiceModal = function(fromPop) {
-  const vm = document.getElementById('voiceModal');
-  if (vm) vm.classList.remove('open');
-  if (!fromPop) appHistory.popFromUi('voice');
-};
-window.setVoiceStyle = function(st) {
-  voiceStyle = st;
-  try { localStorage.setItem('deltec_voice_style', st); } catch (e) {}
-  navVoiceEnabled = true;
-  try { localStorage.setItem('deltec_nav_voice', '1'); } catch (e) {}
-  syncNavVoiceBtn();
-  renderVoiceModalList();
-  navVoiceLastAt = 0;
-  speakNavText('Así te acompañaré en tu camino. En ciento cincuenta metros, gira suave a la derecha.', true);
-};
-window.selectNamedVoice = function(encName) {
-  const name = decodeURIComponent(encName || '');
-  chosenVoiceName = name;
-  cachedEsVoice = null;
-  try { localStorage.setItem('deltec_voice_name', name); } catch (e) {}
-  navVoiceEnabled = true;
-  try { localStorage.setItem('deltec_nav_voice', '1'); } catch (e) {}
-  syncNavVoiceBtn();
-  renderVoiceModalList();
-  navVoiceLastAt = 0;
-  speakNavText('Hola, voz seleccionada. Listo para acompañarte hoy en tu ruta.', true);
-};
 
 function expandStreetForSpeech(txt) {
   return String(txt || '')
@@ -2219,10 +2261,8 @@ window.toggleNavVoice = function() {
   } else {
     navVoiceLastAt = 0;
     try { window.speechSynthesis && window.speechSynthesis.resume && window.speechSynthesis.resume(); } catch (e) {}
-    speakNavText('Hola, voz activada. Listo para acompañarte hoy en tu ruta.', true);
-    const v = pickSpanishVoice();
-    const vLbl = v ? (v.name + ' (' + (v.lang || 'es') + ')') : 'Voz del sistema';
-    showOfflineToast('🔊 Voz activa: ' + vLbl + ' · Toca 🎙️ Tono para cambiar', 3200);
+    speakNavText('Voz ágil activada.', true);
+    showOfflineToast('🔊 Voz ágil activada.', 2200);
   }
 };
 
@@ -2337,20 +2377,23 @@ function updateLiveTurnHud() {
     const tr = translateOsrmManeuver(curStep);
     if (arrEl) arrEl.textContent = tr.arrow;
     if (distEl) distEl.textContent = formatDist(dToTurn);
-    if (mainEl) mainEl.textContent = tr.text;
+    const justStarted = (Date.now() - navStartedAt < 4500);
+    if (mainEl) mainEl.textContent = justStarted ? `Iniciando ruta · Paso #${activeNavOrder.paso}` : tr.text;
 
     let nextHint = '';
     if (idx + 1 < stps.length) {
       const nxtTr = translateOsrmManeuver(stps[idx + 1]);
       nextHint = ' · Luego: ' + nxtTr.arrow + ' ' + nxtTr.shortTxt;
     }
-    if (subEl) subEl.textContent = `~${remMin} min · ${formatDist(remM)}${nextHint} · #${activeNavOrder.paso} ${activeNavOrder.nombre || ''}`;
+    if (subEl) subEl.textContent = justStarted
+      ? `📍 ${activeNavOrder.direccion || ''}${activeNavOrder.barrio ? (' · ' + activeNavOrder.barrio) : ''} · ~${remMin} min`
+      : `~${remMin} min · ${formatDist(remM)}${nextHint} · 📍 ${activeNavOrder.direccion || ''}`;
 
     // Voice checkpoints (once per step distance band, never spam)
     if (window._isNavigatingActive && window.getLastGpsLatLng && window.getLastGpsLatLng()) {
       if (straightM <= 35 && !navSpokenMap['arrived']) {
         navSpokenMap['arrived'] = true;
-        speakNavText('Has llegado a tu destino, paso ' + activeNavOrder.paso, true);
+        speakNavText('Has llegado a tu destino, paso ' + activeNavOrder.paso + (activeNavOrder.direccion ? (', ' + activeNavOrder.direccion) : ''), true);
       } else if (curStep.type === 'arrive' && dToTurn <= 90 && !navSpokenMap['arr_near']) {
         navSpokenMap['arr_near'] = true;
         speakNavText('En ' + formatVoiceMeters(dToTurn) + ', ' + tr.text, true);
@@ -2360,7 +2403,7 @@ function updateLiveTurnHud() {
       } else if (!navSpokenMap['near_' + idx] && dToTurn > 55 && dToTurn <= 200) {
         navSpokenMap['near_' + idx] = true;
         speakNavText('En ' + formatVoiceMeters(dToTurn) + ', ' + tr.text, false);
-      } else if (!navSpokenMap['start'] && idx <= 1) {
+      } else if (!navSpokenMap['start'] && idx <= 1 && (Date.now() - navStartedAt >= 3600)) {
         navSpokenMap['start'] = true;
         speakNavText((dToTurn > 220 ? ('Sigue ' + formatVoiceMeters(dToTurn) + ' y ') : ('En ' + formatVoiceMeters(dToTurn) + ', ')) + tr.text, false);
       }
@@ -2372,8 +2415,8 @@ function updateLiveTurnHud() {
   const mapB = (typeof map.getBearing === 'function') ? (map.getBearing() || 0) : 0;
   if (arrEl) arrEl.textContent = arrowForBearingDiff(brg, mapB);
   if (distEl) distEl.textContent = formatDist(straightM);
-  if (mainEl) mainEl.textContent = `Sigue hacia #${activeNavOrder.paso} · ${activeNavOrder.cliente}${activeNavOrder.nombre ? (' · ' + activeNavOrder.nombre) : ''}`;
-  if (subEl) subEl.textContent = (activeNavOrder.direccion || '') + (activeNavOrder.barrio ? (' · ' + activeNavOrder.barrio) : '');
+  if (mainEl) mainEl.textContent = `Iniciando ruta · Paso #${activeNavOrder.paso}`;
+  if (subEl) subEl.textContent = `📍 ${activeNavOrder.direccion || ''}${activeNavOrder.barrio ? (' · ' + activeNavOrder.barrio) : ''} · ${activeNavOrder.cliente}`;
 }
 
 window.previewNavRouteOverview = function() {
@@ -2381,19 +2424,21 @@ window.previewNavRouteOverview = function() {
   if (window.pauseGpsFollowForOverview) window.pauseGpsFollowForOverview();
   if (window.setAutoRotate) window.setAutoRotate(false, true);
   if (typeof map.setBearing === 'function') map.setBearing(0);
-  const pts = [];
   const cur = (window.getLastGpsLatLng && window.getLastGpsLatLng()) || null;
-  if (cur) pts.push(cur);
+  if (navDestViewToggle || !cur) {
+    navDestViewToggle = false;
+    map.setView([activeNavOrder.disp_lat, activeNavOrder.disp_lon], 17, { animate: false });
+    showOfflineToast(`🎯 Destino Paso #${activeNavOrder.paso}: ${activeNavOrder.direccion || ''} · Toca ⌖ para volver`, 3000);
+    return;
+  }
+  navDestViewToggle = true;
+  const pts = [cur];
   if (navOsrmRoute && navOsrmRoute.paso === activeNavOrder.paso && navOsrmRoute.coords && navOsrmRoute.coords.length > 1) {
     navOsrmRoute.coords.forEach((c, idx) => { if (idx % 6 === 0) pts.push(c); });
   }
   pts.push([activeNavOrder.disp_lat, activeNavOrder.disp_lon]);
-  if (pts.length >= 2) {
-    map.fitBounds(pts, { paddingTopLeft: [28, 105], paddingBottomRight: [28, 95], maxZoom: 17, animate: false });
-  } else {
-    map.setView([activeNavOrder.disp_lat, activeNavOrder.disp_lon], 17, { animate: false });
-  }
-  showOfflineToast('🗺️ Vista general · Toca ⌖ Re-centrar para volver a vista cercana.', 2800);
+  map.fitBounds(pts, { paddingTopLeft: [28, 120], paddingBottomRight: [28, 105], maxZoom: 17, animate: false });
+  showOfflineToast('🛣️ Vista hasta destino · Toca otra vez para acercar al destino o ⌖ para volver', 3000);
 };
 
 async function fetchOsrmWithFallback(fromLat, fromLon, destLat, destLon) {
@@ -2613,6 +2658,8 @@ window.startInPageNavigation = function(paso, fromResume) {
   activeNavOrder = m._order;
   activeNavPaused = false;
   window._isNavigatingActive = true;
+  navStartedAt = Date.now();
+  navDestViewToggle = false;
   if (isNewStop) {
     navOsrmRoute = null;
     navSpokenMap = {};
@@ -2637,12 +2684,19 @@ window.startInPageNavigation = function(paso, fromResume) {
     if (navVoiceEnabled && 'speechSynthesis' in window) {
       try { window.speechSynthesis.resume && window.speechSynthesis.resume(); } catch (e) {}
       navVoiceLastAt = 0;
-      speakNavText('Iniciando ruta hacia paso ' + paso, true);
+      const dirVoice = activeNavOrder.direccion ? (', ' + activeNavOrder.direccion) : '';
+      speakNavText('Iniciando ruta, paso ' + paso + dirVoice, true);
     }
   }
   const hud = document.getElementById('navHud');
   const topWrap = document.getElementById('gmapsTopWrap');
   const mapWrap = document.querySelector('.map-wrap');
+  const mainEl = document.getElementById('navHudMain');
+  const subEl = document.getElementById('navHudSub');
+  const markBtn = document.getElementById('btnNavMarkDone');
+  if (markBtn) markBtn.textContent = `✅ MARCAR REALIZADA (#${paso})`;
+  if (mainEl) mainEl.textContent = `Iniciando ruta · Paso #${paso}`;
+  if (subEl) subEl.textContent = `📍 ${activeNavOrder.direccion || ''}${activeNavOrder.barrio ? (' · ' + activeNavOrder.barrio) : ''}`;
   if (hud) hud.classList.add('open');
   if (topWrap) topWrap.classList.add('navigating');
   if (mapWrap) mapWrap.classList.add('is-navigating');
@@ -2659,9 +2713,19 @@ window.startInPageNavigation = function(paso, fromResume) {
     navRouteLayer.clearLayers();
     map.setView([activeNavOrder.disp_lat, activeNavOrder.disp_lon], 18, { animate: false });
     updateLiveTurnHud();
-    showOfflineToast(fromResume ? ('🧭 Navegación reanudada hacia #' + paso) : ('📍 Navegación iniciada hacia Paso #' + paso + '...'), 2800);
+    showOfflineToast((fromResume ? '🧭 Retomando ruta · Paso #' : '🧭 Iniciando ruta · Paso #') + paso + (activeNavOrder.direccion ? (' · ' + activeNavOrder.direccion) : ''), 3200);
   }
   if (window.syncRecenterPill) window.syncRecenterPill();
+};
+
+window.markActiveNavExecuted = function() {
+  if (!activeNavOrder) return;
+  const p = activeNavOrder.paso;
+  toggleDone(p, true);
+  if (navVoiceEnabled && 'speechSynthesis' in window) {
+    navVoiceLastAt = 0;
+    speakNavText('Paso ' + p + ' marcada realizada.', true);
+  }
 };
 
 window.stopInPageNavigation = function(fromPop) {
@@ -2892,6 +2956,7 @@ function syncLayers() {
         <div style="display:flex;align-items:center;gap:6px;">
           <input type="checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation(); toggleDone(${o.paso}, this.checked)"/>
           <span class="stop-num ${o.is_recox ? 'recox' : ((o.desenrutada || o.extreme_outlier) ? 'warn' : '')}" style="${(!o.is_recox && !o.desenrutada && !o.extreme_outlier) ? 'background:'+DATA.meta.color : ''}">Paso #${o.paso} · ${escHtml(o.tipo_tdc)}</span>
+          ${o.codigo_tdc ? `<span class="tdc-code-pill">TdC ${escHtml(o.codigo_tdc)}</span>` : ''}
           ${isDone ? `<span style="font-size:10px;font-weight:800;color:#137333">✓ ${escHtml(doneAt || 'OK')}</span>` : ''}
         </div>
         <span class="stop-deuda">${fmtCop(o.deuda)}</span>
@@ -3097,6 +3162,7 @@ function renderProgressModal() {
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
             <input type="checkbox" ${isD ? 'checked' : ''} onclick="event.stopPropagation(); toggleDone(${o.paso}, this.checked)"/>
             <span class="stop-num ${o.is_recox ? 'recox' : ''}" style="${!o.is_recox ? 'background:'+DATA.meta.color : ''}">Paso #${o.paso} · ${escHtml(o.tipo_tdc)}</span>
+            ${o.codigo_tdc ? `<span class="tdc-code-pill">TdC ${escHtml(o.codigo_tdc)}</span>` : ''}
             ${isD ? `<span style="font-size:10.5px;font-weight:900;color:#137333">✓ Realizada ${escHtml(dAt || 'OK')}</span>` : (dM !== null ? `<span class="dist-near-tag">📍 ${formatDist(dM)}</span>` : '')}
           </div>
           <span class="stop-deuda">${fmtCop(o.deuda)}</span>
