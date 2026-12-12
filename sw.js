@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mapas-scr-offline-v1';
+const CACHE_NAME = 'mapas-scr-offline-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -44,10 +44,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML map pages: Network-first when online (always fresh), instant Cache fallback when offline!
+  // HTML map pages: Network-first bypassing HTTP cache when online (always fresh!), Cache fallback when offline
   event.respondWith(
     caches.open(CACHE_NAME).then((cache) =>
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((resp) => {
           if (resp && resp.ok) {
             cache.put(req, resp.clone()).catch(() => {});

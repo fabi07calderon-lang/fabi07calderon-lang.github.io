@@ -314,45 +314,47 @@
   .gmaps-top-wrap.panoramic .top-more-drawer { display: flex; }
   .panoramic-bar {
     display: none; background: linear-gradient(135deg, #0b8043, #137333); color: #fff;
-    border-radius: 16px; padding: 8px 10px; box-shadow: 0 3px 12px rgba(0,0,0,0.28);
-    align-items: center; justify-content: space-between; gap: 7px;
+    border-radius: 16px; padding: 7px 9px; box-shadow: 0 3px 12px rgba(0,0,0,0.28);
+    flex-direction: column; align-items: stretch; gap: 5px;
   }
   .gmaps-top-wrap.panoramic .panoramic-bar { display: flex; }
-  .pan-info { min-width: 0; flex: 1; }
-  .pan-title { font-size: 12.2px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pan-sub { font-size: 10.4px; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
-  .pan-acts { display: flex; gap: 5px; flex-shrink: 0; }
+  .pan-info { min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .pan-title { font-size: 11.4px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pan-sub { font-size: 10px; opacity: 0.95; white-space: nowrap; flex-shrink: 0; font-weight: 700; }
+  .pan-acts { display: flex; gap: 5px; width: 100%; }
   .pan-btn {
-    border: none; border-radius: 13px; padding: 6px 9px; font-size: 11px; font-weight: 900;
-    cursor: pointer; white-space: nowrap; text-transform: uppercase;
+    border: none; border-radius: 13px; padding: 5px 8px; font-size: 10.2px; font-weight: 900;
+    cursor: pointer; white-space: nowrap; text-transform: uppercase; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
   }
-  .pan-btn.nav { background: #1a73e8; color: #fff; }
-  .pan-btn.back { background: rgba(255,255,255,0.24); color: #fff; }
-  .map-wrap.is-panoramic .leaflet-top.leaflet-right { top: 104px !important; }
+  .pan-btn.nav { flex: 0.85; background: #1a73e8; color: #fff; }
+  .pan-btn.gmaps { flex: 1.48; background: #fff; color: #174ea6; border: 1.5px solid #8ab4f8; box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
+  .pan-btn.back { flex: 0.67; background: rgba(255,255,255,0.22); color: #fff; }
+  .map-wrap.is-panoramic .leaflet-top.leaflet-right { top: 122px !important; }
   .nav-quick-strip {
     display: none; gap: 5px; width: 100%;
   }
   .gmaps-top-wrap.navigating .nav-quick-strip { display: flex; }
   .nav-done-btn {
-    flex: 1.05; min-width: 0; border-radius: 16px; min-height: 34px; padding: 4px 8px;
+    flex: 0.92; min-width: 0; border-radius: 16px; min-height: 35px; padding: 4px 6px;
     background: linear-gradient(135deg, #0f9d58, #0b8043); color: #fff; border: none;
     box-shadow: 0 3px 10px rgba(15,157,88,0.34); cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 3px;
-    font-family: inherit; font-size: 10.6px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: inherit; font-size: 9.8px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .nav-gmaps-btn {
-    flex: 1.08; min-width: 0; border-radius: 16px; min-height: 34px; padding: 4px 8px;
-    background: #fff; color: #174ea6; border: 2px solid #1a73e8;
-    box-shadow: 0 3px 10px rgba(26,115,232,0.24); cursor: pointer;
+    flex: 1.46; min-width: 0; border-radius: 16px; min-height: 35px; padding: 4px 7px;
+    background: linear-gradient(135deg, #ffffff, #eef5ff); color: #174ea6; border: 2px solid #1a73e8;
+    box-shadow: 0 3px 10px rgba(26,115,232,0.26); cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 3px;
-    font-family: inherit; font-size: 10.6px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: inherit; font-size: 9.9px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .nav-day-route-btn {
-    flex: 0.85; min-width: 0; border-radius: 16px; min-height: 34px; padding: 4px 8px;
+    flex: 0.82; min-width: 0; border-radius: 16px; min-height: 35px; padding: 4px 6px;
     background: rgba(255,255,255,0.97); color: #0b8043; border: 2px solid #0f9d58;
     box-shadow: 0 3px 10px rgba(0,0,0,0.22); cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 3px;
-    font-family: inherit; font-size: 10.4px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-family: inherit; font-size: 9.8px; font-weight: 900; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .nav-done-btn:active, .nav-gmaps-btn:active, .nav-day-route-btn:active, .gms-day-route-btn:active, .gms-peek-done-big:active { transform: scale(0.99); }
   .gms-day-route-bar { padding: 0 12px 6px; flex-shrink: 0; background: #fff; }
@@ -771,16 +773,17 @@
       </div>
       <div class="nav-quick-strip">
         <button type="button" class="nav-done-btn" id="btnNavMarkDone" onclick="markActiveNavExecuted()" title="Marcar esta parada como ejecutada / realizada">✅ REALIZADA</button>
-        <button type="button" class="nav-gmaps-btn" id="btnNavAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en la App Google Maps (al darle Atrás vuelves guardado)">🗺️ GOOGLE MAPS</button>
+        <button type="button" class="nav-gmaps-btn" id="btnNavAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado)">🗺️ PREFIERO GOOGLE MAPS</button>
         <button type="button" class="nav-day-route-btn" id="btnNavDayRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver todas las paradas de la ruta del día">🛣️ RUTA (34)</button>
       </div>
       <div class="panoramic-bar" id="panoramicBar">
         <div class="pan-info">
           <div class="pan-title">🛣️ RUTA DEL DÍA · 34 PARADAS</div>
-          <div class="pan-sub" id="panoramicSub">Vista panorámica · Toca un pin para ver o navega</div>
+          <div class="pan-sub" id="panoramicSub">Vista panorámica</div>
         </div>
         <div class="pan-acts">
           <button type="button" class="pan-btn nav" id="btnPanNav" onclick="exitPanoramicAndNav()">🧭 Enrutar</button>
+          <button type="button" class="pan-btn gmaps" id="btnPanAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps">🗺️ PREFIERO GOOGLE MAPS</button>
           <button type="button" class="pan-btn back" onclick="setPanoramicMode(false)">◀ Menú</button>
         </div>
       </div>
@@ -817,7 +820,7 @@
         <div class="gmaps-chips">
           <button class="toggle-sb-btn" id="btnGuideHelp" onclick="openGuideModal()" title="Ver para qué sirve cada botón y pestaña">❓ Ayuda</button>
           <button class="toggle-sb-btn auto-rot-on" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Rotar y autocentrar el mapa hacia tu dirección">🧭 Giro + Centro: ON</button>
-          <button class="toggle-sb-btn active" id="btnTopLabels" onclick="cycleLabelMode()" title="Cambiar etiquetas en mapa: Direcciones → +Info → Oculto">📍 Direcciones</button>
+          <button class="toggle-sb-btn active" id="btnTopLabels" onclick="cycleLabelMode()" title="De lejos solo puntos y # paso; direcciones al acercar bastante el mapa (z18+)">📍 Dir. al acercar</button>
           <button class="toggle-sb-btn" onclick="openDataTable()" title="Lista completa de clientes, medidores, deudas y direcciones">📊 Tabla</button>
           <button class="toggle-sb-btn active" id="btnLegend" onclick="toggleLegend()" title="Mostrar / ocultar significado de colores">📌 Colores</button>
         </div>
@@ -1624,7 +1627,7 @@ function initTopSearch(onFilter, onEnter) {
 // =====================================================================
 // OFFLINE MODE ("Guardar sin datos") — Service Worker + Tile Cache
 // =====================================================================
-const OFFLINE_CACHE = 'mapas-scr-offline-v1';
+const OFFLINE_CACHE = 'mapas-scr-offline-v2';
 function showOfflineToast(msg, ms) {
   const t = document.getElementById('offlineToast');
   if (!t) return;
@@ -1690,7 +1693,7 @@ function initOfflineSupport() {
     btn.textContent = '✅ Ruta guardada sin internet · Avance se guarda solo';
   }
   if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('sw.js').catch(() => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+    navigator.serviceWorker.register('sw.js').then(r => { if (r && r.update) r.update(); }).catch(() => navigator.serviceWorker.register('/sw.js').then(r => { if (r && r.update) r.update(); }).catch(() => {}));
   }
 }
 async function saveMapOffline(orders) {
@@ -1917,7 +1920,7 @@ function initMobileSheet(cfg) {
           <div class="gms-peek-hist ${hc}">Vis Ant: ${escHtml(nextOrder.visita_anterior)}</div>
           <div class="gms-peek-btns">
             <button class="gms-mini-pill" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" title="Ver toda la ficha">▲ Info</button>
-            ${cfg.allowDone ? `<button class="gms-mini-pill" style="border-color:#1a73e8;color:#174ea6" onclick="openTargetInGoogleMapsApp(${nextOrder.paso})" title="Prefiero navegar en Google Maps">🗺️ Maps</button>` : ''}
+            ${(cfg.allowDone || nextOrder.gps_url) ? `<button class="gms-mini-pill" style="border-color:#1a73e8;color:#174ea6" onclick="if(typeof openTargetInGoogleMapsApp==='function'){openTargetInGoogleMapsApp(${nextOrder.paso});}else{window.open('${escHtml(nextOrder.gps_url)}','_blank','noopener');}" title="Prefiero navegar en Google Maps">🗺️ Maps</button>` : ''}
             ${navQuickBtn}
           </div>
         </div>
@@ -3012,7 +3015,7 @@ function showFullRouteOverview() {
   const nDone = DATA.orders.filter(o => isDoneVal(doneMap[o.paso])).length;
   const kmTxt = calcTrailKm(trailPts).toFixed(1);
   const subEl = document.getElementById('panoramicSub');
-  if (subEl) subEl.textContent = `${nDone}/${DATA.orders.length} realizadas · Recorrido: ${kmTxt} km · Acerca con + para detalle`;
+  if (subEl) subEl.textContent = `${nDone}/${DATA.orders.length} ok · ${kmTxt} km`;
   showOfflineToast(`🛣️ Vista panorámica: ${nDone}/${DATA.orders.length} realizadas · Recorrido: ${kmTxt} km`, 2800);
 }
 
@@ -3065,7 +3068,7 @@ DATA.orders.forEach(o => {
 
 function applyZoomAwareTooltips() {
   const z = map.getZoom();
-  const showNow = (labelMode !== 'none') && (z >= 15 || forceLabelsAtLowZoom);
+  const showNow = (labelMode !== 'none') && (z >= 18 || forceLabelsAtLowZoom);
   Object.values(markerByPaso).forEach(m => {
     m.unbindTooltip();
     if (!showNow) return;
@@ -3087,7 +3090,7 @@ function setLabelMode(mode) {
   const tb = document.getElementById('btnTopLabels');
   if (tb) {
     tb.classList.toggle('active', mode !== 'none');
-    tb.textContent = mode === 'info' ? '📋 +Info' : (mode === 'codes' ? '📍 Direcciones' : '🏷️ Oculto');
+    tb.textContent = mode === 'info' ? '📋 +Info' : (mode === 'codes' ? (forceLabelsAtLowZoom ? '📍 Dir. ahora' : '📍 Dir. al acercar') : '🏷️ Solo # paso');
   }
   applyZoomAwareTooltips();
 }
@@ -3096,10 +3099,29 @@ function toggleLabels(show) {
   setLabelMode(show ? (labelMode === 'none' ? 'codes' : labelMode) : 'none');
 }
 function cycleLabelMode() {
+  if (map.getZoom() < 18) {
+    if (labelMode === 'codes' && !forceLabelsAtLowZoom) {
+      forceLabelsAtLowZoom = true;
+      setLabelMode('codes');
+      showOfflineToast('📍 Mostrando direcciones en todos los puntos.', 2200);
+      return;
+    }
+    if (labelMode === 'codes' && forceLabelsAtLowZoom) {
+      forceLabelsAtLowZoom = false;
+      setLabelMode('none');
+      showOfflineToast('🏷️ Solo puntos y # de paso (direcciones al acercar bastante).', 2400);
+      return;
+    }
+    forceLabelsAtLowZoom = false;
+    setLabelMode('codes');
+    showOfflineToast('📍 Direcciones automáticas solo al acercar bastante (z18+).', 2400);
+    return;
+  }
+  forceLabelsAtLowZoom = false;
   const next = labelMode === 'codes' ? 'info' : (labelMode === 'info' ? 'none' : 'codes');
-  forceLabelsAtLowZoom = (next !== 'none' && map.getZoom() < 15);
   setLabelMode(next);
   if (next === 'info') showOfflineToast('📋 Mostrando Titular, Deuda y Medidor en el mapa.', 2400);
+  else if (next === 'none') showOfflineToast('🏷️ Solo puntos y # de paso.', 2200);
 }
 function openMobileListOrSidebar() {
   if (window.innerWidth <= 720 && window._gmsCtrl) {
