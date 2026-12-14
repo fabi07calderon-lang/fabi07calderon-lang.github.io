@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>MOTO-SP-06 · AMAYA WILLIAM HERNANDO · 2026-12-13</title>
+<title>MOTO-SP-09 · AMAYA FREDY MAURICIO · 2026-12-11</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate.js"></script>
@@ -133,19 +133,29 @@
   .top-quick-utils {
     display: flex; gap: 5px; width: 100%; align-items: stretch;
   }
-  .gmaps-top-wrap.navigating .top-quick-utils,
   .gmaps-top-wrap.panoramic .top-quick-utils { display: none; }
+  .gmaps-top-wrap.navigating .offline-big-btn { display: none; }
   .top-autorot-btn {
-    flex: 0.84; min-width: 0; border-radius: 15px; min-height: 29px; padding: 3px 5px;
-    background: rgba(255,255,255,0.97); color: #1e293b; border: 1.5px solid #94a3b8;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.16); cursor: pointer;
-    font-family: inherit; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.15px;
+    flex: 0.96; min-width: 0; border-radius: 15px; min-height: 35px; padding: 4px 7px;
+    background: linear-gradient(135deg, #ffffff, #dbeafe); color: #0d47a1; border: 2px solid #1a73e8;
+    box-shadow: 0 3px 9px rgba(26,115,232,0.28); cursor: pointer;
+    font-family: inherit; font-size: 10.1px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.1px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    display: flex; align-items: center; justify-content: center; gap: 2px;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .gmaps-top-wrap.navigating .top-autorot-btn {
+    flex: 1; font-size: 11.4px; min-height: 36px;
   }
   .top-autorot-btn.auto-rot-on {
-    background: linear-gradient(135deg, #1a73e8, #1557b0); color: #fff; border-color: #1557b0;
-    box-shadow: 0 2px 8px rgba(26,115,232,0.34);
+    background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff; border-color: #0d47a1;
+    box-shadow: 0 3px 10px rgba(26,115,232,0.42);
+  }
+  .gmaps-chips #btnAutoRotate {
+    min-height: 33px; padding: 4px 11px; font-size: 11px; font-weight: 900;
+    border: 2px solid #1a73e8; color: #0d47a1; background: #eff6ff;
+  }
+  .gmaps-chips #btnAutoRotate.auto-rot-on {
+    background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff; border-color: #0d47a1;
   }
   .step-slot-bar {
     display: flex; align-items: center; gap: 4px; width: 100%;
@@ -174,9 +184,9 @@
     display: flex; gap: 6px; width: 100%; align-items: stretch;
   }
   .gmaps-quick-nav {
-    flex: 0.96; min-width: 0; border: none; border-radius: 15px; min-height: 40px; padding: 4px 8px 4px 9px;
-    background: linear-gradient(135deg, #1a73e8, #1557b0); color: #fff;
-    box-shadow: 0 3px 10px rgba(26,115,232,0.36); cursor: pointer;
+    flex: 1.08; min-width: 0; border: none; border-radius: 15px; min-height: 46px; padding: 5px 9px 5px 10px;
+    background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff;
+    box-shadow: 0 3px 11px rgba(26,115,232,0.42); cursor: pointer;
     display: flex; align-items: center; justify-content: space-between; gap: 5px;
     font-family: inherit; text-align: left;
   }
@@ -184,16 +194,16 @@
     background: linear-gradient(135deg, #0b8043, #0f9d58);
     box-shadow: 0 3px 10px rgba(15,157,88,0.36);
   }
-  .gmaps-quick-nav:active, .gmaps-app-maps-btn:active, .gmaps-view-route-btn:active, .top-more-btn:active, .top-autorot-btn:active { transform: scale(0.99); }
+  .gmaps-quick-nav:active, .gmaps-app-maps-btn:active, .gmaps-view-route-btn:active, .top-more-btn:active, .top-autorot-btn:active, .gms-big-start-btn:active { transform: scale(0.99); }
   .qnav-left { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-  .qnav-lbl { font-size: 10.7px; font-weight: 900; letter-spacing: 0.1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+  .qnav-lbl { font-size: 11.4px; font-weight: 900; letter-spacing: 0.15px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
   .qnav-sub { font-size: 9.4px; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
   .qnav-tag {
-    background: rgba(255,255,255,0.24); border-radius: 10px; padding: 3px 6px;
-    font-size: 9.6px; font-weight: 900; white-space: nowrap; flex-shrink: 0; text-transform: uppercase;
+    background: rgba(255,255,255,0.28); border-radius: 10px; padding: 4px 8px;
+    font-size: 10.6px; font-weight: 900; white-space: nowrap; flex-shrink: 0; text-transform: uppercase;
   }
   .gmaps-app-maps-btn {
-    flex: 1.1; min-width: 0; border-radius: 15px; min-height: 40px; padding: 4px 9px;
+    flex: 1.04; min-width: 0; border-radius: 15px; min-height: 46px; padding: 5px 9px;
     background: linear-gradient(135deg, #111827, #1e293b); color: #ffffff; border: 2px solid #fbbc04;
     box-shadow: 0 3px 10px rgba(0,0,0,0.32); cursor: pointer;
     display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
@@ -230,11 +240,11 @@
   }
   .near-suggest-pill.show { display: block; }
   .offline-big-btn {
-    flex: 1.42; min-width: 0; border-radius: 15px; min-height: 29px; padding: 3px 6px;
+    flex: 1.32; min-width: 0; border-radius: 15px; min-height: 35px; padding: 4px 5px;
     background: #fff8e1; color: #7c4300; border: 1.5px solid #f59e0b;
     box-shadow: 0 2px 7px rgba(0,0,0,0.18); cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 3px;
-    font-family: inherit; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.15px;
+    display: flex; align-items: center; justify-content: center; gap: 2px;
+    font-family: inherit; font-size: 8.6px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.22px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .offline-big-btn:active { transform: scale(0.99); }
@@ -320,6 +330,10 @@
   .mark-btn.do { background: #e6f4ea; color: #137333; border-color: #34a853; }
   .mark-btn.undo { background: #fff3e0; color: #b06000; border-color: #f9ab00; }
   .mark-btn:active { transform: scale(0.98); }
+  .mark-row.target-focus {
+    border: 2px solid #1a73e8 !important; background: #e8f0fe !important;
+    box-shadow: 0 0 0 2px rgba(26,115,232,0.22);
+  }
   .prog-footer {
     display: flex; align-items: center; gap: 6px; padding: 7px 10px;
     background: #fff; border-top: 1px solid #dadce0; flex-shrink: 0;
@@ -421,10 +435,10 @@
     border-radius: 12px; padding: 3px 9px; font-size: 10.6px; font-weight: 900; cursor: pointer;
   }
   .list-mark-btn.done { background: #fff3e0; color: #b06000; border-color: #f9ab00; }
-  .leaflet-top.leaflet-right { top: 205px !important; }
-  .map-wrap.top-tools-open .leaflet-top.leaflet-right { top: 278px !important; }
-  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 180px !important; }
-  .map-wrap.is-general-map .leaflet-top.leaflet-right { top: 142px !important; }
+  .leaflet-top.leaflet-right { top: 222px !important; }
+  .map-wrap.top-tools-open .leaflet-top.leaflet-right { top: 296px !important; }
+  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 222px !important; }
+  .map-wrap.is-general-map .leaflet-top.leaflet-right { top: 148px !important; }
 
   /* Google Maps Bottom Place Sheet (Mobile <= 720px) */
   .gmaps-sheet { display: none; }
@@ -621,7 +635,7 @@
       overflow: hidden;
     }
     .map-wrap.sheet-is-closed .gmaps-sheet { display: none !important; }
-    .map-wrap.sheet-is-peek .gmaps-sheet { max-height: 184px; }
+    .map-wrap.sheet-is-peek .gmaps-sheet { max-height: 238px; }
     .map-wrap.sheet-is-half .gmaps-sheet { max-height: 49vh; }
     .map-wrap.sheet-is-list .gmaps-sheet { max-height: 74vh; }
 
@@ -661,6 +675,30 @@
     .gms-big-act .act-ico { font-size: 13px; line-height: 1; }
     .gms-big-act .act-txt { font-size: 9.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .gms-peek-acts2 { display: flex; gap: 5px; margin-top: 3px; align-items: stretch; width: 100%; }
+    .gms-big-start-btn {
+      flex: 1.48; min-width: 0; border-radius: 13px; min-height: 41px; padding: 6px 10px;
+      background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #ffffff;
+      border: 1.5px solid #0d47a1; box-shadow: 0 3px 10px rgba(26,115,232,0.42);
+      font-family: inherit; font-size: 12.2px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.2px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .gms-step-arrows { display: flex; gap: 6px; width: 100%; align-items: stretch; margin-top: 2px; }
+    .gms-arrow-btn {
+      flex: 1; min-width: 0; border-radius: 12px; min-height: 36px; padding: 4px 8px;
+      font-family: inherit; font-size: 11px; font-weight: 900; text-transform: uppercase;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+    }
+    .gms-arrow-btn:active { transform: scale(0.98); }
+    .gms-arrow-btn.prev { flex: 0.94; background: #f1f5f9; color: #0f172a; border: 1.5px solid #94a3b8; }
+    .gms-arrow-btn.next {
+      flex: 1.18; background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #ffffff;
+      border: 1.5px solid #0d47a1; box-shadow: 0 3px 9px rgba(26,115,232,0.34);
+    }
+    .gms-arrow-btn:disabled { opacity: 0.44; cursor: default; box-shadow: none; }
+    .gms-arrow-ico { font-size: 14px; line-height: 1; flex-shrink: 0; }
     .gms-mini-pill {
       border: 1px solid #dadce0; background: #f8f9fa; color: #202124;
       border-radius: 15px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
@@ -797,13 +835,13 @@
   <aside class="sidebar" id="sidebar">
     <div class="sb-header" style="background:#C2185B">
       <button class="sb-close-mob" onclick="toggleSidebar()" title="Ver Mapa">✕</button>
-      <div class="sb-badge">MOTO-SP-06 · MOTO · 2026-12-13</div>
-      <div class="sb-title">AMAYA WILLIAM HERNANDO</div>
-      <div class="sb-sub">📍 SILVANIA</div>
+      <div class="sb-badge">MOTO-SP-09 · MOTO · 2026-12-11</div>
+      <div class="sb-title">AMAYA FREDY MAURICIO</div>
+      <div class="sb-sub">📍 FUSAGASUGA</div>
     </div>
     <div class="sb-kpis">
       <div class="kpi"><div class="kpi-val">29</div><div class="kpi-lbl">Órdenes</div></div>
-      <div class="kpi"><div class="kpi-val" style="color:#c62828">$2.708.121</div><div class="kpi-lbl">Deuda</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#c62828">$2.480.029</div><div class="kpi-lbl">Deuda</div></div>
       <div class="kpi" style="cursor:pointer" onclick="openProgressModal()" title="Ver Realizadas y Ejecutadas"><div class="kpi-val" id="doneCount">0/29</div><div class="kpi-lbl">Realizadas</div></div>
     </div>
 
@@ -814,9 +852,9 @@
         <button class="mini-btn" onclick="openDataTable()">📊 Tabla de Datos</button>
       </div>
       <div class="layers-grid">
-        <label class="layer-chk"><input type="checkbox" id="lyCorte" checked onchange="syncLayers()"/><span class="dot" style="background:#C2185B"></span>Cortes<span class="cnt-pill">29</span></label>
-        <label class="layer-chk"><input type="checkbox" id="lyRecox" checked onchange="syncLayers()"/><span class="dot" style="background:#188038"></span>Reconexión<span class="cnt-pill">0</span></label>
-        <label class="layer-chk"><input type="checkbox" id="lyAlertsOnly" onchange="syncLayers()"/><span class="dot" style="background:#f57f17"></span>Solo Alertas<span class="cnt-pill">4</span></label>
+        <label class="layer-chk"><input type="checkbox" id="lyCorte" checked onchange="syncLayers()"/><span class="dot" style="background:#C2185B"></span>Cortes<span class="cnt-pill">27</span></label>
+        <label class="layer-chk"><input type="checkbox" id="lyRecox" checked onchange="syncLayers()"/><span class="dot" style="background:#188038"></span>Reconexión<span class="cnt-pill">2</span></label>
+        <label class="layer-chk"><input type="checkbox" id="lyAlertsOnly" onchange="syncLayers()"/><span class="dot" style="background:#f57f17"></span>Solo Alertas<span class="cnt-pill">10</span></label>
         <label class="layer-chk"><input type="checkbox" id="lyRoute" checked onchange="syncLayers()"/><span class="dot" style="background:#1a73e8"></span>Ruta Paso→N</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyTrail" checked onchange="syncLayers()"/>👣 Mi recorrido hoy (<span id="trailKmLbl">0.0 km</span> · donde estuve)</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyLabels" onchange="toggleLabels(this.checked)"/>📍 Direcciones en Mapa (solo al señalar por defecto)</label>
@@ -830,8 +868,8 @@
       <div class="btn-row">
         <button class="btn-sec" onclick="fitRoute()">🎯 Ver Ruta</button>
         <button class="btn-sec blue" onclick="openDataTable()">📊 Ver Tabla</button>
-        <a class="btn-sec" href="00_MAPA_GENERAL_2026-12-13.html">🗺️ General</a>
-        <a class="btn-sec" href="INDEX_PROGRAMACION_2026-12-13.html">📋 Índice</a>
+        <a class="btn-sec" href="00_MAPA_GENERAL_2026-12-11.html">🗺️ General</a>
+        <a class="btn-sec" href="INDEX_PROGRAMACION_2026-12-11.html">📋 Índice</a>
       </div>
     </div>
     <div class="sb-list" id="stopList"></div>
@@ -873,8 +911,8 @@
         <button type="button" class="gmaps-clear-btn" id="topSearchClr" onclick="clearTopSearch()" title="Limpiar búsqueda">✕</button>
       </div>
       <div class="gmaps-dual-cta">
-        <button type="button" class="gmaps-quick-nav" id="btnQuickNav" onclick="startQuickNavigation()" title="Navegar paso a paso estilo Google Maps dentro de esta página">
-          <span class="qnav-left"><span class="qnav-lbl">🧭 NAVEGAR AQUÍ · #1</span><span class="qnav-sub">Sugiere paso más cercano</span></span>
+        <button type="button" class="gmaps-quick-nav" id="btnQuickNav" onclick="startQuickNavigation()" title="Iniciar ruta paso a paso estilo Google Maps dentro de este mapa">
+          <span class="qnav-left"><span class="qnav-lbl">▶ INICIAR · #1</span><span class="qnav-sub">Sugiere paso más cercano</span></span>
           <span class="qnav-tag">IR ▶</span>
         </button>
         <button type="button" class="gmaps-app-maps-btn" id="btnAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado aquí)">
@@ -938,7 +976,7 @@
 <div class="modal-bg" id="tableModal" onclick="if(event.target===this) closeDataTable()">
   <div class="modal-box">
     <div class="modal-hdr" style="background:#C2185B">
-      <h2>📊 Tabla de Programación · MOTO-SP-06 - AMAYA WILLIAM HERNANDO (29 órdenes)</h2>
+      <h2>📊 Tabla de Programación · MOTO-SP-09 - AMAYA FREDY MAURICIO (29 órdenes)</h2>
       <button class="modal-close" onclick="closeDataTable()">✖ Cerrar</button>
     </div>
     <div class="modal-bar">
@@ -976,7 +1014,7 @@
 <div class="modal-bg" id="progressModal" onclick="if(event.target===this) closeProgressModal()">
   <div class="modal-box compact-mark-modal">
     <div class="modal-hdr prog-mini-hdr" style="background:#137333">
-      <h2>✅ Marcar Ruta · MOTO-SP-06</h2>
+      <h2>✅ Marcar Ruta · MOTO-SP-09</h2>
       <button class="modal-close" onclick="closeProgressModal()" title="Cerrar">✖</button>
     </div>
     <div class="prog-mini-bar" id="progMiniBar"></div>
@@ -998,7 +1036,7 @@
 </div>
 
 <script>
-const DATA = {"meta": {"id": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "ordenes": 29, "cortes": 29, "recox": 0, "alertas": 4, "novedades_gps_cnt": 0, "novedades_gps_txt": "Sin novedad GPS", "deuda": 2708121, "municipios": "SILVANIA", "color": "#C2185B", "kml_file": "07_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.kml", "kml_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-13\\kml_mymaps\\07_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.kml", "csv_file": "07_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.csv", "csv_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-13\\csv_mymaps\\07_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.csv", "html_file": "07_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.html", "html_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-13\\mapas_chrome\\07_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.html", "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.403001,-74.396698&destination=4.399093,-74.392286&waypoints=4.404566,-74.392249|4.40741583,-74.38999|4.40806383,-74.389327|4.4072625,-74.387932|4.40709933,-74.387156|4.4067425,-74.387355|4.40156983,-74.391483|4.40139417,-74.391929"}, {"label": "Tramo 10→19", "url": "https://www.google.com/maps/dir/?api=1&origin=4.399093,-74.392286&destination=4.40160883,-74.386229&waypoints=4.40101869,-74.3898272|4.40163083,-74.3902|4.40164133,-74.389582|4.4019235,-74.389525|4.40292933,-74.387489|4.40287183,-74.386686|4.40206467,-74.386701|4.40156483,-74.386268"}, {"label": "Tramo 19→28", "url": "https://www.google.com/maps/dir/?api=1&origin=4.40160883,-74.386229&destination=4.402961,-74.396703&waypoints=4.40271467,-74.383968|4.3996396,-74.38372|4.3996396,-74.38372|4.39957917,-74.383715|4.39904,-74.3842|4.345038,-74.376782|4.350036,-74.358275|4.3500075,-74.358213"}, {"label": "Tramo 28→29", "url": "https://www.google.com/maps/dir/?api=1&origin=4.402961,-74.396703&destination=4.402972,-74.396715"}], "primary_gmaps_link": "https://www.google.com/maps/dir/?api=1&origin=4.403001,-74.396698&destination=4.399093,-74.392286&waypoints=4.404566,-74.392249|4.40741583,-74.38999|4.40806383,-74.389327|4.4072625,-74.387932|4.40709933,-74.387156|4.4067425,-74.387355|4.40156983,-74.391483|4.40139417,-74.391929", "whatsapp_msg": "📍 *PROGRAMACIÓN SCR - 2026-12-13*\n👷 *Cuadrilla:* MOTO-SP-06 - AMAYA WILLIAM HERNANDO (Moto)\n📋 *Órdenes:* 29 | 💰 *Deuda:* $2.708.121\n🏘️ *Sector:* SILVANIA\n\n🗺️ *Abre tu mapa en línea (1 solo enlace):*\nhttps://fabi07calderon-lang.github.io/07_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.html\n_(Navega tipo Google Maps con GPS y giro automático + Titular, Cliente, Medidor, Deuda, Visita Anterior, Marcar OK y 💾 Sin datos)_"}, "orders": [{"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 1, "codigo_tdc": "1035292633", "tdc_externo": "333718884", "cliente": "212122543", "nombre": "LUZ ANGELA SANCHEZ", "cuenta": "7168127", "medidor": "18242754", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CARRERA 1A No 3 16 TORRE 5 APTO 102 CHICALA", "ciclo": "35", "grupo": "520", "deuda": 50886, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.403001, "lon": -74.396698, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.403001, "disp_lon": -74.396698, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.403001,-74.396698", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 2, "codigo_tdc": "1035317223", "tdc_externo": "333746192", "cliente": "190999290", "nombre": "WILLIAM ANTONIO VARGAS", "cuenta": "6830918", "medidor": "118356", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "MPO SILVANIA URB SASIPA MZ B CASA 23 PISO 2", "ciclo": "35", "grupo": "517", "deuda": 35671, "visita_anterior": "433 [16/06]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.404566, "lon": -74.392249, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.404566, "disp_lon": -74.392249, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.404566,-74.392249", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 3, "codigo_tdc": "1035292967", "tdc_externo": "333718914", "cliente": "4580911", "nombre": "JUAN PABLO RENGIFO", "cuenta": "5319882", "medidor": "31928", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 15 NO 02 75", "ciclo": "35", "grupo": "522", "deuda": 30971, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40741583, "lon": -74.38999, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40741583, "disp_lon": -74.38999, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40741583,-74.38999", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 4, "codigo_tdc": "1035293063", "tdc_externo": "333729579", "cliente": "4040592", "nombre": "DIEGO DIAZ", "cuenta": "5040592", "medidor": "18309127", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "DIR SAL A BOGOTA", "ciclo": "35", "grupo": "522", "deuda": 189686, "visita_anterior": "nan [15/10] > 433 [14/10] > 433 [11/06] > 433 [12/05]", "tipificacion": "PAGO TARDÍO HABITUAL (433/422)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40806383, "lon": -74.389327, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40806383, "disp_lon": -74.389327, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40806383,-74.389327", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 5, "codigo_tdc": "1035317276", "tdc_externo": "333746194", "cliente": "4040809", "nombre": "CONJUNTO BALCONES DEL BOSQ", "cuenta": "5040809", "medidor": "370059", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "KR 2 A NO 13 71 AP 402", "ciclo": "35", "grupo": "522", "deuda": 32687, "visita_anterior": "433 [12/08]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4072625, "lon": -74.387932, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4072625, "disp_lon": -74.387932, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4072625,-74.387932", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 6, "codigo_tdc": "1035316831", "tdc_externo": "333746176", "cliente": "4040982", "nombre": "JAIRO RODRIGUEZ", "cuenta": "5040982", "medidor": "23525425", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "KR 2 A NO 12 - 63 BQ 1", "ciclo": "35", "grupo": "522", "deuda": 63394, "visita_anterior": "433 [12/05]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40709933, "lon": -74.387156, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40709933, "disp_lon": -74.387156, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40709933,-74.387156", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 7, "codigo_tdc": "1035316779", "tdc_externo": "333746174", "cliente": "4500623", "nombre": "LIGIA CLAVIJO", "cuenta": "5307398", "medidor": "8315176", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 12 NO 02 C - 75 PI 201", "ciclo": "35", "grupo": "522", "deuda": 66514, "visita_anterior": "462 [25/08] > 411 [11/08] > 460 [02/06] > 411 [12/05]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4067425, "lon": -74.387355, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4067425, "disp_lon": -74.387355, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4067425,-74.387355", "color": "#C2185B", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 8, "codigo_tdc": "1035293193", "tdc_externo": "333729589", "cliente": "4046267", "nombre": "MARIA DEL PILAR CONTRERAS", "cuenta": "5046267", "medidor": "19626841", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 11 NO 10 50 B KENNEDY", "ciclo": "35", "grupo": "523", "deuda": 109917, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40156983, "lon": -74.391483, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40156983, "disp_lon": -74.391483, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40156983,-74.391483", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 9, "codigo_tdc": "1035292802", "tdc_externo": "333718897", "cliente": "4046270", "nombre": "YOLANDA ROJAS", "cuenta": "5046270", "medidor": "36737952", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "KR 11 NO 11 24 B KENNEDY", "ciclo": "35", "grupo": "523", "deuda": 40709, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40139417, "lon": -74.391929, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40139417, "disp_lon": -74.391929, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40139417,-74.391929", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 10, "codigo_tdc": "1035316570", "tdc_externo": "333746170", "cliente": "4410246", "nombre": "DORIS MARROQUIN", "cuenta": "5292084", "medidor": "322749", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "PIEDRA GRANDE", "direccion": "MP SILVANIA LT 2 LA MARIA CONJ RESIDENCIAL PIEDRA", "ciclo": "35", "grupo": "517", "deuda": 91772, "visita_anterior": "433 [11/08] > 460 [11/07] > 411 [10/07] > 460 [13/06]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.399093, "lon": -74.392286, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.399093, "disp_lon": -74.392286, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.399093,-74.392286", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 11, "codigo_tdc": "1035317269", "tdc_externo": "333746193", "cliente": "267056931", "nombre": "NICOLAS HERNANDEZ", "cuenta": "7759751", "medidor": "21506121", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 9 NO 9 - 73 AP 202", "ciclo": "35", "grupo": "523", "deuda": 32836, "visita_anterior": "460 [13/10] > 411 [07/10] > 460 [07/05] > 411 [07/05]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40101869, "lon": -74.3898272, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40101869, "disp_lon": -74.3898272, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40101869,-74.3898272", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 12, "codigo_tdc": "1035317036", "tdc_externo": "333746184", "cliente": "4794980", "nombre": "ELVER JAVIER DURAN", "cuenta": "5536462", "medidor": "394155", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 10 NO 09 - 49 1", "ciclo": "35", "grupo": "523", "deuda": 47991, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40163083, "lon": -74.3902, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40163083, "disp_lon": -74.3902, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40163083,-74.3902", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 13, "codigo_tdc": "1035293024", "tdc_externo": "333729575", "cliente": "4046050", "nombre": "PABLO ENRIQUE MORENO", "cuenta": "5046050", "medidor": "65545", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "KR 9 NO 9 37 B KENNEDY", "ciclo": "35", "grupo": "523", "deuda": 247147, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40164133, "lon": -74.389582, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40164133, "disp_lon": -74.389582, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40164133,-74.389582", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 14, "codigo_tdc": "1035317770", "tdc_externo": "333737508", "cliente": "4611139", "nombre": "ADELAIDA PRIETO", "cuenta": "5324811", "medidor": "23539512", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 10 NO 08 42 AP 202", "ciclo": "35", "grupo": "523", "deuda": 114051, "visita_anterior": "222 [23/11] > 460 [21/10] > 411 [20/10] > 460 [05/10]", "tipificacion": "PAGO TARDÍO HABITUAL (222)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.4019235, "lon": -74.389525, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.4019235, "disp_lon": -74.389525, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.4019235,-74.389525", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 15, "codigo_tdc": "1035317010", "tdc_externo": "333746181", "cliente": "4043789", "nombre": "FAUSTO ARBEI VAQUERO", "cuenta": "5043789", "medidor": "254485", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "DIR FCA STA INES LOMA ALTA", "ciclo": "35", "grupo": "517", "deuda": 49344, "visita_anterior": "462 [06/06] > 411 [04/06]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40292933, "lon": -74.387489, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40292933, "disp_lon": -74.387489, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40292933,-74.387489", "color": "#C2185B", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 16, "codigo_tdc": "1035317084", "tdc_externo": "333746186", "cliente": "4041771", "nombre": "WILLIAM LONDONO", "cuenta": "5041771", "medidor": "7036498", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 8 NO 5 28 CA NO 3", "ciclo": "35", "grupo": "518", "deuda": 45232, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40287183, "lon": -74.386686, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40287183, "disp_lon": -74.386686, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40287183,-74.386686", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 17, "codigo_tdc": "1035316892", "tdc_externo": "333746177", "cliente": "4042670", "nombre": "ANTONIO PENUELA DAZA", "cuenta": "5042670", "medidor": "25660811", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "TV 6 NO 5 28 SILVANIA", "ciclo": "35", "grupo": "518", "deuda": 58936, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40206467, "lon": -74.386701, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40206467, "disp_lon": -74.386701, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40206467,-74.386701", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 18, "codigo_tdc": "1035316754", "tdc_externo": "333746173", "cliente": "4042864", "nombre": "LILIANA LILIANA CANTOR", "cuenta": "5042864", "medidor": "50001542", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CLL 5 N 5 51 EL PROGRESO", "ciclo": "35", "grupo": "518", "deuda": 70723, "visita_anterior": "462 [12/08] > 411 [11/08] > 433 [10/07] > 462 [13/05]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE) (2x)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40156483, "lon": -74.386268, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40156483, "disp_lon": -74.386268, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40156483,-74.386268", "color": "#C2185B", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 19, "codigo_tdc": "1035317017", "tdc_externo": "333746182", "cliente": "4218911", "nombre": "DIVA MONTEALEGRE QUINTERO", "cuenta": "5218911", "medidor": "70745398", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "EL TAMBO", "direccion": "CL 5 IN 5 47 PI 1 PROGRESO", "ciclo": "35", "grupo": "518", "deuda": 49250, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40160883, "lon": -74.386229, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40160883, "disp_lon": -74.386229, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40160883,-74.386229", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 20, "codigo_tdc": "1035317166", "tdc_externo": "333746189", "cliente": "206033932", "nombre": "MARCO ARNOLD PARDO", "cuenta": "7093923", "medidor": "74727", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "MUNICIPIO SILVANIA CRA 2 CLL 6 PISO 4", "ciclo": "35", "grupo": "518", "deuda": 40092, "visita_anterior": "460 [05/06] > 411 [04/06]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.40271467, "lon": -74.383968, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.40271467, "disp_lon": -74.383968, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.40271467,-74.383968", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 21, "codigo_tdc": "1035292709", "tdc_externo": "333718892", "cliente": "300279819", "nombre": "", "cuenta": "SIN CUENTA EN MAESTRO", "medidor": "104422", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "LOS PUENTES", "direccion": "KR 2 NO 2 55 AP 402", "ciclo": "35", "grupo": "519", "deuda": 44884, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3996396, "lon": -74.38372, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3996396, "disp_lon": -74.383675, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3996396,-74.38372", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 22, "codigo_tdc": "1035292824", "tdc_externo": "333718900", "cliente": "300245990", "nombre": "", "cuenta": "8136602", "medidor": "31767", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 2 NO 3 - 30", "ciclo": "35", "grupo": "519", "deuda": 39064, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3996396, "lon": -74.38372, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3996396, "disp_lon": -74.383765, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3996396,-74.38372", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 23, "codigo_tdc": "1035316591", "tdc_externo": "333746171", "cliente": "4041354", "nombre": "KAROL NORENA", "cuenta": "5041354", "medidor": "231986", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "DIR LOS PUENTES", "ciclo": "35", "grupo": "519", "deuda": 89603, "visita_anterior": "422 [11/08]", "tipificacion": "PAGO TARDÍO HABITUAL (422)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.39957917, "lon": -74.383715, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.39957917, "disp_lon": -74.383715, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.39957917,-74.383715", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 24, "codigo_tdc": "1035317180", "tdc_externo": "333746191", "cliente": "211568109", "nombre": "ACABADOS Y ESTRUCTURAS SAS NA", "cuenta": "7165273", "medidor": "18262592", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CARRERA 1 A 3 66 NUEVA CARRERA 1A 3 66 70", "ciclo": "35", "grupo": "519", "deuda": 38729, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.39904, "lon": -74.3842, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.39904, "disp_lon": -74.3842, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.39904,-74.3842", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 25, "codigo_tdc": "1035316695", "tdc_externo": "333739318", "cliente": "4096998", "nombre": "SEBASTIAN CARDONA", "cuenta": "5096998", "medidor": "50336279", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "MOLINO ROJO", "direccion": "DIR PARADOR EL CACIQUE A", "ciclo": "36", "grupo": "519", "deuda": 797032, "visita_anterior": "462 [25/09] > 488 [23/09] > 488 [21/09] > 488 [19/09]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.345038, "lon": -74.376782, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.345038, "disp_lon": -74.376782, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.345038,-74.376782", "color": "#C2185B", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 26, "codigo_tdc": "1035316643", "tdc_externo": "333746172", "cliente": "203775654", "nombre": "ACCION SOCIEDAD FIDUCIARIA NA", "cuenta": "7060171", "medidor": "4722", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 4 NO 2 20 TO 3 AP 102", "ciclo": "35", "grupo": "520", "deuda": 83353, "visita_anterior": "439 [20/11] > 433 [06/05]", "tipificacion": "HISTORIAL REGULAR (439)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.350036, "lon": -74.358275, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.350036, "disp_lon": -74.358275, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.350036,-74.358275", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 27, "codigo_tdc": "1035316960", "tdc_externo": "333746178", "cliente": "190282314", "nombre": "ROBERTO ANTONIO RODRIGUEZ", "cuenta": "6825581", "medidor": "103660", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 4 NO 02 - 40 TO 2 AP 904", "ciclo": "35", "grupo": "520", "deuda": 53684, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3500075, "lon": -74.358213, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3500075, "disp_lon": -74.358213, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3500075,-74.358213", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 28, "codigo_tdc": "1035292839", "tdc_externo": "333718905", "cliente": "5182085", "nombre": "ROBERTO ANTONIO RODRIGUEZ", "cuenta": "5642993", "medidor": "103654", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 4 NO 02 - 40 TO 2 AP 601", "ciclo": "35", "grupo": "520", "deuda": 38394, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "GPS VERIFICADO (MAESTRO SUMAPAZ DELTEC)", "desenrutada": false, "blindaje": false, "lat": 4.402961, "lon": -74.396703, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.402961, "disp_lon": -74.396703, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.402961,-74.396703", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "paso": 29, "codigo_tdc": "1035292598", "tdc_externo": "333718880", "cliente": "5181706", "nombre": "ROBERTO ANTONIO RODRIGUEZ", "cuenta": "5642924", "medidor": "70796", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "SILVANIA", "barrio": "ALTO DE LA VIRGEN", "direccion": "CL 4 NO 2 20 TO 1 AP 704", "ciclo": "35", "grupo": "520", "deuda": 55569, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "GPS VERIFICADO (MAESTRO SUMAPAZ DELTEC)", "desenrutada": false, "blindaje": false, "lat": 4.402972, "lon": -74.396715, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.402972, "disp_lon": -74.396715, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.402972,-74.396715", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}], "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.403001,-74.396698&destination=4.399093,-74.392286&waypoints=4.404566,-74.392249|4.40741583,-74.38999|4.40806383,-74.389327|4.4072625,-74.387932|4.40709933,-74.387156|4.4067425,-74.387355|4.40156983,-74.391483|4.40139417,-74.391929"}, {"label": "Tramo 10→19", "url": "https://www.google.com/maps/dir/?api=1&origin=4.399093,-74.392286&destination=4.40160883,-74.386229&waypoints=4.40101869,-74.3898272|4.40163083,-74.3902|4.40164133,-74.389582|4.4019235,-74.389525|4.40292933,-74.387489|4.40287183,-74.386686|4.40206467,-74.386701|4.40156483,-74.386268"}, {"label": "Tramo 19→28", "url": "https://www.google.com/maps/dir/?api=1&origin=4.40160883,-74.386229&destination=4.402961,-74.396703&waypoints=4.40271467,-74.383968|4.3996396,-74.38372|4.3996396,-74.38372|4.39957917,-74.383715|4.39904,-74.3842|4.345038,-74.376782|4.350036,-74.358275|4.3500075,-74.358213"}, {"label": "Tramo 28→29", "url": "https://www.google.com/maps/dir/?api=1&origin=4.402961,-74.396703&destination=4.402972,-74.396715"}]};
+const DATA = {"meta": {"id": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "ordenes": 29, "cortes": 27, "recox": 2, "alertas": 10, "novedades_gps_cnt": 4, "novedades_gps_txt": "Paso #20 (Cli 300060112: KR 7 B NO 27 A -19 PISO 3); Paso #21 (Cli 244013056: KR 10 NO 23 B - 40 MZA LT 02); Paso #24 (Cli 280526280: CL 27 A NO 6 A - 15 PI 1); Paso #25 (Cli 262397689: KR 6 NO 27 - 15 PI 01)", "deuda": 2480029, "municipios": "FUSAGASUGA", "color": "#C2185B", "kml_file": "07_MOTO-SP-09_AMAYA_FREDY_MAURICIO.kml", "kml_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-11\\kml_mymaps\\07_MOTO-SP-09_AMAYA_FREDY_MAURICIO.kml", "csv_file": "07_MOTO-SP-09_AMAYA_FREDY_MAURICIO.csv", "csv_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-11\\csv_mymaps\\07_MOTO-SP-09_AMAYA_FREDY_MAURICIO.csv", "html_file": "07_MOTO-SP-09_AMAYA_FREDY_MAURICIO.html", "html_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-11\\mapas_chrome\\07_MOTO-SP-09_AMAYA_FREDY_MAURICIO.html", "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.32359311,-74.376718&destination=4.33331083,-74.373246&waypoints=4.33381955,-74.373414|4.32952707,-74.376834|4.33251876,-74.375245|4.33254033,-74.375214|4.33333611,-74.37405|4.33333611,-74.37405|4.33630193,-74.373354|4.33379441,-74.371952"}, {"label": "Tramo 10→19", "url": "https://www.google.com/maps/dir/?api=1&origin=4.33331083,-74.373246&destination=4.32789249,-74.36872019&waypoints=4.33145829,-74.373003|4.33101085,-74.373031|4.33080055,-74.373513|4.32977588,-74.374955|4.3287148,-74.373487|4.32834833,-74.370524|4.328606,-74.368875|4.328624,-74.36904"}, {"label": "Tramo 19→29", "url": "https://www.google.com/maps/dir/?api=1&origin=4.32789249,-74.36872019&destination=4.32410925,-74.37431&waypoints=4.3269552,-74.3688755|4.3269552,-74.3688755|4.32430933,-74.370439|4.32468906,-74.373828|4.32428144,-74.374368"}], "primary_gmaps_link": "https://www.google.com/maps/dir/?api=1&origin=4.32359311,-74.376718&destination=4.33331083,-74.373246&waypoints=4.33381955,-74.373414|4.32952707,-74.376834|4.33251876,-74.375245|4.33254033,-74.375214|4.33333611,-74.37405|4.33333611,-74.37405|4.33630193,-74.373354|4.33379441,-74.371952", "whatsapp_msg": "📍 *PROGRAMACIÓN SCR - 2026-12-11*\n👷 *Cuadrilla:* MOTO-SP-09 - AMAYA FREDY MAURICIO (Moto)\n📋 *Órdenes:* 29 | 💰 *Deuda:* $2.480.029\n🏘️ *Sector:* FUSAGASUGA\n\n⚠️ _Activa el link web en la app de escritorio o guarda el link de My Maps para enviar el mapa completo._\n\n⚠️ *Novedad GPS en Ruta (4):* Paso #20 (Cli 300060112: KR 7 B NO 27 A -19 PISO 3); Paso #21 (Cli 244013056: KR 10 NO 23 B - 40 MZA LT 02); Paso #24 (Cli 280526280: CL 27 A NO 6 A - 15 PI 1); Paso #25 (Cli 262397689: KR 6 NO 27 - 15 PI 01) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_"}, "orders": [{"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 1, "codigo_tdc": "1035306011", "tdc_externo": "333733889", "cliente": "4218221", "nombre": "MARIA VICTORIA ENCISO", "cuenta": "5218221", "medidor": "8318780", "tipo_tdc": "Reconexión", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 2 CO-Reconexion Masiva", "municipio": "FUSAGASUGA", "barrio": "EL ENCANTO", "direccion": "TV 6 NO 30 A - 50 MZ D CA 8", "ciclo": "16", "grupo": "532", "deuda": 0, "visita_anterior": "411 [10/12]", "tipificacion": "HISTORIAL REGULAR (411)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32359311, "lon": -74.376718, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32359311, "disp_lon": -74.376718, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32359311,-74.376718", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": true, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 2, "codigo_tdc": "1035306621", "tdc_externo": "333734368", "cliente": "4056343", "nombre": "MARIA AURORA ALVARADO", "cuenta": "5056343", "medidor": "6737381", "tipo_tdc": "Reconexión", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 2 CO-Reconexion Masiva", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CL 23 NO 13 37 IN 407 SNICO", "ciclo": "15", "grupo": "533", "deuda": 0, "visita_anterior": "411 [10/12] > 462 [18/11] > 488 [17/11] > 488 [14/11]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33381955, "lon": -74.373414, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33381955, "disp_lon": -74.373414, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33381955,-74.373414", "color": "#C2185B", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": true, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 3, "codigo_tdc": "1035292651", "tdc_externo": "333728824", "cliente": "4058996", "nombre": "LUZ ANGELA DIAZ", "cuenta": "5058996", "medidor": "31110655", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "TV 10 A 29 39 PORVENIR", "ciclo": "16", "grupo": "532", "deuda": 47991, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32952707, "lon": -74.376834, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32952707, "disp_lon": -74.376834, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32952707,-74.376834", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 4, "codigo_tdc": "1035292536", "tdc_externo": "333728128", "cliente": "278337680", "nombre": "CONSTRUCTORA JPACHON NA", "cuenta": "7817209", "medidor": "22526468", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "TV 12 NO 23 - 121 LC 14", "ciclo": "15", "grupo": "533", "deuda": 69422, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33251876, "lon": -74.375245, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33251876, "disp_lon": -74.375245, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33251876,-74.375245", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 5, "codigo_tdc": "1035292925", "tdc_externo": "333729549", "cliente": "278752665", "nombre": "CONSTRUCTORA JPACHON NA", "cuenta": "7820033", "medidor": "22526518", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "TV 12 NO 23 - 121 LC 48", "ciclo": "15", "grupo": "533", "deuda": 32939, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33254033, "lon": -74.375214, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33254033, "disp_lon": -74.375214, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33254033,-74.375214", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 6, "codigo_tdc": "1035292737", "tdc_externo": "333728844", "cliente": "280472998", "nombre": "", "cuenta": "7829197", "medidor": "23583438", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "TV 14 A NO 21 - 23 TO2 AP 405", "ciclo": "15", "grupo": "533", "deuda": 43583, "visita_anterior": "418 [09/09] > 460 [13/08] > 411 [11/08]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33333611, "lon": -74.37405, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3333361, "disp_lon": -74.374005, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33333611,-74.37405", "color": "#C2185B", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 7, "codigo_tdc": "1035292937", "tdc_externo": "333729554", "cliente": "280472908", "nombre": "", "cuenta": "7829177", "medidor": "23583469", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "TV 14 A NO 21 - 23 TO2 AP 606", "ciclo": "15", "grupo": "533", "deuda": 32590, "visita_anterior": "433 [01/10] > 418 [09/09]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33333611, "lon": -74.37405, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3333361, "disp_lon": -74.374095, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33333611,-74.37405", "color": "#C2185B", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 8, "codigo_tdc": "1035292861", "tdc_externo": "333728873", "cliente": "4055789", "nombre": "MA HELENA RIVEROS", "cuenta": "5055789", "medidor": "22856086", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CL 22 A NO 14 80 STA ANA RESER", "ciclo": "15", "grupo": "533", "deuda": 35762, "visita_anterior": "433 [10/06] > 462 [13/05] > 411 [12/05]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33630193, "lon": -74.373354, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33630193, "disp_lon": -74.373354, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33630193,-74.373354", "color": "#C2185B", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 9, "codigo_tdc": "1035292798", "tdc_externo": "333728861", "cliente": "4058629", "nombre": "LUCILA GUTIERREZ", "cuenta": "5058629", "medidor": "23556052", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "TRA 13 # 22 A 04 SAN MATEO", "ciclo": "15", "grupo": "533", "deuda": 40812, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33379441, "lon": -74.371952, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33379441, "disp_lon": -74.371952, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33379441,-74.371952", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 10, "codigo_tdc": "1035292887", "tdc_externo": "333728880", "cliente": "4056544", "nombre": "", "cuenta": "5056544", "medidor": "7036671", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "TV 13 NO 23 63 CA 5 B", "ciclo": "15", "grupo": "533", "deuda": 34669, "visita_anterior": "460 [28/08] > 411 [24/08] > 411 [09/07] > 460 [12/06]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33331083, "lon": -74.373246, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33331083, "disp_lon": -74.373246, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33331083,-74.373246", "color": "#C2185B", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 11, "codigo_tdc": "1035292668", "tdc_externo": "333728828", "cliente": "250164802", "nombre": "MAURICIO A MOYANO", "cuenta": "7670249", "medidor": "21408273", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CL 18 B NO 22 -", "ciclo": "16", "grupo": "531", "deuda": 46555, "visita_anterior": "460 [11/08] > 411 [11/08]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33145829, "lon": -74.373003, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33145829, "disp_lon": -74.373003, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33145829,-74.373003", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 12, "codigo_tdc": "1035292622", "tdc_externo": "333728817", "cliente": "213179201", "nombre": "REMS CONSTRUCTORA S A S NA", "cuenta": "7175173", "medidor": "18268055", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CLL 18B No 22B 42 TO 1 APAT 101", "ciclo": "16", "grupo": "531", "deuda": 52498, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33101085, "lon": -74.373031, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33101085, "disp_lon": -74.373031, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33101085,-74.373031", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 13, "codigo_tdc": "1035292760", "tdc_externo": "333728850", "cliente": "262912744", "nombre": "INES ROJAS VILLAMIL", "cuenta": "7738271", "medidor": "21506130", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "KR 15 NO 23 B - 17 AP 612", "ciclo": "16", "grupo": "531", "deuda": 42593, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.33080055, "lon": -74.373513, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33080055, "disp_lon": -74.373513, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33080055,-74.373513", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 14, "codigo_tdc": "1035292700", "tdc_externo": "333728835", "cliente": "236350181", "nombre": "FREDY FERNANDO VASQUEZ", "cuenta": "7516187", "medidor": "20323199", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "KR 17 NO 23 A 86 MZ C LT 27", "ciclo": "16", "grupo": "531", "deuda": 45173, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32977588, "lon": -74.374955, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32977588, "disp_lon": -74.374955, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32977588,-74.374955", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 15, "codigo_tdc": "1035292898", "tdc_externo": "333728882", "cliente": "300046522", "nombre": "DIANA CAROLINA SUAREZ", "cuenta": "7956922", "medidor": "23574293", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "TV 35 NO 24 94 AP 402", "ciclo": "16", "grupo": "531", "deuda": 34294, "visita_anterior": "nan [15/10] > nan [15/10] > 460 [19/06] > 411 [18/06]", "tipificacion": "HISTORIAL REGULAR ()", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3287148, "lon": -74.373487, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3287148, "disp_lon": -74.373487, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3287148,-74.373487", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 16, "codigo_tdc": "1035292743", "tdc_externo": "333728845", "cliente": "4523029", "nombre": "LUIS EDUARDO OLIVARES", "cuenta": "5311171", "medidor": "13015045", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "MANILA", "direccion": "KR 13 NO 23 F 24 CA 4 BQ 03", "ciclo": "15", "grupo": "532", "deuda": 43197, "visita_anterior": "nan [15/10] > 433 [08/10]", "tipificacion": "HISTORIAL REGULAR ()", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32834833, "lon": -74.370524, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32834833, "disp_lon": -74.370524, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32834833,-74.370524", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 17, "codigo_tdc": "1035292788", "tdc_externo": "333728858", "cliente": "4476436", "nombre": "GLORIA PATRICIA LARA", "cuenta": "5303523", "medidor": "339204", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "MANILA", "direccion": "TV 8 NO 23 - 27 EN AP 303", "ciclo": "15", "grupo": "532", "deuda": 41409, "visita_anterior": "433 [10/11] > 433 [11/06]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.328606, "lon": -74.368875, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.328606, "disp_lon": -74.368875, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.328606,-74.368875", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 18, "codigo_tdc": "1035293196", "tdc_externo": "333728095", "cliente": "4476401", "nombre": "CONSTRUCTORA JPACHON NA", "cuenta": "5303518", "medidor": "339175", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "MANILA", "direccion": "TV 8 NO 23 - 27 EN AP 406", "ciclo": "15", "grupo": "532", "deuda": 107286, "visita_anterior": "433 [07/10]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.328624, "lon": -74.36904, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.328624, "disp_lon": -74.36904, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.328624,-74.36904", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 19, "codigo_tdc": "1035292940", "tdc_externo": "333729555", "cliente": "262894129", "nombre": "", "cuenta": "7738083", "medidor": "21522456", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "KR 8 NO 23 55 PI 03", "ciclo": "15", "grupo": "532", "deuda": 32419, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32789249, "lon": -74.36872019, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32789249, "disp_lon": -74.36872019, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32789249,-74.36872019", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 20, "codigo_tdc": "1035292718", "tdc_externo": "333728838", "cliente": "300060112", "nombre": "GLADYS BEODOUTH PENA", "cuenta": "7974535", "medidor": "23560237", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "KR 7 B NO 27 A -19 PISO 3", "ciclo": "15", "grupo": "532", "deuda": 44574, "visita_anterior": "460 [13/05] > 411 [12/05]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "NOVEDAD GPS: NO_COINCIDE_COORDENADA_INVALIDA (descartada en Maestro DELTEC; ir por dirección)", "desenrutada": true, "blindaje": false, "lat": 4.32952707, "lon": -74.373414, "gps_veridico": false, "gps_excluida_ruta": true, "gps_novedad": "NOVEDAD GPS: NO_COINCIDE_COORDENADA_INVALIDA (descartada en Maestro DELTEC; ir por dirección)", "disp_lat": 4.3295271, "disp_lon": -74.373369, "gps_url": "https://www.google.com/maps/search/?api=1&query=KR+7+B+NO+27+A+-19+PISO+3%2C+FUSAGASUGA%2C+Cundinamarca%2C+Colombia", "color": "#C2185B", "extreme_outlier": true, "alert_flags": ["NOVEDAD_GPS"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 21, "codigo_tdc": "1035275602", "tdc_externo": "333701134", "cliente": "244013056", "nombre": "AMPARO JUDITH REYES", "cuenta": "7590205", "medidor": "20323137", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "KR 10 NO 23 B - 40 MZA LT 02", "ciclo": "15", "grupo": "532", "deuda": 90346, "visita_anterior": "418 [12/05]", "tipificacion": "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "alerta_gps": "NOVEDAD GPS: NO_COINCIDE_COORDENADA_INVALIDA (descartada en Maestro DELTEC; ir por dirección)", "desenrutada": true, "blindaje": false, "lat": 4.32952707, "lon": -74.373414, "gps_veridico": false, "gps_excluida_ruta": true, "gps_novedad": "NOVEDAD GPS: NO_COINCIDE_COORDENADA_INVALIDA (descartada en Maestro DELTEC; ir por dirección)", "disp_lat": 4.3295721, "disp_lon": -74.373414, "gps_url": "https://www.google.com/maps/search/?api=1&query=KR+10+NO+23+B+-+40+MZA+LT+02%2C+FUSAGASUGA%2C+Cundinamarca%2C+Colombia", "color": "#C2185B", "extreme_outlier": true, "alert_flags": ["NOVEDAD_GPS", "418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 22, "codigo_tdc": "1035292858", "tdc_externo": "333727461", "cliente": "280997953", "nombre": "DIANA VICTORIA SOTO", "cuenta": "7830819", "medidor": "23574629", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "CASCO URBANO", "direccion": "CL 26 A NO 6 02 AP 2", "ciclo": "15", "grupo": "532", "deuda": 360832, "visita_anterior": "462 [12/11] > 411 [11/11] > 462 [13/10] > 411 [07/10]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE) (2x)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3269552, "lon": -74.3688755, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3269552, "disp_lon": -74.3688305, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3269552,-74.3688755", "color": "#C2185B", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 23, "codigo_tdc": "1035293082", "tdc_externo": "333728071", "cliente": "300157485", "nombre": "", "cuenta": "8066668", "medidor": "14990", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "CASCO URBANO", "direccion": "KR 8 NO 25 - 77", "ciclo": "15", "grupo": "532", "deuda": 174677, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3269552, "lon": -74.3688755, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3269552, "disp_lon": -74.3689205, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3269552,-74.3688755", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 24, "codigo_tdc": "1035267475", "tdc_externo": "333690423", "cliente": "280526280", "nombre": "LAURA MARIA CARDENAS", "cuenta": "7829597", "medidor": "23583584", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "VILLA LENNY", "direccion": "CL 27 A NO 6 A - 15 PI 1", "ciclo": "15", "grupo": "532", "deuda": 54835, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "NOVEDAD GPS: NO_COINCIDE_COORDENADA_INVALIDA (descartada en Maestro DELTEC; ir por dirección)", "desenrutada": true, "blindaje": false, "lat": 4.32952707, "lon": -74.373414, "gps_veridico": false, "gps_excluida_ruta": true, "gps_novedad": "NOVEDAD GPS: NO_COINCIDE_COORDENADA_INVALIDA (descartada en Maestro DELTEC; ir por dirección)", "disp_lat": 4.3295271, "disp_lon": -74.373459, "gps_url": "https://www.google.com/maps/search/?api=1&query=CL+27+A+NO+6+A+-+15+PI+1%2C+FUSAGASUGA%2C+Cundinamarca%2C+Colombia", "color": "#C2185B", "extreme_outlier": true, "alert_flags": ["NOVEDAD_GPS"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 25, "codigo_tdc": "1035267493", "tdc_externo": "333687083", "cliente": "262397689", "nombre": "MARIO JOSUE CAMARGO", "cuenta": "7736209", "medidor": "21469066", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "VILLA LENNY", "direccion": "KR 6 NO 27 - 15 PI 01", "ciclo": "15", "grupo": "532", "deuda": 365678, "visita_anterior": "460 [13/11] > 411 [10/11] > 462 [11/09] > 411 [10/09]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "NOVEDAD GPS: NO_COINCIDE_COORDENADA_INVALIDA (descartada en Maestro DELTEC; ir por dirección)", "desenrutada": true, "blindaje": false, "lat": 4.32952707, "lon": -74.373414, "gps_veridico": false, "gps_excluida_ruta": true, "gps_novedad": "NOVEDAD GPS: NO_COINCIDE_COORDENADA_INVALIDA (descartada en Maestro DELTEC; ir por dirección)", "disp_lat": 4.3294821, "disp_lon": -74.373414, "gps_url": "https://www.google.com/maps/search/?api=1&query=KR+6+NO+27+-+15+PI+01%2C+FUSAGASUGA%2C+Cundinamarca%2C+Colombia", "color": "#C2185B", "extreme_outlier": true, "alert_flags": ["NOVEDAD_GPS", "462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 26, "codigo_tdc": "1035292842", "tdc_externo": "333728869", "cliente": "4933874", "nombre": "CESAR YESID SANCHEZ", "cuenta": "5578202", "medidor": "390595", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "VILLA LENNY", "direccion": "KR 8 A NO 26 B - 29 2", "ciclo": "15", "grupo": "532", "deuda": 37418, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32430933, "lon": -74.370439, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32430933, "disp_lon": -74.370439, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32430933,-74.370439", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 27, "codigo_tdc": "1035292864", "tdc_externo": "333728874", "cliente": "280078147", "nombre": "MARIA TERESA SALCEDO", "cuenta": "7825538", "medidor": "22537337", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CL 25 NO 18 - 09 PI 1", "ciclo": "16", "grupo": "531", "deuda": 35762, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32468906, "lon": -74.373828, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32468906, "disp_lon": -74.373828, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32468906,-74.373828", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 28, "codigo_tdc": "1035292497", "tdc_externo": "333728118", "cliente": "300097187", "nombre": "MARCO AURELIO JIMENEZ", "cuenta": "8002809", "medidor": "23532028", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "KR 20 NO 25 04 PI 2 PI 2", "ciclo": "16", "grupo": "531", "deuda": 74395, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32428144, "lon": -74.374368, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32428144, "disp_lon": -74.374368, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32428144,-74.374368", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "paso": 29, "codigo_tdc": "1035292679", "tdc_externo": "333727459", "cliente": "300025074", "nombre": "JAIME LADINO", "cuenta": "7885256", "medidor": "23932416", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "KR 20 NO 25 - 28 CA 1", "ciclo": "16", "grupo": "531", "deuda": 458320, "visita_anterior": "433 [11/08]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32410925, "lon": -74.37431, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32410925, "disp_lon": -74.37431, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32410925,-74.37431", "color": "#C2185B", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}], "route_chunks": [{"label": "Tramo 1→10", "url": "https://www.google.com/maps/dir/?api=1&origin=4.32359311,-74.376718&destination=4.33331083,-74.373246&waypoints=4.33381955,-74.373414|4.32952707,-74.376834|4.33251876,-74.375245|4.33254033,-74.375214|4.33333611,-74.37405|4.33333611,-74.37405|4.33630193,-74.373354|4.33379441,-74.371952"}, {"label": "Tramo 10→19", "url": "https://www.google.com/maps/dir/?api=1&origin=4.33331083,-74.373246&destination=4.32789249,-74.36872019&waypoints=4.33145829,-74.373003|4.33101085,-74.373031|4.33080055,-74.373513|4.32977588,-74.374955|4.3287148,-74.373487|4.32834833,-74.370524|4.328606,-74.368875|4.328624,-74.36904"}, {"label": "Tramo 19→29", "url": "https://www.google.com/maps/dir/?api=1&origin=4.32789249,-74.36872019&destination=4.32410925,-74.37431&waypoints=4.3269552,-74.3688755|4.3269552,-74.3688755|4.32430933,-74.370439|4.32468906,-74.373828|4.32428144,-74.374368"}]};
 
 function fmtCop(v) { return '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 function escHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1056,9 +1094,7 @@ function buildPopupHtml(o, allowDone, doneVal) {
     ? `<button class="pop-btn" style="background:#1a73e8" onclick="startInPageNavigation(${o.paso})">▶ Navegar aquí</button>`
     : '';
   const doneAction = allowDone
-    ? (st.done
-        ? `<button class="pop-btn done-btn is-done" onclick="toggleDone(${o.paso}, false)">✓ Visitada${st.doneAt ? (' a las ' + st.doneAt) : ' OK'} (tocar para desmarcar)</button>`
-        : `<button class="pop-btn done-btn" onclick="toggleDone(${o.paso}, true)">✅ Marcar Ejecutada / Visitada OK</button>`)
+    ? `<button class="pop-btn done-btn${st.done ? ' is-done' : ''}" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${o.paso});}else{toggleDone(${o.paso}, ${!st.done});}">${st.done ? ('✓ Visitada' + (st.doneAt ? (' ' + st.doneAt) : ' OK') + ' (ver casillero)') : '✅ Marcar en casillero'}</button>`
     : '';
   return `
     <div class="pop-head" style="background:${st.headColor}">
@@ -1725,7 +1761,7 @@ function initTopSearch(onFilter, onEnter) {
 // =====================================================================
 // OFFLINE MODE ("Guardar sin datos") — Service Worker + Tile Cache
 // =====================================================================
-const OFFLINE_CACHE = 'mapas-scr-offline-v3';
+const OFFLINE_CACHE = 'mapas-scr-offline-v5';
 function showOfflineToast(msg, ms) {
   const t = document.getElementById('offlineToast');
   if (!t) return;
@@ -1927,6 +1963,26 @@ function initMobileSheet(cfg) {
     requestAnimationFrame(syncFabsToSheet);
   };
 
+  const getStepNeighbors = (paso) => {
+    const arr = cfg.orders || [];
+    const idx = arr.findIndex(x => x.paso === paso);
+    return {
+      prevO: (idx > 0) ? arr[idx - 1] : null,
+      nextO: (idx >= 0 && idx < arr.length - 1) ? arr[idx + 1] : null,
+    };
+  };
+
+  const buildStepArrowsHtml = (paso) => {
+    const { prevO, nextO } = getStepNeighbors(paso);
+    const prevBtn = prevO
+      ? `<button type="button" id="btnStepPrev" class="gms-arrow-btn prev" onclick="window._gmsCtrl.stepDelta(${paso}, -1)" title="Devolverse al Paso #${prevO.paso}"><span class="gms-arrow-ico">⬅️</span><span>DEVOLVERSE #${prevO.paso}</span></button>`
+      : `<button type="button" id="btnStepPrev" class="gms-arrow-btn prev" disabled><span class="gms-arrow-ico">⬅️</span><span>INICIO</span></button>`;
+    const nextBtn = nextO
+      ? `<button type="button" id="btnStepNext" class="gms-arrow-btn next" onclick="window._gmsCtrl.stepDelta(${paso}, 1)" title="Avanzar al Paso #${nextO.paso}"><span>IR PASO #${nextO.paso}</span><span class="gms-arrow-ico">➡️</span></button>`
+      : `<button type="button" id="btnStepNext" class="gms-arrow-btn next" disabled><span>ÚLTIMO PASO</span><span class="gms-arrow-ico">🏁</span></button>`;
+    return `<div class="gms-step-arrows">${prevBtn}${nextBtn}</div>`;
+  };
+
   const renderNavPeek = (navO, isPaused) => {
     const nom = navO.nombre ? (' · ' + navO.nombre) : '';
     const isRecox = (navO.tipo_tdc || '').toUpperCase().includes('RECONEX');
@@ -1947,6 +2003,7 @@ function initMobileSheet(cfg) {
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${navO.paso})" style="cursor:pointer">
           ${tdcPill} · 📍 <b>${escHtml(navO.direccion)}</b>${navO.barrio ? (' · ' + escHtml(navO.barrio)) : ''} · Med: <b>${escHtml(navO.medidor)}</b>
         </div>
+        ${buildStepArrowsHtml(navO.paso)}
         <div class="gms-big-3row">
           <button type="button" id="btnSheetVerDest" class="gms-big-act dest" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview(${navO.paso})" title="Alternar 3 vistas hacia el destino">
             <span class="act-ico">🎯</span>
@@ -1962,7 +2019,7 @@ function initMobileSheet(cfg) {
           </button>
         </div>
         ${pausedActions}
-        <button type="button" class="gms-peek-done-big" id="btnPeekDone" onclick="window._gmsCtrl.markOrder(${navO.paso}, true)">✅ MARCAR EJECUTADA / REALIZADA (#${navO.paso})</button>
+        <button type="button" class="gms-peek-done-big" id="btnPeekDone" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${navO.paso});}else{window._gmsCtrl.markOrder(${navO.paso}, true);}">✅ MARCAR EJECUTADA / REALIZADA (#${navO.paso})</button>
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
   };
@@ -2004,7 +2061,7 @@ function initMobileSheet(cfg) {
       : '';
     const isPeekDone = !!(doneMap && isDoneVal(doneMap[nextOrder.paso]));
     const navQuickBtn = cfg.onNavigateOrder
-      ? `<button class="gms-mini-pill primary" style="flex:0.86;font-weight:900" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ INICIAR</button>`
+      ? `<button type="button" id="btnSheetStartNav" class="gms-big-start-btn" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ INICIAR #${nextOrder.paso}</button>`
       : '';
     sheet.innerHTML = `
       <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})"><div class="gms-handle-pill"></div></div>
@@ -2016,6 +2073,7 @@ function initMobileSheet(cfg) {
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" style="cursor:pointer">
           ${tdcPill} · 📍 <b>${escHtml(nextOrder.direccion)}</b>${nextOrder.barrio ? (' · ' + escHtml(nextOrder.barrio)) : ''} · <span class="gms-peek-hist ${hc}">Med: <b>${escHtml(nextOrder.medidor)}</b></span>
         </div>
+        ${buildStepArrowsHtml(nextOrder.paso)}
         <div class="gms-big-3row">
           <button type="button" id="btnSheetVerDest" class="gms-big-act dest" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview(${nextOrder.paso})" title="Alternar 3 vistas al destino">
             <span class="act-ico">🎯</span>
@@ -2031,9 +2089,9 @@ function initMobileSheet(cfg) {
           </button>
         </div>
         <div class="gms-peek-acts2">
-          ${(cfg.allowDone || nextOrder.gps_url) ? `<button class="gms-mini-pill" style="flex:1.15;background:#111827;color:#fff;border:1.5px solid #fbbc04;font-weight:900" onclick="if(typeof openTargetInGoogleMapsApp==='function'){openTargetInGoogleMapsApp(${nextOrder.paso});}else{window.open('${escHtml(nextOrder.gps_url)}','_blank','noopener');}" title="Prefiero navegar en Google Maps">🗺️ GOOGLE MAPS</button>` : ''}
+          ${(cfg.allowDone || nextOrder.gps_url) ? `<button class="gms-mini-pill" style="flex:0.86;min-height:41px;background:#111827;color:#fff;border:1.5px solid #fbbc04;font-weight:900;font-size:10px" onclick="if(typeof openTargetInGoogleMapsApp==='function'){openTargetInGoogleMapsApp(${nextOrder.paso});}else{window.open('${escHtml(nextOrder.gps_url)}','_blank','noopener');}" title="Prefiero navegar en Google Maps">🗺️ MAPS</button>` : ''}
           ${navQuickBtn}
-          ${cfg.allowDone ? `<button type="button" class="gms-mini-pill ok" id="btnPeekDone" style="flex:0.98;font-weight:900;${isPeekDone ? 'background:#e37400;border-color:#e37400' : ''}" onclick="window._gmsCtrl.markOrder(${nextOrder.paso}, ${!isPeekDone})">${isPeekDone ? '↩ DESMARCAR' : '✅ REALIZADA #' + nextOrder.paso}</button>` : ''}
+          ${cfg.allowDone ? `<button type="button" class="gms-mini-pill ok" id="btnPeekDone" style="flex:0.94;min-height:41px;font-weight:900;font-size:10px;${isPeekDone ? 'background:#e37400;border-color:#e37400' : ''}" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${nextOrder.paso});}else{window._gmsCtrl.markOrder(${nextOrder.paso}, ${!isPeekDone});}">${isPeekDone ? '✓ CASILLERO #' + nextOrder.paso : '✅ REALIZADA #' + nextOrder.paso}</button>` : ''}
         </div>
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
@@ -2053,7 +2111,7 @@ function initMobileSheet(cfg) {
       ? `<button class="gms-act-pill nav" onclick="window._gmsCtrl.navigateOrder(${o.paso})">▶ Iniciar</button>`
       : '';
     const donePill = cfg.allowDone
-      ? `<button class="gms-act-pill done ${isDone ? 'is-done' : ''}" onclick="window._gmsCtrl.markOrder(${o.paso}, ${!isDone}, true)">${isDone ? ('✓ Realizada' + (doneAt ? ' ' + doneAt : ' OK')) : '✅ MARCAR EJECUTADA / REALIZADA'}</button>`
+      ? `<button class="gms-act-pill done ${isDone ? 'is-done' : ''}" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${o.paso});}else{window._gmsCtrl.markOrder(${o.paso}, ${!isDone}, true);}">${isDone ? ('✓ Realizada' + (doneAt ? ' ' + doneAt : ' OK') + ' · Casillero') : '✅ MARCAR EN CASILLERO'}</button>`
       : '';
     const listPill = cfg.allowDone
       ? `<button class="gms-act-pill sec" onclick="window._gmsCtrl.expandList()">📋 Lista (${cfg.orders.length})</button>`
@@ -2222,6 +2280,15 @@ function initMobileSheet(cfg) {
     navigateOrder(paso) {
       if (cfg.onNavigateOrder) cfg.onNavigateOrder(paso);
     },
+    stepDelta(paso, delta) {
+      if (cfg.onStepOrderDelta) {
+        cfg.onStepOrderDelta(paso, delta);
+        return;
+      }
+      const nbs = getStepNeighbors(paso);
+      const t = delta < 0 ? nbs.prevO : nbs.nextO;
+      if (t && cfg.onFocusOrder) cfg.onFocusOrder(t.id_cuadrilla, t.paso);
+    },
     triggerFullRoute() {
       this.collapseToPeek();
       if (cfg.onFullRoute) cfg.onFullRoute();
@@ -2292,11 +2359,11 @@ function initMobileSheet(cfg) {
   return window._gmsCtrl;
 }
 
-const STORAGE_KEY = 'deltec_done_2026-12-13_' + DATA.meta.id;
-const TRAIL_KEY = 'deltec_trail_2026-12-13_' + DATA.meta.id;
-const NAV_KEY = 'deltec_nav_2026-12-13_' + DATA.meta.id;
-const VIEW_KEY = 'deltec_view_2026-12-13_' + DATA.meta.id;
-const GMAPS_EXT_KEY = 'deltec_ext_gmaps_2026-12-13_' + DATA.meta.id;
+const STORAGE_KEY = 'deltec_done_2026-12-11_' + DATA.meta.id;
+const TRAIL_KEY = 'deltec_trail_2026-12-11_' + DATA.meta.id;
+const NAV_KEY = 'deltec_nav_2026-12-11_' + DATA.meta.id;
+const VIEW_KEY = 'deltec_view_2026-12-11_' + DATA.meta.id;
+const GMAPS_EXT_KEY = 'deltec_ext_gmaps_2026-12-11_' + DATA.meta.id;
 let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 let trailPts = JSON.parse(localStorage.getItem(TRAIL_KEY) || '[]');
 const map = L.map('map', { preferCanvas: true, zoomControl: false, rotate: true, touchRotate: true, shiftKeyRotate: true, rotateControl: false, touchZoom: true, bounceAtZoomLimits: false, zoomSnap: 0.25, zoomDelta: 0.5 }).setView([4.335, -74.367], 14);
@@ -3102,10 +3169,10 @@ function updateQuickNavBtn() {
     const dThis = (gps && ord) ? haversineMeters(gps[0], gps[1], ord.disp_lat, ord.disp_lon) : null;
     const isNearest = near.hasGps && near.order && near.order.paso === p;
     if (isNearest) {
-      if (lbl) lbl.textContent = `🧭 CERCANO · #${p} (${formatDist(near.distM)})`;
-      if (sub) sub.textContent = dirShort + ' · Por ubicación';
+      if (lbl) lbl.textContent = `▶ INICIAR #${p} (${formatDist(near.distM)})`;
+      if (sub) sub.textContent = dirShort + ' · Más cercano';
     } else {
-      if (lbl) lbl.textContent = `🧭 NAVEGAR AQUÍ · #${p}${dThis !== null ? (' (' + formatDist(dThis) + ')') : ''}`;
+      if (lbl) lbl.textContent = `▶ INICIAR · #${p}${dThis !== null ? (' (' + formatDist(dThis) + ')') : ''}`;
       if (sub) sub.textContent = dirShort + (near.hasGps ? '' : ' · En este mapa');
     }
     if (tag) tag.textContent = 'IR ▶';
@@ -3201,14 +3268,21 @@ window.startInPageNavigation = function(paso, fromResume) {
   if (window.syncRecenterPill) window.syncRecenterPill();
 };
 
+window.stepRouteDelta = function(curPaso, delta) {
+  const arr = DATA.orders || [];
+  const idx = arr.findIndex(o => o.paso === curPaso);
+  const target = (idx >= 0 && idx + delta >= 0 && idx + delta < arr.length) ? arr[idx + delta] : null;
+  if (!target) return;
+  if (window._isNavigatingActive) {
+    startInPageNavigation(target.paso, false);
+    return;
+  }
+  selectStepFromCasillero(target.paso);
+};
+
 window.markActiveNavExecuted = function() {
   if (!activeNavOrder) return;
-  const p = activeNavOrder.paso;
-  toggleDone(p, true);
-  if (navVoiceEnabled && 'speechSynthesis' in window) {
-    navVoiceLastAt = 0;
-    speakNavText('Paso ' + p + ' marcada realizada.', true);
-  }
+  openProgressModal('all', activeNavOrder.paso);
 };
 
 window.stopInPageNavigation = function(fromPop) {
@@ -3596,6 +3670,7 @@ function fitRoute() {
 }
 
 let progressTab = 'all';
+let progFocusPaso = null;
 let progDirty = false;
 let progSavedAt = '';
 try {
@@ -3623,8 +3698,20 @@ function focusOrderFromChecklist(paso) {
   closeProgressModal();
   focusOrder(paso);
 }
-function openProgressModal(tab) {
-  if (tab) progressTab = tab;
+function openProgressModal(tab, focusPaso) {
+  if (typeof tab === 'number' && (focusPaso === undefined || focusPaso === null)) {
+    focusPaso = tab;
+    tab = 'all';
+  }
+  if (focusPaso !== undefined && focusPaso !== null) {
+    progFocusPaso = focusPaso;
+    progressTab = 'all';
+    const qInp = document.getElementById('progSearchInp');
+    if (qInp) qInp.value = '';
+  } else {
+    progFocusPaso = null;
+    if (tab) progressTab = tab;
+  }
   const pm = document.getElementById('progressModal');
   if (!pm) return;
   renderProgressModal();
@@ -3632,6 +3719,7 @@ function openProgressModal(tab) {
   appHistory.push('progress', () => closeProgressModal(true));
 }
 function closeProgressModal(fromPop) {
+  progFocusPaso = null;
   const pm = document.getElementById('progressModal');
   if (pm) pm.classList.remove('open');
   if (!fromPop) appHistory.popFromUi('progress');
@@ -3724,14 +3812,15 @@ function renderProgressModal() {
       ? (`✅ Realizada / Ejecutada` + (dAt ? ` · ${escHtml(dAt)}` : ''))
       : (`⏳ Pendiente` + (dM !== null ? ` · ${formatDist(dM)}` : ''));
     const addrTxt = `${escHtml(o.direccion)}${o.barrio ? (' · ' + escHtml(o.barrio)) : ''}`;
+    const isFocus = (progFocusPaso !== null && o.paso === progFocusPaso);
     const btnCls = isD ? 'undo' : 'do';
-    const btnTxt = isD ? '↩ Desmarcar' : '✅ Marcar';
+    const btnTxt = isD ? '↩ Desmarcar' : (isFocus ? '✅ Confirmar #' + o.paso : '✅ Marcar');
     return `
-      <div class="mark-row ${isD ? 'done' : ''}" style="border-left-color:${bCol}">
+      <div class="mark-row ${isD ? 'done' : ''}${isFocus ? ' target-focus' : ''}" data-paso="${o.paso}" style="border-left-color:${bCol}">
         <div class="mark-row-left" onclick="focusOrderFromChecklist(${o.paso})" title="Toca para ver en el mapa">
           <div class="mark-row-top">
             <span class="mark-step" style="background:${stepBg}">Paso #${o.paso}</span>
-            <span class="mark-status ${isD ? 'ok' : 'pend'}">${statTxt}</span>
+            <span class="mark-status ${isD ? 'ok' : 'pend'}">${isFocus ? '👇 Paso seleccionado · ' : ''}${statTxt}</span>
           </div>
           <div class="mark-addr">📍 ${addrTxt}</div>
         </div>
@@ -3740,7 +3829,14 @@ function renderProgressModal() {
         </div>
       </div>`;
   }).join('');
-  bodyEl.scrollTop = prevScroll;
+  if (progFocusPaso !== null) {
+    const focusEl = bodyEl.querySelector(`.mark-row[data-paso="${progFocusPaso}"]`);
+    if (focusEl && typeof focusEl.scrollIntoView === 'function') {
+      requestAnimationFrame(() => focusEl.scrollIntoView({ block: 'center', behavior: 'auto' }));
+    }
+  } else {
+    bodyEl.scrollTop = prevScroll;
+  }
 }
 function openGuideModal() {
   const gm = document.getElementById('guideModal');
@@ -3797,11 +3893,12 @@ const _indSheetCtrl = initMobileSheet({
   isNavPaused: () => activeNavPaused,
   onFocusOrder: (_, p) => focusOrder(p),
   onNavigateOrder: (p) => startInPageNavigation(p),
+  onStepOrderDelta: (p, d) => stepRouteDelta(p, d),
   onFullRoute: () => showFullRouteOverview(),
   getTrailInfo: () => ({ km: calcTrailKm(trailPts), count: trailPts.length }),
   getUserLatLng: () => (window.getLastGpsLatLng ? window.getLastGpsLatLng() : null),
   getNearestPending: () => {
-    if (selectedPaso !== null && markerByPaso[selectedPaso] && !isDoneVal(doneMap[selectedPaso])) {
+    if (selectedPaso !== null && markerByPaso[selectedPaso]) {
       return markerByPaso[selectedPaso]._order;
     }
     return (window.getNearestPendingInfo ? window.getNearestPendingInfo().order : null);

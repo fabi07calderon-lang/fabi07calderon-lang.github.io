@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>CAM-SP-01 · GODOY ANGEL ALEXANDER · 2026-12-13</title>
+<title>MOTO-SP-04 · CHAVARRO DANIEL UBALDO · 2026-12-11</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-rotate@0.2.8/dist/leaflet-rotate.js"></script>
@@ -133,19 +133,29 @@
   .top-quick-utils {
     display: flex; gap: 5px; width: 100%; align-items: stretch;
   }
-  .gmaps-top-wrap.navigating .top-quick-utils,
   .gmaps-top-wrap.panoramic .top-quick-utils { display: none; }
+  .gmaps-top-wrap.navigating .offline-big-btn { display: none; }
   .top-autorot-btn {
-    flex: 0.84; min-width: 0; border-radius: 15px; min-height: 29px; padding: 3px 5px;
-    background: rgba(255,255,255,0.97); color: #1e293b; border: 1.5px solid #94a3b8;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.16); cursor: pointer;
-    font-family: inherit; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.15px;
+    flex: 0.96; min-width: 0; border-radius: 15px; min-height: 35px; padding: 4px 7px;
+    background: linear-gradient(135deg, #ffffff, #dbeafe); color: #0d47a1; border: 2px solid #1a73e8;
+    box-shadow: 0 3px 9px rgba(26,115,232,0.28); cursor: pointer;
+    font-family: inherit; font-size: 10.1px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.1px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    display: flex; align-items: center; justify-content: center; gap: 2px;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+  }
+  .gmaps-top-wrap.navigating .top-autorot-btn {
+    flex: 1; font-size: 11.4px; min-height: 36px;
   }
   .top-autorot-btn.auto-rot-on {
-    background: linear-gradient(135deg, #1a73e8, #1557b0); color: #fff; border-color: #1557b0;
-    box-shadow: 0 2px 8px rgba(26,115,232,0.34);
+    background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff; border-color: #0d47a1;
+    box-shadow: 0 3px 10px rgba(26,115,232,0.42);
+  }
+  .gmaps-chips #btnAutoRotate {
+    min-height: 33px; padding: 4px 11px; font-size: 11px; font-weight: 900;
+    border: 2px solid #1a73e8; color: #0d47a1; background: #eff6ff;
+  }
+  .gmaps-chips #btnAutoRotate.auto-rot-on {
+    background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff; border-color: #0d47a1;
   }
   .step-slot-bar {
     display: flex; align-items: center; gap: 4px; width: 100%;
@@ -174,9 +184,9 @@
     display: flex; gap: 6px; width: 100%; align-items: stretch;
   }
   .gmaps-quick-nav {
-    flex: 0.96; min-width: 0; border: none; border-radius: 15px; min-height: 40px; padding: 4px 8px 4px 9px;
-    background: linear-gradient(135deg, #1a73e8, #1557b0); color: #fff;
-    box-shadow: 0 3px 10px rgba(26,115,232,0.36); cursor: pointer;
+    flex: 1.08; min-width: 0; border: none; border-radius: 15px; min-height: 46px; padding: 5px 9px 5px 10px;
+    background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff;
+    box-shadow: 0 3px 11px rgba(26,115,232,0.42); cursor: pointer;
     display: flex; align-items: center; justify-content: space-between; gap: 5px;
     font-family: inherit; text-align: left;
   }
@@ -184,16 +194,16 @@
     background: linear-gradient(135deg, #0b8043, #0f9d58);
     box-shadow: 0 3px 10px rgba(15,157,88,0.36);
   }
-  .gmaps-quick-nav:active, .gmaps-app-maps-btn:active, .gmaps-view-route-btn:active, .top-more-btn:active, .top-autorot-btn:active { transform: scale(0.99); }
+  .gmaps-quick-nav:active, .gmaps-app-maps-btn:active, .gmaps-view-route-btn:active, .top-more-btn:active, .top-autorot-btn:active, .gms-big-start-btn:active { transform: scale(0.99); }
   .qnav-left { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-  .qnav-lbl { font-size: 10.7px; font-weight: 900; letter-spacing: 0.1px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+  .qnav-lbl { font-size: 11.4px; font-weight: 900; letter-spacing: 0.15px; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
   .qnav-sub { font-size: 9.4px; opacity: 0.94; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
   .qnav-tag {
-    background: rgba(255,255,255,0.24); border-radius: 10px; padding: 3px 6px;
-    font-size: 9.6px; font-weight: 900; white-space: nowrap; flex-shrink: 0; text-transform: uppercase;
+    background: rgba(255,255,255,0.28); border-radius: 10px; padding: 4px 8px;
+    font-size: 10.6px; font-weight: 900; white-space: nowrap; flex-shrink: 0; text-transform: uppercase;
   }
   .gmaps-app-maps-btn {
-    flex: 1.1; min-width: 0; border-radius: 15px; min-height: 40px; padding: 4px 9px;
+    flex: 1.04; min-width: 0; border-radius: 15px; min-height: 46px; padding: 5px 9px;
     background: linear-gradient(135deg, #111827, #1e293b); color: #ffffff; border: 2px solid #fbbc04;
     box-shadow: 0 3px 10px rgba(0,0,0,0.32); cursor: pointer;
     display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
@@ -230,11 +240,11 @@
   }
   .near-suggest-pill.show { display: block; }
   .offline-big-btn {
-    flex: 1.42; min-width: 0; border-radius: 15px; min-height: 29px; padding: 3px 6px;
+    flex: 1.32; min-width: 0; border-radius: 15px; min-height: 35px; padding: 4px 5px;
     background: #fff8e1; color: #7c4300; border: 1.5px solid #f59e0b;
     box-shadow: 0 2px 7px rgba(0,0,0,0.18); cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 3px;
-    font-family: inherit; font-size: 9px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.15px;
+    display: flex; align-items: center; justify-content: center; gap: 2px;
+    font-family: inherit; font-size: 8.6px; font-weight: 900; text-transform: uppercase; letter-spacing: -0.22px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .offline-big-btn:active { transform: scale(0.99); }
@@ -320,6 +330,10 @@
   .mark-btn.do { background: #e6f4ea; color: #137333; border-color: #34a853; }
   .mark-btn.undo { background: #fff3e0; color: #b06000; border-color: #f9ab00; }
   .mark-btn:active { transform: scale(0.98); }
+  .mark-row.target-focus {
+    border: 2px solid #1a73e8 !important; background: #e8f0fe !important;
+    box-shadow: 0 0 0 2px rgba(26,115,232,0.22);
+  }
   .prog-footer {
     display: flex; align-items: center; gap: 6px; padding: 7px 10px;
     background: #fff; border-top: 1px solid #dadce0; flex-shrink: 0;
@@ -421,10 +435,10 @@
     border-radius: 12px; padding: 3px 9px; font-size: 10.6px; font-weight: 900; cursor: pointer;
   }
   .list-mark-btn.done { background: #fff3e0; color: #b06000; border-color: #f9ab00; }
-  .leaflet-top.leaflet-right { top: 205px !important; }
-  .map-wrap.top-tools-open .leaflet-top.leaflet-right { top: 278px !important; }
-  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 180px !important; }
-  .map-wrap.is-general-map .leaflet-top.leaflet-right { top: 142px !important; }
+  .leaflet-top.leaflet-right { top: 222px !important; }
+  .map-wrap.top-tools-open .leaflet-top.leaflet-right { top: 296px !important; }
+  .map-wrap.is-navigating .leaflet-top.leaflet-right { top: 222px !important; }
+  .map-wrap.is-general-map .leaflet-top.leaflet-right { top: 148px !important; }
 
   /* Google Maps Bottom Place Sheet (Mobile <= 720px) */
   .gmaps-sheet { display: none; }
@@ -621,7 +635,7 @@
       overflow: hidden;
     }
     .map-wrap.sheet-is-closed .gmaps-sheet { display: none !important; }
-    .map-wrap.sheet-is-peek .gmaps-sheet { max-height: 184px; }
+    .map-wrap.sheet-is-peek .gmaps-sheet { max-height: 238px; }
     .map-wrap.sheet-is-half .gmaps-sheet { max-height: 49vh; }
     .map-wrap.sheet-is-list .gmaps-sheet { max-height: 74vh; }
 
@@ -661,6 +675,30 @@
     .gms-big-act .act-ico { font-size: 13px; line-height: 1; }
     .gms-big-act .act-txt { font-size: 9.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .gms-peek-acts2 { display: flex; gap: 5px; margin-top: 3px; align-items: stretch; width: 100%; }
+    .gms-big-start-btn {
+      flex: 1.48; min-width: 0; border-radius: 13px; min-height: 41px; padding: 6px 10px;
+      background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #ffffff;
+      border: 1.5px solid #0d47a1; box-shadow: 0 3px 10px rgba(26,115,232,0.42);
+      font-family: inherit; font-size: 12.2px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.2px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .gms-step-arrows { display: flex; gap: 6px; width: 100%; align-items: stretch; margin-top: 2px; }
+    .gms-arrow-btn {
+      flex: 1; min-width: 0; border-radius: 12px; min-height: 36px; padding: 4px 8px;
+      font-family: inherit; font-size: 11px; font-weight: 900; text-transform: uppercase;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+    }
+    .gms-arrow-btn:active { transform: scale(0.98); }
+    .gms-arrow-btn.prev { flex: 0.94; background: #f1f5f9; color: #0f172a; border: 1.5px solid #94a3b8; }
+    .gms-arrow-btn.next {
+      flex: 1.18; background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #ffffff;
+      border: 1.5px solid #0d47a1; box-shadow: 0 3px 9px rgba(26,115,232,0.34);
+    }
+    .gms-arrow-btn:disabled { opacity: 0.44; cursor: default; box-shadow: none; }
+    .gms-arrow-ico { font-size: 14px; line-height: 1; flex-shrink: 0; }
     .gms-mini-pill {
       border: 1px solid #dadce0; background: #f8f9fa; color: #202124;
       border-radius: 15px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
@@ -795,16 +833,16 @@
 </style></head><body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
-    <div class="sb-header" style="background:#D32F2F">
+    <div class="sb-header" style="background:#1976D2">
       <button class="sb-close-mob" onclick="toggleSidebar()" title="Ver Mapa">✕</button>
-      <div class="sb-badge">CAM-SP-01 · CAMIONETA · 2026-12-13</div>
-      <div class="sb-title">GODOY ANGEL ALEXANDER</div>
+      <div class="sb-badge">MOTO-SP-04 · MOTO · 2026-12-11</div>
+      <div class="sb-title">CHAVARRO DANIEL UBALDO</div>
       <div class="sb-sub">📍 FUSAGASUGA</div>
     </div>
     <div class="sb-kpis">
-      <div class="kpi"><div class="kpi-val">6</div><div class="kpi-lbl">Órdenes</div></div>
-      <div class="kpi"><div class="kpi-val" style="color:#c62828">$127.316.525</div><div class="kpi-lbl">Deuda</div></div>
-      <div class="kpi" style="cursor:pointer" onclick="openProgressModal()" title="Ver Realizadas y Ejecutadas"><div class="kpi-val" id="doneCount">0/6</div><div class="kpi-lbl">Realizadas</div></div>
+      <div class="kpi"><div class="kpi-val">28</div><div class="kpi-lbl">Órdenes</div></div>
+      <div class="kpi"><div class="kpi-val" style="color:#c62828">$66.764.668</div><div class="kpi-lbl">Deuda</div></div>
+      <div class="kpi" style="cursor:pointer" onclick="openProgressModal()" title="Ver Realizadas y Ejecutadas"><div class="kpi-val" id="doneCount">0/28</div><div class="kpi-lbl">Realizadas</div></div>
     </div>
 
     <!-- CAPAS ESTILO GOOGLE MY MAPS PARA EL TÉCNICO -->
@@ -814,9 +852,9 @@
         <button class="mini-btn" onclick="openDataTable()">📊 Tabla de Datos</button>
       </div>
       <div class="layers-grid">
-        <label class="layer-chk"><input type="checkbox" id="lyCorte" checked onchange="syncLayers()"/><span class="dot" style="background:#D32F2F"></span>Cortes<span class="cnt-pill">6</span></label>
-        <label class="layer-chk"><input type="checkbox" id="lyRecox" checked onchange="syncLayers()"/><span class="dot" style="background:#188038"></span>Reconexión<span class="cnt-pill">0</span></label>
-        <label class="layer-chk"><input type="checkbox" id="lyAlertsOnly" onchange="syncLayers()"/><span class="dot" style="background:#f57f17"></span>Solo Alertas<span class="cnt-pill">4</span></label>
+        <label class="layer-chk"><input type="checkbox" id="lyCorte" checked onchange="syncLayers()"/><span class="dot" style="background:#1976D2"></span>Cortes<span class="cnt-pill">26</span></label>
+        <label class="layer-chk"><input type="checkbox" id="lyRecox" checked onchange="syncLayers()"/><span class="dot" style="background:#188038"></span>Reconexión<span class="cnt-pill">2</span></label>
+        <label class="layer-chk"><input type="checkbox" id="lyAlertsOnly" onchange="syncLayers()"/><span class="dot" style="background:#f57f17"></span>Solo Alertas<span class="cnt-pill">6</span></label>
         <label class="layer-chk"><input type="checkbox" id="lyRoute" checked onchange="syncLayers()"/><span class="dot" style="background:#1a73e8"></span>Ruta Paso→N</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyTrail" checked onchange="syncLayers()"/>👣 Mi recorrido hoy (<span id="trailKmLbl">0.0 km</span> · donde estuve)</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyLabels" onchange="toggleLabels(this.checked)"/>📍 Direcciones en Mapa (solo al señalar por defecto)</label>
@@ -830,8 +868,8 @@
       <div class="btn-row">
         <button class="btn-sec" onclick="fitRoute()">🎯 Ver Ruta</button>
         <button class="btn-sec blue" onclick="openDataTable()">📊 Ver Tabla</button>
-        <a class="btn-sec" href="00_MAPA_GENERAL_2026-12-13.html">🗺️ General</a>
-        <a class="btn-sec" href="INDEX_PROGRAMACION_2026-12-13.html">📋 Índice</a>
+        <a class="btn-sec" href="00_MAPA_GENERAL_2026-12-11.html">🗺️ General</a>
+        <a class="btn-sec" href="INDEX_PROGRAMACION_2026-12-11.html">📋 Índice</a>
       </div>
     </div>
     <div class="sb-list" id="stopList"></div>
@@ -853,11 +891,11 @@
       <div class="nav-quick-strip">
         <button type="button" class="nav-done-btn" id="btnNavMarkDone" onclick="markActiveNavExecuted()" title="Marcar esta parada como ejecutada / realizada">✅ REALIZADA</button>
         <button type="button" class="nav-gmaps-btn" id="btnNavAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado)">🗺️ PREFIERO GOOGLE MAPS</button>
-        <button type="button" class="nav-day-route-btn" id="btnNavDayRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver todas las paradas de la ruta del día">🛣️ RUTA (6)</button>
+        <button type="button" class="nav-day-route-btn" id="btnNavDayRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver todas las paradas de la ruta del día">🛣️ RUTA (28)</button>
       </div>
       <div class="panoramic-bar" id="panoramicBar">
         <div class="pan-info">
-          <div class="pan-title">🛣️ RUTA DEL DÍA · 6 PARADAS</div>
+          <div class="pan-title">🛣️ RUTA DEL DÍA · 28 PARADAS</div>
           <div class="pan-sub" id="panoramicSub">Vista panorámica</div>
         </div>
         <div class="pan-acts">
@@ -867,14 +905,14 @@
         </div>
       </div>
       <div class="gmaps-search-pill">
-        <button class="gmaps-menu-btn" onclick="toggleSidebar()" title="Lista de ruta (6)">☰</button>
+        <button class="gmaps-menu-btn" onclick="toggleSidebar()" title="Lista de ruta (28)">☰</button>
         <input type="text" id="topSearchBox" class="gmaps-search-inp" placeholder="Buscar cliente, titular, medidor, dir..." autocomplete="off"/>
-        <button type="button" class="gmaps-top-done-pill" id="doneTopPill" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada">✅ 0/6</button>
+        <button type="button" class="gmaps-top-done-pill" id="doneTopPill" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada">✅ 0/28</button>
         <button type="button" class="gmaps-clear-btn" id="topSearchClr" onclick="clearTopSearch()" title="Limpiar búsqueda">✕</button>
       </div>
       <div class="gmaps-dual-cta">
-        <button type="button" class="gmaps-quick-nav" id="btnQuickNav" onclick="startQuickNavigation()" title="Navegar paso a paso estilo Google Maps dentro de esta página">
-          <span class="qnav-left"><span class="qnav-lbl">🧭 NAVEGAR AQUÍ · #1</span><span class="qnav-sub">Sugiere paso más cercano</span></span>
+        <button type="button" class="gmaps-quick-nav" id="btnQuickNav" onclick="startQuickNavigation()" title="Iniciar ruta paso a paso estilo Google Maps dentro de este mapa">
+          <span class="qnav-left"><span class="qnav-lbl">▶ INICIAR · #1</span><span class="qnav-sub">Sugiere paso más cercano</span></span>
           <span class="qnav-tag">IR ▶</span>
         </button>
         <button type="button" class="gmaps-app-maps-btn" id="btnAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado aquí)">
@@ -895,9 +933,9 @@
       <div class="gmaps-compact-strip">
         <button type="button" class="gmaps-view-route-btn" id="btnViewRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver toda la ruta del día y paradas">
           <span class="vroute-main">🛣️ RUTA DEL DÍA</span>
-          <span class="vroute-sub">6 PARADAS</span>
+          <span class="vroute-sub">28 PARADAS</span>
         </button>
-        <button type="button" class="realizadas-top-btn" id="btnRealizadasTop" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada y guardar">✅ MARCAR RUTA 0/6</button>
+        <button type="button" class="realizadas-top-btn" id="btnRealizadasTop" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada y guardar">✅ MARCAR RUTA 0/28</button>
         <button type="button" class="top-more-btn" id="btnTopMore" onclick="toggleTopMoreTools()" title="Abrir u ocultar Voz, Direcciones, Tabla y Colores">⚙️ MÁS ▾</button>
       </div>
       <div class="top-more-drawer" id="topMoreDrawer">
@@ -917,12 +955,12 @@
         <span>📌 Convenciones</span>
         <span style="cursor:pointer;font-size:13px;padding:0 2px" onclick="toggleLegend()">✕</span>
       </div>
-      <div class="legend-item"><span class="leg-pin" style="background:#D32F2F"></span>Corte (N° = Orden de Paso)</div>
+      <div class="legend-item"><span class="leg-pin" style="background:#1976D2"></span>Corte (N° = Orden de Paso)</div>
       <div class="legend-item"><span class="leg-pin" style="background:#188038;border-color:#b9f6ca"></span>Reconexión</div>
       <div class="legend-item"><span class="leg-pin" style="background:#f57f17;border-color:#fff59d"></span>Novedad GPS (No coincide / Sin GPS)</div>
-      <div class="legend-item"><span class="leg-pin" style="background:#D32F2F;border-color:#ffeb3b"></span>Camioneta / Top Deuda</div>
+      
       <div class="legend-item"><span class="leg-pin leg-done">✓</span>Ejecutada / Visitada OK</div>
-      <div class="legend-item"><span class="leg-line" style="background:#D32F2F"></span>Ruta Programada (1 → 6)</div>
+      <div class="legend-item"><span class="leg-line" style="background:#1976D2"></span>Ruta Programada (1 → 28)</div>
       <div class="legend-item"><span class="leg-line" style="background:#00897b"></span>Tu recorrido real hoy (donde estuviste)</div>
       <div style="margin-top:5px;padding-top:4px;border-top:1px solid #eee;font-size:10px;color:#5f6368">👆 Toca un pin para ver los datos, navegar en el mapa o marcar <b>OK (✓)</b>.</div>
     </div>
@@ -937,8 +975,8 @@
 <!-- MODAL TABLA DE DATOS ESTILO MY MAPS -->
 <div class="modal-bg" id="tableModal" onclick="if(event.target===this) closeDataTable()">
   <div class="modal-box">
-    <div class="modal-hdr" style="background:#D32F2F">
-      <h2>📊 Tabla de Programación · CAM-SP-01 - GODOY ANGEL ALEXANDER (6 órdenes)</h2>
+    <div class="modal-hdr" style="background:#1976D2">
+      <h2>📊 Tabla de Programación · MOTO-SP-04 - CHAVARRO DANIEL UBALDO (28 órdenes)</h2>
       <button class="modal-close" onclick="closeDataTable()">✖ Cerrar</button>
     </div>
     <div class="modal-bar">
@@ -957,7 +995,7 @@
 <!-- MODAL GUÍA RÁPIDA DE BOTONES Y GUARDADO -->
 <div class="modal-bg" id="guideModal" onclick="if(event.target===this) closeGuideModal()">
   <div class="modal-box" style="max-width:520px">
-    <div class="modal-hdr" style="background:#D32F2F">
+    <div class="modal-hdr" style="background:#1976D2">
       <h2>❓ ¿Para qué sirve cada botón?</h2>
       <button class="modal-close" onclick="closeGuideModal()">✖ Cerrar</button>
     </div>
@@ -976,7 +1014,7 @@
 <div class="modal-bg" id="progressModal" onclick="if(event.target===this) closeProgressModal()">
   <div class="modal-box compact-mark-modal">
     <div class="modal-hdr prog-mini-hdr" style="background:#137333">
-      <h2>✅ Marcar Ruta · CAM-SP-01</h2>
+      <h2>✅ Marcar Ruta · MOTO-SP-04</h2>
       <button class="modal-close" onclick="closeProgressModal()" title="Cerrar">✖</button>
     </div>
     <div class="prog-mini-bar" id="progMiniBar"></div>
@@ -998,7 +1036,7 @@
 </div>
 
 <script>
-const DATA = {"meta": {"id": "CAM-SP-01", "tecnico": "GODOY ANGEL ALEXANDER", "recurso": "Camioneta", "ordenes": 6, "cortes": 6, "recox": 0, "alertas": 4, "novedades_gps_cnt": 0, "novedades_gps_txt": "Sin novedad GPS", "deuda": 127316525, "municipios": "FUSAGASUGA", "color": "#D32F2F", "kml_file": "01_CAM-SP-01_GODOY_ANGEL_ALEXANDER.kml", "kml_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-13\\kml_mymaps\\01_CAM-SP-01_GODOY_ANGEL_ALEXANDER.kml", "csv_file": "01_CAM-SP-01_GODOY_ANGEL_ALEXANDER.csv", "csv_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-13\\csv_mymaps\\01_CAM-SP-01_GODOY_ANGEL_ALEXANDER.csv", "html_file": "01_CAM-SP-01_GODOY_ANGEL_ALEXANDER.html", "html_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-13\\mapas_chrome\\01_CAM-SP-01_GODOY_ANGEL_ALEXANDER.html", "route_chunks": [{"label": "Tramo 1→6", "url": "https://www.google.com/maps/dir/?api=1&origin=4.29319967,-74.460414&destination=4.3694117,-74.385502&waypoints=4.32379783,-74.36179|4.33014506,-74.36727|4.33850165,-74.36691569999999|4.34960458,-74.36663"}], "primary_gmaps_link": "https://www.google.com/maps/dir/?api=1&origin=4.29319967,-74.460414&destination=4.3694117,-74.385502&waypoints=4.32379783,-74.36179|4.33014506,-74.36727|4.33850165,-74.36691569999999|4.34960458,-74.36663", "whatsapp_msg": "📍 *PROGRAMACIÓN SCR - 2026-12-13*\n👷 *Cuadrilla:* CAM-SP-01 - GODOY ANGEL ALEXANDER (Camioneta)\n📋 *Órdenes:* 6 | 💰 *Deuda:* $127.316.525\n🏘️ *Sector:* FUSAGASUGA\n\n🗺️ *Abre tu mapa en línea (1 solo enlace):*\nhttps://fabi07calderon-lang.github.io/01_CAM-SP-01_GODOY_ANGEL_ALEXANDER.html\n_(Navega tipo Google Maps con GPS y giro automático + Titular, Cliente, Medidor, Deuda, Visita Anterior, Marcar OK y 💾 Sin datos)_"}, "orders": [{"id_cuadrilla": "CAM-SP-01", "tecnico": "GODOY ANGEL ALEXANDER", "recurso": "Camioneta", "paso": 1, "codigo_tdc": "1035247682", "tdc_externo": "333666867", "cliente": "4087452", "nombre": "RAUL CUBIDES", "cuenta": "5087452", "medidor": "SIN MEDIDOR", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 6 CO-Recorte Masivo (deuda alta)", "municipio": "FUSAGASUGA", "barrio": "FUSAGASUGA", "direccion": "FCA BONAIMA DESPUES SUB. CH", "ciclo": "21", "grupo": "520", "deuda": 9711560, "visita_anterior": "411 [13/11] > 439 [31/10] > 420 [09/10] > 434 [19/09]", "tipificacion": "REITERATIVO 420: SE ENCONTRÓ SUSPENDIDO (2x)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": true, "lat": 4.29319967, "lon": -74.460414, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.29319967, "disp_lon": -74.460414, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.29319967,-74.460414", "color": "#D32F2F", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "CAM-SP-01", "tecnico": "GODOY ANGEL ALEXANDER", "recurso": "Camioneta", "paso": 2, "codigo_tdc": "1035316790", "tdc_externo": "333735609", "cliente": "191881075", "nombre": "NO CLIENTE", "cuenta": "6837580", "medidor": "38722212", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "7 CO-Aseguramiento", "municipio": "FUSAGASUGA", "barrio": "CASCO URBANO", "direccion": "CL 26 NO 05 A 63", "ciclo": "13", "grupo": "532", "deuda": 65738901, "visita_anterior": "411 [25/11] > 666 [14/08] > 411 [13/08] > 666 [03/07]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": true, "lat": 4.32379783, "lon": -74.36179, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32379783, "disp_lon": -74.36179, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32379783,-74.36179", "color": "#D32F2F", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "CAM-SP-01", "tecnico": "GODOY ANGEL ALEXANDER", "recurso": "Camioneta", "paso": 3, "codigo_tdc": "1035276211", "tdc_externo": "333704791", "cliente": "4078199", "nombre": "JHON JAIRO GARZON", "cuenta": "5078199", "medidor": "1412040248", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 3 CO-Corte Masivo (deuda alta)", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "KR 6 NO 20 A - 19", "ciclo": "11", "grupo": "533", "deuda": 12787707, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": true, "lat": 4.33014506, "lon": -74.36727, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33014506, "disp_lon": -74.36727, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33014506,-74.36727", "color": "#D32F2F", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "CAM-SP-01", "tecnico": "GODOY ANGEL ALEXANDER", "recurso": "Camioneta", "paso": 4, "codigo_tdc": "1035248536", "tdc_externo": "333668302", "cliente": "300108533", "nombre": "", "cuenta": "8117987", "medidor": "10193544", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 3 CO-Corte Masivo (deuda alta)", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CL 16D NO 12B - 14 TOS DE SAN DIEGO ACAC", "ciclo": "10", "grupo": "531", "deuda": 17251180, "visita_anterior": "418 [05/11] > 418 [19/10] > 418 [26/08] > 418 [21/07]", "tipificacion": "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": true, "lat": 4.33850165, "lon": -74.36691569999999, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.33850165, "disp_lon": -74.36691569999999, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.33850165,-74.36691569999999", "color": "#D32F2F", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "CAM-SP-01", "tecnico": "GODOY ANGEL ALEXANDER", "recurso": "Camioneta", "paso": 5, "codigo_tdc": "1035292437", "tdc_externo": "333718915", "cliente": "227944517", "nombre": "KAREN ZULEY RODRIGUEZ", "cuenta": "7426590", "medidor": "20334238", "tipo_tdc": "Corte", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 6 CO-Recorte Masivo (deuda alta)", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "KR 12 NO 3 NORTE - 2 LOS ANDES", "ciclo": "03", "grupo": "534", "deuda": 9521650, "visita_anterior": "420 [21/11] > 411 [04/11] > 411 [09/10] > 411 [09/09]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": true, "lat": 4.34960458, "lon": -74.36663, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.34960458, "disp_lon": -74.36663, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.34960458,-74.36663", "color": "#D32F2F", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "CAM-SP-01", "tecnico": "GODOY ANGEL ALEXANDER", "recurso": "Camioneta", "paso": 6, "codigo_tdc": "1035317695", "tdc_externo": "333748642", "cliente": "2784851", "nombre": "ALVARO HENRY JIMENEZ", "cuenta": "2784851", "medidor": "14520405334", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 6 CO-Recorte Masivo (deuda alta)", "municipio": "FUSAGASUGA", "barrio": "BOSACHOQUE", "direccion": "VDA BOSACHOQUE", "ciclo": "36", "grupo": "509", "deuda": 12305527, "visita_anterior": "411 [23/11] > 411 [03/11] > 411 [13/10] > 411 [08/09]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": true, "lat": 4.3694117, "lon": -74.385502, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3694117, "disp_lon": -74.385502, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3694117,-74.385502", "color": "#D32F2F", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}], "route_chunks": [{"label": "Tramo 1→6", "url": "https://www.google.com/maps/dir/?api=1&origin=4.29319967,-74.460414&destination=4.3694117,-74.385502&waypoints=4.32379783,-74.36179|4.33014506,-74.36727|4.33850165,-74.36691569999999|4.34960458,-74.36663"}]};
+const DATA = {"meta": {"id": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "ordenes": 28, "cortes": 26, "recox": 2, "alertas": 6, "novedades_gps_cnt": 1, "novedades_gps_txt": "Paso #6 (Cli 275497031: KR 2 ESTE NO 25 BIS - 88 PI 3)", "deuda": 66764668, "municipios": "FUSAGASUGA", "color": "#1976D2", "kml_file": "02_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.kml", "kml_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-11\\kml_mymaps\\02_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.kml", "csv_file": "02_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.csv", "csv_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-11\\csv_mymaps\\02_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.csv", "html_file": "02_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.html", "html_path": "C:\\Users\\USUARIO HSEQ\\Desktop\\Mapas_Programacion_SCR\\Programacion_2026-12-11\\mapas_chrome\\02_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.html", "route_chunks": [{"label": "Tramo 1→11", "url": "https://www.google.com/maps/dir/?api=1&origin=4.32663506,-74.363088&destination=4.325209,-74.356896&waypoints=4.32607231,-74.36255|4.325788,-74.35654|4.32612053,-74.362178|4.327042,-74.355089|4.329873,-74.38355|4.325662400000001,-74.35636099999999|4.32457833,-74.356178|4.324595,-74.356876"}, {"label": "Tramo 11→20", "url": "https://www.google.com/maps/dir/?api=1&origin=4.325209,-74.356896&destination=4.32380143,-74.360248&waypoints=4.32568167,-74.357589|4.32475483,-74.358361|4.32444912,-74.359419|4.3240545,-74.35948|4.32382572,-74.359882|4.3241376,-74.360045|4.32397532,-74.360293|4.32380644,-74.36025"}, {"label": "Tramo 20→28", "url": "https://www.google.com/maps/dir/?api=1&origin=4.32380143,-74.360248&destination=4.3244544,-74.3626509&waypoints=4.32305706,-74.359804|4.32185635,-74.360171|4.32174826,-74.360143|4.32174826,-74.360143|4.32163769,-74.360247|4.32325902,-74.361325|4.32379783,-74.36179"}], "primary_gmaps_link": "https://www.google.com/maps/dir/?api=1&origin=4.32663506,-74.363088&destination=4.325209,-74.356896&waypoints=4.32607231,-74.36255|4.325788,-74.35654|4.32612053,-74.362178|4.327042,-74.355089|4.329873,-74.38355|4.325662400000001,-74.35636099999999|4.32457833,-74.356178|4.324595,-74.356876", "whatsapp_msg": "📍 *PROGRAMACIÓN SCR - 2026-12-11*\n👷 *Cuadrilla:* MOTO-SP-04 - CHAVARRO DANIEL UBALDO (Moto)\n📋 *Órdenes:* 28 | 💰 *Deuda:* $66.764.668\n🏘️ *Sector:* FUSAGASUGA\n\n⚠️ _Activa el link web en la app de escritorio o guarda el link de My Maps para enviar el mapa completo._\n\n⚠️ *Novedad GPS en Ruta (1):* Paso #6 (Cli 275497031: KR 2 ESTE NO 25 BIS - 88 PI 3) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_"}, "orders": [{"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 1, "codigo_tdc": "1035306460", "tdc_externo": "333734257", "cliente": "4074740", "nombre": "WILLIAM ALEXANDER PEREZ", "cuenta": "5074740", "medidor": "22543457", "tipo_tdc": "Reconexión", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 2 CO-Reconexion Masiva", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CL 22 N 1B-43 PISO 2", "ciclo": "13", "grupo": "533", "deuda": 0, "visita_anterior": "411 [10/12] > 462 [15/07] > 411 [08/07] > 460 [08/05]", "tipificacion": "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32663506, "lon": -74.363088, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32663506, "disp_lon": -74.363088, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32663506,-74.363088", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": true, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 2, "codigo_tdc": "1035306617", "tdc_externo": "333734312", "cliente": "4074747", "nombre": "ANA ISABEL SABOYA", "cuenta": "5074747", "medidor": "23533815", "tipo_tdc": "Reconexión", "estado_tdc": "Enviado Al Campo", "ciclo_trabajo": "Ciclo 2 CO-Reconexion Masiva", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "KR 2 B NO 23 - 07", "ciclo": "13", "grupo": "533", "deuda": 0, "visita_anterior": "411 [10/12] > 460 [05/10] > 411 [05/10]", "tipificacion": "HISTORIAL REGULAR (411)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32607231, "lon": -74.36255, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32607231, "disp_lon": -74.36255, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32607231,-74.36255", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": true, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 3, "codigo_tdc": "1035292917", "tdc_externo": "333728889", "cliente": "4508975", "nombre": "MARCO TULIO SALCEDO", "cuenta": "5308707", "medidor": "8319072", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "URB. CAMINO REAL", "direccion": "KR 4 A NO 24 A 04", "ciclo": "13", "grupo": "531", "deuda": 33410, "visita_anterior": "418 [06/10] > 433 [07/07] > 433 [09/05]", "tipificacion": "418: NO HAY ACCESO", "alerta_gps": "GPS VERIFICADO (MAESTRO SUMAPAZ DELTEC)", "desenrutada": false, "blindaje": false, "lat": 4.325788, "lon": -74.35654, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.325788, "disp_lon": -74.35654, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.325788,-74.35654", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 4, "codigo_tdc": "1035292733", "tdc_externo": "333728843", "cliente": "5168946", "nombre": "NORMA LUISA ROLDAN", "cuenta": "5641770", "medidor": "70413", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CL 23 NO 01 A - 03 PI 3", "ciclo": "13", "grupo": "533", "deuda": 43781, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "GPS VERIFICADO (MAESTRO SUMAPAZ DELTEC)", "desenrutada": false, "blindaje": false, "lat": 4.32612053, "lon": -74.362178, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32612053, "disp_lon": -74.362178, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32612053,-74.362178", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 5, "codigo_tdc": "1035292721", "tdc_externo": "333728839", "cliente": "4881825", "nombre": "OLVER PENA", "cuenta": "5563886", "medidor": "388345", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "URB. CAMINO REAL", "direccion": "KR 8 NO 23 - 07", "ciclo": "13", "grupo": "531", "deuda": 44311, "visita_anterior": "433 [07/07]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.327042, "lon": -74.355089, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.327042, "disp_lon": -74.355089, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.327042,-74.355089", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 6, "codigo_tdc": "1035292691", "tdc_externo": "333728832", "cliente": "275497031", "nombre": "SALOMON SANCHEZ", "cuenta": "7804957", "medidor": "21481919", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "URB. CAMINO REAL", "direccion": "KR 2 ESTE NO 25 BIS - 88 PI 3", "ciclo": "13", "grupo": "531", "deuda": 45465, "visita_anterior": "433 [08/05]", "tipificacion": "PAGO TARDÍO HABITUAL (433)", "alerta_gps": "NOVEDAD GPS: NO_COINCIDE_COORDENADA_INVALIDA (descartada en Maestro DELTEC; ir por dirección)", "desenrutada": true, "blindaje": false, "lat": 4.32444912, "lon": -74.360143, "gps_veridico": false, "gps_excluida_ruta": true, "gps_novedad": "NOVEDAD GPS: NO_COINCIDE_COORDENADA_INVALIDA (descartada en Maestro DELTEC; ir por dirección)", "disp_lat": 4.32444912, "disp_lon": -74.360143, "gps_url": "https://www.google.com/maps/search/?api=1&query=KR+2+ESTE+NO+25+BIS+-+88+PI+3%2C+FUSAGASUGA%2C+Cundinamarca%2C+Colombia", "color": "#1976D2", "extreme_outlier": true, "alert_flags": ["NOVEDAD_GPS"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 7, "codigo_tdc": "1035292500", "tdc_externo": "333728119", "cliente": "300034646", "nombre": "NIKOL NATHALIA CRUZ", "cuenta": "7949876", "medidor": "23574034", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CL 25 NO 2 B ESTE 01 PI 2", "ciclo": "13", "grupo": "531", "deuda": 74117, "visita_anterior": "460 [07/10] > 411 [06/10] > 460 [09/05] > 411 [09/05]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.329873, "lon": -74.38355, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.329873, "disp_lon": -74.38355, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.329873,-74.38355", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 8, "codigo_tdc": "1035292852", "tdc_externo": "333728872", "cliente": "300239854", "nombre": "", "cuenta": "8133226", "medidor": "9574", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CL 24 NO 6 ESTE 27 URB CAMINO REAL ET III", "ciclo": "13", "grupo": "531", "deuda": 36690, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.325662400000001, "lon": -74.35636099999999, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.325662400000001, "disp_lon": -74.35636099999999, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.325662400000001,-74.35636099999999", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 9, "codigo_tdc": "1035292892", "tdc_externo": "333728883", "cliente": "4455276", "nombre": "GEYNNER OSWALDO GONZALEZ", "cuenta": "5299655", "medidor": "294599", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "CAMINO REAL", "direccion": "KR 5 ESTE NO 25 - 27", "ciclo": "13", "grupo": "531", "deuda": 34520, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32457833, "lon": -74.356178, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32457833, "disp_lon": -74.356178, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32457833,-74.356178", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 10, "codigo_tdc": "1035292914", "tdc_externo": "333728888", "cliente": "4411886", "nombre": "MARIA ANTONIA VALDES", "cuenta": "5292330", "medidor": "322767", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "URB. CAMINO REAL", "direccion": "KR 4 NO 25 21", "ciclo": "13", "grupo": "531", "deuda": 33678, "visita_anterior": "418 [27/10] > 418 [06/10]", "tipificacion": "418: NO HAY ACCESO", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.324595, "lon": -74.356876, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.324595, "disp_lon": -74.356876, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.324595,-74.356876", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 11, "codigo_tdc": "1035292645", "tdc_externo": "333728822", "cliente": "4722073", "nombre": "EURIN DORIA", "cuenta": "5502879", "medidor": "404204", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "CAMINO REAL", "direccion": "CL 24 D NO 03 - 63 PI 2", "ciclo": "13", "grupo": "531", "deuda": 48357, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.325209, "lon": -74.356896, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.325209, "disp_lon": -74.356896, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.325209,-74.356896", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 12, "codigo_tdc": "1035292931", "tdc_externo": "333729551", "cliente": "4248120", "nombre": "DOLLY ESPERANZA QUINTERO", "cuenta": "5248120", "medidor": "214047", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "CAMINO REAL", "direccion": "CALLE 24 C # 2 A ESTE-03 CAMINO REAL", "ciclo": "13", "grupo": "531", "deuda": 32836, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32568167, "lon": -74.357589, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32568167, "disp_lon": -74.357589, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32568167,-74.357589", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 13, "codigo_tdc": "1035292792", "tdc_externo": "333728859", "cliente": "4240944", "nombre": "MARINA RODRIGUEZ AREVALO", "cuenta": "5240944", "medidor": "10035549", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "URB. CAMINO REAL", "direccion": "KR 1 C ESTE NO 25 BIS NO 54 PI 1", "ciclo": "13", "grupo": "531", "deuda": 41256, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32475483, "lon": -74.358361, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32475483, "disp_lon": -74.358361, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32475483,-74.358361", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 14, "codigo_tdc": "1035292855", "tdc_externo": "333727439", "cliente": "4681813", "nombre": "MUNICIPIO DE FUSAGASUGA NA", "cuenta": "5336495", "medidor": "378574", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "DG 25 B NO 01 - 81", "ciclo": "13", "grupo": "532", "deuda": 36597, "visita_anterior": "460 [25/08] > 411 [21/08] > 418 [11/08]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32444912, "lon": -74.359419, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32444912, "disp_lon": -74.359419, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32444912,-74.359419", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["418-ACCESO"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 15, "codigo_tdc": "1035292970", "tdc_externo": "333729559", "cliente": "4678377", "nombre": "JAIRO CUBILLOS", "cuenta": "5335770", "medidor": "399319", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "DG 25 B NO 01 - 81 EN 9 AP 503", "ciclo": "13", "grupo": "532", "deuda": 30720, "visita_anterior": "460 [12/05] > 411 [08/05]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3240545, "lon": -74.35948, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3240545, "disp_lon": -74.35948, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3240545,-74.35948", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 16, "codigo_tdc": "1035292694", "tdc_externo": "333728833", "cliente": "4678074", "nombre": "NESTOR EDISON SANCHEZ", "cuenta": "5335669", "medidor": "378982", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "DG 25 B NO 01 - 81 EN 15 AP 102", "ciclo": "13", "grupo": "532", "deuda": 45232, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32382572, "lon": -74.359882, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32382572, "disp_lon": -74.359882, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32382572,-74.359882", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 17, "codigo_tdc": "1035292953", "tdc_externo": "333729557", "cliente": "4678437", "nombre": "CARLOS EFREN TORO", "cuenta": "5335790", "medidor": "402934", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "DG 25 B NO 01 - 81 EN 13 AP 402", "ciclo": "13", "grupo": "532", "deuda": 31663, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3241376, "lon": -74.360045, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3241376, "disp_lon": -74.360045, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3241376,-74.360045", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 18, "codigo_tdc": "1035292901", "tdc_externo": "333728884", "cliente": "4680851", "nombre": "MARIA LUISA ZIPA", "cuenta": "5336307", "medidor": "378172", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "DG 25 B NO 01 - 81 EN 20 AP 304", "ciclo": "13", "grupo": "532", "deuda": 34130, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32397532, "lon": -74.360293, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32397532, "disp_lon": -74.360293, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32397532,-74.360293", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 19, "codigo_tdc": "1035292666", "tdc_externo": "333727438", "cliente": "4681702", "nombre": "MUNICIPIO DE FUSAGASUGA NA", "cuenta": "5336458", "medidor": "378780", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "DG 26 NO 2 ESTE 01 AP 504 TO 21", "ciclo": "13", "grupo": "532", "deuda": 46782, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32380644, "lon": -74.36025, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32380644, "disp_lon": -74.36025, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32380644,-74.36025", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 20, "codigo_tdc": "1035292867", "tdc_externo": "333728875", "cliente": "4704898", "nombre": "MUNICIPIO DE FUSAGASUGA NA", "cuenta": "5500014", "medidor": "378778", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "CL 28 NO 01 B - 75 UN 21 AP 502", "ciclo": "13", "grupo": "532", "deuda": 35710, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32380143, "lon": -74.360248, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32380143, "disp_lon": -74.360248, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32380143,-74.360248", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 21, "codigo_tdc": "1035292703", "tdc_externo": "333727441", "cliente": "4681747", "nombre": "MUNICIPIO DE FUSAGASUGA NA", "cuenta": "5336473", "medidor": "402488", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "ACROPOLIS", "direccion": "DG 25 B NO 01 - 81", "ciclo": "13", "grupo": "532", "deuda": 45152, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32305706, "lon": -74.359804, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32305706, "disp_lon": -74.359804, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32305706,-74.359804", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 22, "codigo_tdc": "1035292813", "tdc_externo": "333727436", "cliente": "225835420", "nombre": "MARIA YANETH SALINAS", "cuenta": "7412870", "medidor": "19045853", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "URB. SAN FERNANDO", "direccion": "CL 30 2 ESTE - 90 TO 13 AP 401 LUCITANIA", "ciclo": "13", "grupo": "532", "deuda": 39815, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32185635, "lon": -74.360171, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32185635, "disp_lon": -74.360171, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32185635,-74.360171", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 23, "codigo_tdc": "1035292961", "tdc_externo": "333727437", "cliente": "225834850", "nombre": "MALLAS EQUIPOS NA", "cuenta": "7412761", "medidor": "4457165", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "URB. SAN FERNANDO", "direccion": "CL 30 2 ESTE - 90 TO 11 AP 204 LUCITANIA", "ciclo": "13", "grupo": "532", "deuda": 31152, "visita_anterior": "460 [16/10] > 420 [14/10] > 420 [24/09] > 411 [08/09]", "tipificacion": "REITERATIVO 420: SE ENCONTRÓ SUSPENDIDO (2x)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32174826, "lon": -74.360143, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3217483, "disp_lon": -74.360098, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32174826,-74.360143", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 24, "codigo_tdc": "1035292676", "tdc_externo": "333727435", "cliente": "225834983", "nombre": "MALLAS EQUIPOS NA", "cuenta": "7412786", "medidor": "4457170", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "URB. SAN FERNANDO", "direccion": "CL 30 2 ESTE - 90 TO 11 AP 401 LUCITANIA", "ciclo": "13", "grupo": "532", "deuda": 46307, "visita_anterior": "460 [11/08]", "tipificacion": "SERVICIO RECONECTADO POR EMPRESA (460)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32174826, "lon": -74.360143, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3217483, "disp_lon": -74.360188, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32174826,-74.360143", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 25, "codigo_tdc": "1035292615", "tdc_externo": "333727434", "cliente": "225834798", "nombre": "MALLAS EQUIPOS NA", "cuenta": "7412751", "medidor": "4456790", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "URB. SAN FERNANDO", "direccion": "CL 30 2 ESTE - 90 TO 10 AP 203 LUCITANIA", "ciclo": "13", "grupo": "532", "deuda": 53043, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32163769, "lon": -74.360247, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32163769, "disp_lon": -74.360247, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32163769,-74.360247", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 26, "codigo_tdc": "1035292671", "tdc_externo": "333728829", "cliente": "4243052", "nombre": "NELLY JULIETH RODRIGUEZ", "cuenta": "5243052", "medidor": "216408", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "BOSQUES DEL ORIENTE", "direccion": "KR 2 27 08 BQ 10 AP 301", "ciclo": "13", "grupo": "532", "deuda": 46307, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32325902, "lon": -74.361325, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32325902, "disp_lon": -74.361325, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32325902,-74.361325", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 27, "codigo_tdc": "1035316790", "tdc_externo": "333735609", "cliente": "191881075", "nombre": "NO CLIENTE", "cuenta": "6837580", "medidor": "38722212", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "7 CO-Aseguramiento", "municipio": "FUSAGASUGA", "barrio": "CASCO URBANO", "direccion": "CL 26 NO 05 A 63", "ciclo": "13", "grupo": "532", "deuda": 65738901, "visita_anterior": "411 [25/11] > 666 [14/08] > 411 [13/08] > 666 [03/07]", "tipificacion": "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.32379783, "lon": -74.36179, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.32379783, "disp_lon": -74.36179, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.32379783,-74.36179", "color": "#1976D2", "extreme_outlier": false, "alert_flags": ["462-FRAUDE"], "is_recox": false, "is_alert": true}, {"id_cuadrilla": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "paso": 28, "codigo_tdc": "1035292883", "tdc_externo": "333728879", "cliente": "300142361", "nombre": "YENI AMANDA BELTRAN", "cuenta": "8047332", "medidor": "23603104", "tipo_tdc": "Corte", "estado_tdc": "Programable", "ciclo_trabajo": "Ciclo 4 CO-Corte Masivo", "municipio": "FUSAGASUGA", "barrio": "URB. SAN FERNANDO", "direccion": "KR 2 A NO 27 A 09 AP 302", "ciclo": "13", "grupo": "533", "deuda": 34736, "visita_anterior": "SIN HISTORIAL (5 MESES)", "tipificacion": "SIN HISTORIAL 5M (CLIENTE NUEVO)", "alerta_gps": "CORRECTO", "desenrutada": false, "blindaje": false, "lat": 4.3244544, "lon": -74.3626509, "gps_veridico": true, "gps_excluida_ruta": false, "gps_novedad": "", "disp_lat": 4.3244544, "disp_lon": -74.3626509, "gps_url": "https://www.google.com/maps/dir/?api=1&destination=4.3244544,-74.3626509", "color": "#1976D2", "extreme_outlier": false, "alert_flags": [], "is_recox": false, "is_alert": false}], "route_chunks": [{"label": "Tramo 1→11", "url": "https://www.google.com/maps/dir/?api=1&origin=4.32663506,-74.363088&destination=4.325209,-74.356896&waypoints=4.32607231,-74.36255|4.325788,-74.35654|4.32612053,-74.362178|4.327042,-74.355089|4.329873,-74.38355|4.325662400000001,-74.35636099999999|4.32457833,-74.356178|4.324595,-74.356876"}, {"label": "Tramo 11→20", "url": "https://www.google.com/maps/dir/?api=1&origin=4.325209,-74.356896&destination=4.32380143,-74.360248&waypoints=4.32568167,-74.357589|4.32475483,-74.358361|4.32444912,-74.359419|4.3240545,-74.35948|4.32382572,-74.359882|4.3241376,-74.360045|4.32397532,-74.360293|4.32380644,-74.36025"}, {"label": "Tramo 20→28", "url": "https://www.google.com/maps/dir/?api=1&origin=4.32380143,-74.360248&destination=4.3244544,-74.3626509&waypoints=4.32305706,-74.359804|4.32185635,-74.360171|4.32174826,-74.360143|4.32174826,-74.360143|4.32163769,-74.360247|4.32325902,-74.361325|4.32379783,-74.36179"}]};
 
 function fmtCop(v) { return '$' + Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 function escHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1056,9 +1094,7 @@ function buildPopupHtml(o, allowDone, doneVal) {
     ? `<button class="pop-btn" style="background:#1a73e8" onclick="startInPageNavigation(${o.paso})">▶ Navegar aquí</button>`
     : '';
   const doneAction = allowDone
-    ? (st.done
-        ? `<button class="pop-btn done-btn is-done" onclick="toggleDone(${o.paso}, false)">✓ Visitada${st.doneAt ? (' a las ' + st.doneAt) : ' OK'} (tocar para desmarcar)</button>`
-        : `<button class="pop-btn done-btn" onclick="toggleDone(${o.paso}, true)">✅ Marcar Ejecutada / Visitada OK</button>`)
+    ? `<button class="pop-btn done-btn${st.done ? ' is-done' : ''}" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${o.paso});}else{toggleDone(${o.paso}, ${!st.done});}">${st.done ? ('✓ Visitada' + (st.doneAt ? (' ' + st.doneAt) : ' OK') + ' (ver casillero)') : '✅ Marcar en casillero'}</button>`
     : '';
   return `
     <div class="pop-head" style="background:${st.headColor}">
@@ -1725,7 +1761,7 @@ function initTopSearch(onFilter, onEnter) {
 // =====================================================================
 // OFFLINE MODE ("Guardar sin datos") — Service Worker + Tile Cache
 // =====================================================================
-const OFFLINE_CACHE = 'mapas-scr-offline-v3';
+const OFFLINE_CACHE = 'mapas-scr-offline-v5';
 function showOfflineToast(msg, ms) {
   const t = document.getElementById('offlineToast');
   if (!t) return;
@@ -1927,6 +1963,26 @@ function initMobileSheet(cfg) {
     requestAnimationFrame(syncFabsToSheet);
   };
 
+  const getStepNeighbors = (paso) => {
+    const arr = cfg.orders || [];
+    const idx = arr.findIndex(x => x.paso === paso);
+    return {
+      prevO: (idx > 0) ? arr[idx - 1] : null,
+      nextO: (idx >= 0 && idx < arr.length - 1) ? arr[idx + 1] : null,
+    };
+  };
+
+  const buildStepArrowsHtml = (paso) => {
+    const { prevO, nextO } = getStepNeighbors(paso);
+    const prevBtn = prevO
+      ? `<button type="button" id="btnStepPrev" class="gms-arrow-btn prev" onclick="window._gmsCtrl.stepDelta(${paso}, -1)" title="Devolverse al Paso #${prevO.paso}"><span class="gms-arrow-ico">⬅️</span><span>DEVOLVERSE #${prevO.paso}</span></button>`
+      : `<button type="button" id="btnStepPrev" class="gms-arrow-btn prev" disabled><span class="gms-arrow-ico">⬅️</span><span>INICIO</span></button>`;
+    const nextBtn = nextO
+      ? `<button type="button" id="btnStepNext" class="gms-arrow-btn next" onclick="window._gmsCtrl.stepDelta(${paso}, 1)" title="Avanzar al Paso #${nextO.paso}"><span>IR PASO #${nextO.paso}</span><span class="gms-arrow-ico">➡️</span></button>`
+      : `<button type="button" id="btnStepNext" class="gms-arrow-btn next" disabled><span>ÚLTIMO PASO</span><span class="gms-arrow-ico">🏁</span></button>`;
+    return `<div class="gms-step-arrows">${prevBtn}${nextBtn}</div>`;
+  };
+
   const renderNavPeek = (navO, isPaused) => {
     const nom = navO.nombre ? (' · ' + navO.nombre) : '';
     const isRecox = (navO.tipo_tdc || '').toUpperCase().includes('RECONEX');
@@ -1947,6 +2003,7 @@ function initMobileSheet(cfg) {
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${navO.paso})" style="cursor:pointer">
           ${tdcPill} · 📍 <b>${escHtml(navO.direccion)}</b>${navO.barrio ? (' · ' + escHtml(navO.barrio)) : ''} · Med: <b>${escHtml(navO.medidor)}</b>
         </div>
+        ${buildStepArrowsHtml(navO.paso)}
         <div class="gms-big-3row">
           <button type="button" id="btnSheetVerDest" class="gms-big-act dest" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview(${navO.paso})" title="Alternar 3 vistas hacia el destino">
             <span class="act-ico">🎯</span>
@@ -1962,7 +2019,7 @@ function initMobileSheet(cfg) {
           </button>
         </div>
         ${pausedActions}
-        <button type="button" class="gms-peek-done-big" id="btnPeekDone" onclick="window._gmsCtrl.markOrder(${navO.paso}, true)">✅ MARCAR EJECUTADA / REALIZADA (#${navO.paso})</button>
+        <button type="button" class="gms-peek-done-big" id="btnPeekDone" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${navO.paso});}else{window._gmsCtrl.markOrder(${navO.paso}, true);}">✅ MARCAR EJECUTADA / REALIZADA (#${navO.paso})</button>
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
   };
@@ -2004,7 +2061,7 @@ function initMobileSheet(cfg) {
       : '';
     const isPeekDone = !!(doneMap && isDoneVal(doneMap[nextOrder.paso]));
     const navQuickBtn = cfg.onNavigateOrder
-      ? `<button class="gms-mini-pill primary" style="flex:0.86;font-weight:900" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ INICIAR</button>`
+      ? `<button type="button" id="btnSheetStartNav" class="gms-big-start-btn" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ INICIAR #${nextOrder.paso}</button>`
       : '';
     sheet.innerHTML = `
       <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})"><div class="gms-handle-pill"></div></div>
@@ -2016,6 +2073,7 @@ function initMobileSheet(cfg) {
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" style="cursor:pointer">
           ${tdcPill} · 📍 <b>${escHtml(nextOrder.direccion)}</b>${nextOrder.barrio ? (' · ' + escHtml(nextOrder.barrio)) : ''} · <span class="gms-peek-hist ${hc}">Med: <b>${escHtml(nextOrder.medidor)}</b></span>
         </div>
+        ${buildStepArrowsHtml(nextOrder.paso)}
         <div class="gms-big-3row">
           <button type="button" id="btnSheetVerDest" class="gms-big-act dest" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview(${nextOrder.paso})" title="Alternar 3 vistas al destino">
             <span class="act-ico">🎯</span>
@@ -2031,9 +2089,9 @@ function initMobileSheet(cfg) {
           </button>
         </div>
         <div class="gms-peek-acts2">
-          ${(cfg.allowDone || nextOrder.gps_url) ? `<button class="gms-mini-pill" style="flex:1.15;background:#111827;color:#fff;border:1.5px solid #fbbc04;font-weight:900" onclick="if(typeof openTargetInGoogleMapsApp==='function'){openTargetInGoogleMapsApp(${nextOrder.paso});}else{window.open('${escHtml(nextOrder.gps_url)}','_blank','noopener');}" title="Prefiero navegar en Google Maps">🗺️ GOOGLE MAPS</button>` : ''}
+          ${(cfg.allowDone || nextOrder.gps_url) ? `<button class="gms-mini-pill" style="flex:0.86;min-height:41px;background:#111827;color:#fff;border:1.5px solid #fbbc04;font-weight:900;font-size:10px" onclick="if(typeof openTargetInGoogleMapsApp==='function'){openTargetInGoogleMapsApp(${nextOrder.paso});}else{window.open('${escHtml(nextOrder.gps_url)}','_blank','noopener');}" title="Prefiero navegar en Google Maps">🗺️ MAPS</button>` : ''}
           ${navQuickBtn}
-          ${cfg.allowDone ? `<button type="button" class="gms-mini-pill ok" id="btnPeekDone" style="flex:0.98;font-weight:900;${isPeekDone ? 'background:#e37400;border-color:#e37400' : ''}" onclick="window._gmsCtrl.markOrder(${nextOrder.paso}, ${!isPeekDone})">${isPeekDone ? '↩ DESMARCAR' : '✅ REALIZADA #' + nextOrder.paso}</button>` : ''}
+          ${cfg.allowDone ? `<button type="button" class="gms-mini-pill ok" id="btnPeekDone" style="flex:0.94;min-height:41px;font-weight:900;font-size:10px;${isPeekDone ? 'background:#e37400;border-color:#e37400' : ''}" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${nextOrder.paso});}else{window._gmsCtrl.markOrder(${nextOrder.paso}, ${!isPeekDone});}">${isPeekDone ? '✓ CASILLERO #' + nextOrder.paso : '✅ REALIZADA #' + nextOrder.paso}</button>` : ''}
         </div>
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
@@ -2053,7 +2111,7 @@ function initMobileSheet(cfg) {
       ? `<button class="gms-act-pill nav" onclick="window._gmsCtrl.navigateOrder(${o.paso})">▶ Iniciar</button>`
       : '';
     const donePill = cfg.allowDone
-      ? `<button class="gms-act-pill done ${isDone ? 'is-done' : ''}" onclick="window._gmsCtrl.markOrder(${o.paso}, ${!isDone}, true)">${isDone ? ('✓ Realizada' + (doneAt ? ' ' + doneAt : ' OK')) : '✅ MARCAR EJECUTADA / REALIZADA'}</button>`
+      ? `<button class="gms-act-pill done ${isDone ? 'is-done' : ''}" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${o.paso});}else{window._gmsCtrl.markOrder(${o.paso}, ${!isDone}, true);}">${isDone ? ('✓ Realizada' + (doneAt ? ' ' + doneAt : ' OK') + ' · Casillero') : '✅ MARCAR EN CASILLERO'}</button>`
       : '';
     const listPill = cfg.allowDone
       ? `<button class="gms-act-pill sec" onclick="window._gmsCtrl.expandList()">📋 Lista (${cfg.orders.length})</button>`
@@ -2222,6 +2280,15 @@ function initMobileSheet(cfg) {
     navigateOrder(paso) {
       if (cfg.onNavigateOrder) cfg.onNavigateOrder(paso);
     },
+    stepDelta(paso, delta) {
+      if (cfg.onStepOrderDelta) {
+        cfg.onStepOrderDelta(paso, delta);
+        return;
+      }
+      const nbs = getStepNeighbors(paso);
+      const t = delta < 0 ? nbs.prevO : nbs.nextO;
+      if (t && cfg.onFocusOrder) cfg.onFocusOrder(t.id_cuadrilla, t.paso);
+    },
     triggerFullRoute() {
       this.collapseToPeek();
       if (cfg.onFullRoute) cfg.onFullRoute();
@@ -2292,11 +2359,11 @@ function initMobileSheet(cfg) {
   return window._gmsCtrl;
 }
 
-const STORAGE_KEY = 'deltec_done_2026-12-13_' + DATA.meta.id;
-const TRAIL_KEY = 'deltec_trail_2026-12-13_' + DATA.meta.id;
-const NAV_KEY = 'deltec_nav_2026-12-13_' + DATA.meta.id;
-const VIEW_KEY = 'deltec_view_2026-12-13_' + DATA.meta.id;
-const GMAPS_EXT_KEY = 'deltec_ext_gmaps_2026-12-13_' + DATA.meta.id;
+const STORAGE_KEY = 'deltec_done_2026-12-11_' + DATA.meta.id;
+const TRAIL_KEY = 'deltec_trail_2026-12-11_' + DATA.meta.id;
+const NAV_KEY = 'deltec_nav_2026-12-11_' + DATA.meta.id;
+const VIEW_KEY = 'deltec_view_2026-12-11_' + DATA.meta.id;
+const GMAPS_EXT_KEY = 'deltec_ext_gmaps_2026-12-11_' + DATA.meta.id;
 let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
 let trailPts = JSON.parse(localStorage.getItem(TRAIL_KEY) || '[]');
 const map = L.map('map', { preferCanvas: true, zoomControl: false, rotate: true, touchRotate: true, shiftKeyRotate: true, rotateControl: false, touchZoom: true, bounceAtZoomLimits: false, zoomSnap: 0.25, zoomDelta: 0.5 }).setView([4.335, -74.367], 14);
@@ -3102,10 +3169,10 @@ function updateQuickNavBtn() {
     const dThis = (gps && ord) ? haversineMeters(gps[0], gps[1], ord.disp_lat, ord.disp_lon) : null;
     const isNearest = near.hasGps && near.order && near.order.paso === p;
     if (isNearest) {
-      if (lbl) lbl.textContent = `🧭 CERCANO · #${p} (${formatDist(near.distM)})`;
-      if (sub) sub.textContent = dirShort + ' · Por ubicación';
+      if (lbl) lbl.textContent = `▶ INICIAR #${p} (${formatDist(near.distM)})`;
+      if (sub) sub.textContent = dirShort + ' · Más cercano';
     } else {
-      if (lbl) lbl.textContent = `🧭 NAVEGAR AQUÍ · #${p}${dThis !== null ? (' (' + formatDist(dThis) + ')') : ''}`;
+      if (lbl) lbl.textContent = `▶ INICIAR · #${p}${dThis !== null ? (' (' + formatDist(dThis) + ')') : ''}`;
       if (sub) sub.textContent = dirShort + (near.hasGps ? '' : ' · En este mapa');
     }
     if (tag) tag.textContent = 'IR ▶';
@@ -3201,14 +3268,21 @@ window.startInPageNavigation = function(paso, fromResume) {
   if (window.syncRecenterPill) window.syncRecenterPill();
 };
 
+window.stepRouteDelta = function(curPaso, delta) {
+  const arr = DATA.orders || [];
+  const idx = arr.findIndex(o => o.paso === curPaso);
+  const target = (idx >= 0 && idx + delta >= 0 && idx + delta < arr.length) ? arr[idx + delta] : null;
+  if (!target) return;
+  if (window._isNavigatingActive) {
+    startInPageNavigation(target.paso, false);
+    return;
+  }
+  selectStepFromCasillero(target.paso);
+};
+
 window.markActiveNavExecuted = function() {
   if (!activeNavOrder) return;
-  const p = activeNavOrder.paso;
-  toggleDone(p, true);
-  if (navVoiceEnabled && 'speechSynthesis' in window) {
-    navVoiceLastAt = 0;
-    speakNavText('Paso ' + p + ' marcada realizada.', true);
-  }
+  openProgressModal('all', activeNavOrder.paso);
 };
 
 window.stopInPageNavigation = function(fromPop) {
@@ -3596,6 +3670,7 @@ function fitRoute() {
 }
 
 let progressTab = 'all';
+let progFocusPaso = null;
 let progDirty = false;
 let progSavedAt = '';
 try {
@@ -3623,8 +3698,20 @@ function focusOrderFromChecklist(paso) {
   closeProgressModal();
   focusOrder(paso);
 }
-function openProgressModal(tab) {
-  if (tab) progressTab = tab;
+function openProgressModal(tab, focusPaso) {
+  if (typeof tab === 'number' && (focusPaso === undefined || focusPaso === null)) {
+    focusPaso = tab;
+    tab = 'all';
+  }
+  if (focusPaso !== undefined && focusPaso !== null) {
+    progFocusPaso = focusPaso;
+    progressTab = 'all';
+    const qInp = document.getElementById('progSearchInp');
+    if (qInp) qInp.value = '';
+  } else {
+    progFocusPaso = null;
+    if (tab) progressTab = tab;
+  }
   const pm = document.getElementById('progressModal');
   if (!pm) return;
   renderProgressModal();
@@ -3632,6 +3719,7 @@ function openProgressModal(tab) {
   appHistory.push('progress', () => closeProgressModal(true));
 }
 function closeProgressModal(fromPop) {
+  progFocusPaso = null;
   const pm = document.getElementById('progressModal');
   if (pm) pm.classList.remove('open');
   if (!fromPop) appHistory.popFromUi('progress');
@@ -3724,14 +3812,15 @@ function renderProgressModal() {
       ? (`✅ Realizada / Ejecutada` + (dAt ? ` · ${escHtml(dAt)}` : ''))
       : (`⏳ Pendiente` + (dM !== null ? ` · ${formatDist(dM)}` : ''));
     const addrTxt = `${escHtml(o.direccion)}${o.barrio ? (' · ' + escHtml(o.barrio)) : ''}`;
+    const isFocus = (progFocusPaso !== null && o.paso === progFocusPaso);
     const btnCls = isD ? 'undo' : 'do';
-    const btnTxt = isD ? '↩ Desmarcar' : '✅ Marcar';
+    const btnTxt = isD ? '↩ Desmarcar' : (isFocus ? '✅ Confirmar #' + o.paso : '✅ Marcar');
     return `
-      <div class="mark-row ${isD ? 'done' : ''}" style="border-left-color:${bCol}">
+      <div class="mark-row ${isD ? 'done' : ''}${isFocus ? ' target-focus' : ''}" data-paso="${o.paso}" style="border-left-color:${bCol}">
         <div class="mark-row-left" onclick="focusOrderFromChecklist(${o.paso})" title="Toca para ver en el mapa">
           <div class="mark-row-top">
             <span class="mark-step" style="background:${stepBg}">Paso #${o.paso}</span>
-            <span class="mark-status ${isD ? 'ok' : 'pend'}">${statTxt}</span>
+            <span class="mark-status ${isD ? 'ok' : 'pend'}">${isFocus ? '👇 Paso seleccionado · ' : ''}${statTxt}</span>
           </div>
           <div class="mark-addr">📍 ${addrTxt}</div>
         </div>
@@ -3740,7 +3829,14 @@ function renderProgressModal() {
         </div>
       </div>`;
   }).join('');
-  bodyEl.scrollTop = prevScroll;
+  if (progFocusPaso !== null) {
+    const focusEl = bodyEl.querySelector(`.mark-row[data-paso="${progFocusPaso}"]`);
+    if (focusEl && typeof focusEl.scrollIntoView === 'function') {
+      requestAnimationFrame(() => focusEl.scrollIntoView({ block: 'center', behavior: 'auto' }));
+    }
+  } else {
+    bodyEl.scrollTop = prevScroll;
+  }
 }
 function openGuideModal() {
   const gm = document.getElementById('guideModal');
@@ -3797,11 +3893,12 @@ const _indSheetCtrl = initMobileSheet({
   isNavPaused: () => activeNavPaused,
   onFocusOrder: (_, p) => focusOrder(p),
   onNavigateOrder: (p) => startInPageNavigation(p),
+  onStepOrderDelta: (p, d) => stepRouteDelta(p, d),
   onFullRoute: () => showFullRouteOverview(),
   getTrailInfo: () => ({ km: calcTrailKm(trailPts), count: trailPts.length }),
   getUserLatLng: () => (window.getLastGpsLatLng ? window.getLastGpsLatLng() : null),
   getNearestPending: () => {
-    if (selectedPaso !== null && markerByPaso[selectedPaso] && !isDoneVal(doneMap[selectedPaso])) {
+    if (selectedPaso !== null && markerByPaso[selectedPaso]) {
       return markerByPaso[selectedPaso]._order;
     }
     return (window.getNearestPendingInfo ? window.getNearestPendingInfo().order : null);

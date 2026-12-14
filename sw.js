@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mapas-scr-offline-v3';
+const CACHE_NAME = 'mapas-scr-offline-v8';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
