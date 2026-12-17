@@ -712,6 +712,7 @@
     .gms-peek-hist.pago { color: #137333; }
     .gms-peek-btns { display: flex; gap: 5px; flex-shrink: 0; }
     .gms-big-3row { display: flex; gap: 5px; width: 100%; align-items: stretch; margin-top: 3px; }
+    .gms-big-2row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; align-items: stretch; margin-top: 4px; }
     .gms-big-act {
       flex: 1; min-width: 0; border-radius: 12px; min-height: 36px; padding: 4px 5px;
       border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a;
@@ -1037,7 +1038,7 @@
         <label class="layer-chk"><input type="checkbox" id="lyCorte" checked onchange="syncLayers()"/><span class="dot" style="background:#C2185B"></span>Cortes<span class="cnt-pill">8</span></label>
         <label class="layer-chk"><input type="checkbox" id="lyRecox" checked onchange="syncLayers()"/><span class="dot" style="background:#188038"></span>Reconexión<span class="cnt-pill">7</span></label>
         <label class="layer-chk"><input type="checkbox" id="lyAlertsOnly" onchange="syncLayers()"/><span class="dot" style="background:#f57f17"></span>Solo Alertas<span class="cnt-pill">7</span></label>
-        <label class="layer-chk"><input type="checkbox" id="lyRoute" checked onchange="syncLayers()"/><span class="dot" style="background:#1a73e8"></span>Ruta Paso→N</label>
+        <label class="layer-chk"><input type="checkbox" id="lyRoute" onchange="syncLayers()"/><span class="dot" style="background:#1a73e8"></span>Trazos ruta</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyTrail" checked onchange="syncLayers()"/>👣 Mi recorrido hoy (<span id="trailKmLbl">0.0 km</span> · donde estuve)</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyLabels" onchange="toggleLabels(this.checked)"/>📍 Direcciones en Mapa (solo al señalar por defecto)</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyHideDone" onchange="syncLayers()"/>👁️ Ocultar órdenes ya ejecutadas (✓)</label>
@@ -1056,9 +1057,9 @@
     </div>
     <div class="sb-list" id="stopList"></div>
   </aside>
-  <main class="map-wrap sheet-is-peek">
+  <main class="map-wrap sheet-is-peek top-retracted">
     <div id="map"></div>
-    <div class="gmaps-top-wrap" id="gmapsTopWrap">
+    <div class="gmaps-top-wrap top-retracted" id="gmapsTopWrap">
       <div class="gmaps-nav-hud" id="navHud">
         <div class="nav-hud-dir"><span id="navHudArrow">⬆️</span><span class="nav-hud-dist" id="navHudDist">--</span></div>
         <div class="nav-hud-txt">
@@ -1076,72 +1077,39 @@
           <div class="pan-sub" id="panoramicSub">Vista panorámica</div>
         </div>
         <div class="pan-acts">
-          <button type="button" class="pan-btn nav" id="btnPanNav" onclick="exitPanoramicAndNav()">🧭 Enrutar</button>
           <button type="button" class="pan-btn gmaps" id="btnPanAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps">🗺️ PREFIERO GOOGLE MAPS</button>
-          <button type="button" class="pan-btn back" onclick="setPanoramicMode(false)">◀ Menú</button>
+          <button type="button" class="pan-btn back" onclick="setPanoramicMode(false)">◀ Volver</button>
         </div>
       </div>
       <div class="gmaps-search-pill">
         <button class="gmaps-menu-btn" onclick="toggleSidebar()" title="Lista de ruta (15)">☰</button>
         <input type="text" id="topSearchBox" class="gmaps-search-inp" placeholder="Buscar cliente, titular, medidor, dir..." autocomplete="off"/>
-        <button type="button" class="gmaps-top-done-pill" id="doneTopPill" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada">✅ 0/15</button>
         <button type="button" class="gmaps-clear-btn" id="topSearchClr" onclick="clearTopSearch()" title="Limpiar búsqueda">✕</button>
       </div>
       <div class="nav-quick-strip">
-        <button type="button" class="nav-done-btn" id="btnNavMarkDone" onclick="markActiveNavExecuted()" title="Marcar esta parada como ejecutada / realizada">✅ REALIZADA</button>
         <button type="button" class="nav-gmaps-btn" id="btnNavAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado)">🗺️ PREFIERO GOOGLE MAPS</button>
         <button type="button" class="nav-day-route-btn" id="btnNavDayRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver todas las paradas de la ruta del día">🛣️ RUTA (15)</button>
       </div>
       <div class="top-menu-body" id="topMenuBody">
-        <div class="gmaps-dual-cta">
-          <button type="button" class="gmaps-quick-nav" id="btnQuickNav" onclick="startQuickNavigation()" title="Iniciar ruta paso a paso estilo Google Maps dentro de este mapa">
-            <span class="qnav-left"><span class="qnav-lbl">▶ INICIAR · #1</span><span class="qnav-sub">Sugiere paso más cercano</span></span>
-            <span class="qnav-tag">IR ▶</span>
-          </button>
-          <button type="button" class="gmaps-app-maps-btn" id="btnAppGmaps" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado aquí)">
-            <span class="gapp-lbl">🗺️ PREFIERO GOOGLE MAPS</span>
-            <span class="gapp-sub" id="gappSubLbl">Llévame allá · Atrás vuelve ▶</span>
-          </button>
-        </div>
-        <div class="top-quick-utils">
-          <button type="button" class="offline-big-btn" id="btnOffline" onclick="saveMapOffline(DATA.orders)" title="Toca aquí antes de salir para guardar el mapa y verlo sin datos móviles">📥 GUARDAR PARA VER SIN DATOS</button>
-          <button type="button" class="top-autorot-btn" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Activar o desactivar giro automático suave del mapa en la dirección que vas">🧭 AUTO GIRO: ON</button>
-        </div>
-        <div class="step-slot-bar" id="stepSlotBar">
-          <span class="step-slot-badge" id="stepSlotBadge">PASO #1</span>
-          <select id="stepSelectorBox" class="step-slot-select" onchange="selectStepFromCasillero(this.value)" title="Casillero de pasos: muestra tu paso actual y te deja saltar al sugerido por ubicación o a cualquier paso de la ruta"></select>
-          <button type="button" class="near-jump-pill" id="casilleroNearBtn" onclick="focusNearestPendingStop()" title="Ir al paso pendiente más cercano a tu ubicación actual">⭐ Más cercano</button>
-        </div>
-        <button type="button" class="near-suggest-pill" id="nearSuggestPill" onclick="focusNearestPendingStop()"></button>
-        <div class="gmaps-compact-strip">
-          <button type="button" class="gmaps-view-route-btn" id="btnViewRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver toda la ruta del día y paradas">
-            <span class="vroute-main">🛣️ RUTA DEL DÍA</span>
-            <span class="vroute-sub">15 PARADAS</span>
-          </button>
-          <button type="button" class="realizadas-top-btn" id="btnRealizadasTop" onclick="openProgressModal()" title="Marcar o desmarcar ruta realizada / ejecutada y guardar">✅ MARCAR RUTA 0/15</button>
-          <button type="button" class="top-more-btn" id="btnTopMore" onclick="toggleTopMoreTools()" title="Abrir u ocultar Voz, Direcciones, Tabla y Colores">⚙️ MÁS ▾</button>
-        </div>
-        <div class="top-more-drawer" id="topMoreDrawer">
-          <div class="gmaps-voice-row">
-            <button type="button" class="voice-big-btn" id="btnVoiceTop" onclick="toggleNavVoice()" title="Activar o desactivar indicaciones por voz">🔊 VOZ: ACTIVA</button>
-          </div>
-          <div class="gmaps-chips">
-            <button class="toggle-sb-btn" id="btnGuideHelp" onclick="openGuideModal()" title="Ver para qué sirve cada botón y pestaña">❓ Ayuda</button>
-            <button class="toggle-sb-btn" id="btnTopLabels" onclick="cycleLabelMode()" title="Solo puntos y # paso; dirección al tocar o activar aquí">🏷️ Solo # paso</button>
-            <button class="toggle-sb-btn" onclick="openDataTable()" title="Lista completa de clientes, medidores, deudas y direcciones">📊 Tabla</button>
-            <a class="toggle-sb-btn" style="text-decoration:none;background:#e6f4ea;color:#137333;border-color:#81c995" href="07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO_excel.html" target="_blank" title="Abrir planilla visual estilo Excel con solo tus órdenes">📊 Mi Excel</a>
-            <button class="toggle-sb-btn active" id="btnLegend" onclick="toggleLegend()" title="Mostrar / ocultar significado de colores">📌 Colores</button>
-          </div>
+        <button type="button" class="gmaps-app-maps-btn" id="btnAppGmaps" style="width:100%" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps (al darle Atrás vuelves guardado aquí)">
+          <span class="gapp-lbl">🗺️ PREFIERO GOOGLE MAPS</span>
+          <span class="gapp-sub" id="gappSubLbl">Llévame allá · Atrás vuelve ▶</span>
+        </button>
+        <div class="gmaps-chips">
+          <button class="toggle-sb-btn" id="btnViewRoute" onclick="showFullRouteOverview()" title="Alejar el mapa para ver toda la ruta del día">🛣️ Ruta del día</button>
+          <button class="toggle-sb-btn" id="btnOffline" onclick="saveMapOffline(DATA.orders)" title="Guardar mapa para ver sin datos">📥 Sin datos</button>
+          <button class="toggle-sb-btn" id="btnTopLabels" onclick="cycleLabelMode()" title="Solo puntos y # paso; dirección al tocar o activar aquí">🏷️ Solo # paso</button>
+          <button class="toggle-sb-btn" onclick="openDataTable()" title="Lista completa de clientes, medidores, deudas y direcciones">📊 Tabla</button>
+          <a class="toggle-sb-btn" style="text-decoration:none;background:#e6f4ea;color:#137333;border-color:#81c995" href="07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO_excel.html" target="_blank" title="Abrir planilla visual estilo Excel con solo tus órdenes">📊 Mi Excel</a>
+          <button class="toggle-sb-btn" id="btnLegend" onclick="toggleLegend()" title="Mostrar / ocultar significado de colores">📌 Colores</button>
         </div>
       </div>
       <div class="top-retract-bar" id="topRetractBar">
-        <button type="button" class="top-retract-btn" id="btnToggleTopMenu" onclick="toggleTopMenuCollapse()" title="Ocultar botones superiores para ver mejor el mapa">🔼 OCULTAR MENÚ</button>
-        <button type="button" class="top-mini-pill offline top-mini-only" id="btnMiniOffline" onclick="saveMapOffline(DATA.orders)" title="Guardar mapa para ver sin datos">📥 Sin datos</button>
-        <button type="button" class="top-mini-pill rot-on top-mini-only" id="btnMiniAutoRot" onclick="toggleAutoRotate()" title="Activar o desactivar auto giro">🧭 ON</button>
-        <button type="button" class="top-mini-pill nav-go top-mini-only" id="btnMiniStartNav" onclick="startQuickNavigation()" title="Iniciar ruta">▶ #1</button>
+        <button type="button" class="top-retract-btn" id="btnToggleTopMenu" onclick="toggleTopMenuCollapse()" title="Abrir u ocultar menú superior">🔽 VER MENÚ</button>
+        <button type="button" class="top-mini-pill top-mini-only" style="background:#111827;color:#fff;border-color:#fbbc04" onclick="openTargetInGoogleMapsApp()" title="Prefiero navegar en Google Maps">🗺️ PREFIERO GOOGLE MAPS</button>
       </div>
     </div>
-    <div class="legend-box" id="legendBox">
+    <div class="legend-box hidden" id="legendBox">
       <div class="legend-hdr">
         <span>📌 Convenciones</span>
         <span style="cursor:pointer;font-size:13px;padding:0 2px" onclick="toggleLegend()">✕</span>
@@ -1151,7 +1119,7 @@
       <div class="legend-item"><span class="leg-pin" style="background:#f57f17;border-color:#fff59d"></span>Novedad GPS (No coincide / Sin GPS)</div>
       
       <div class="legend-item"><span class="leg-pin leg-done">✓</span>Ejecutada / Visitada OK</div>
-      <div class="legend-item"><span class="leg-line" style="background:#C2185B"></span>Ruta Programada (1 → 15)</div>
+      <div class="legend-item" id="legRouteItem" style="display:none"><span class="leg-line" style="background:#C2185B"></span>Ruta Programada (1 → 15)</div>
       <div class="legend-item"><span class="leg-line" style="background:#00897b"></span>Tu recorrido real hoy (donde estuviste)</div>
       <div style="margin-top:5px;padding-top:4px;border-top:1px solid #eee;font-size:10px;color:#5f6368">👆 Toca un pin para ver los datos, navegar en el mapa o marcar <b>OK (✓)</b>.</div>
     </div>
@@ -2545,9 +2513,6 @@ function initMobileSheet(cfg) {
     const dTag = (userLL && typeof haversineMeters === 'function')
       ? ` · ${formatDist(haversineMeters(userLL[0], userLL[1], ord.disp_lat, ord.disp_lon))}`
       : '';
-    const quickAct = (isNavActive && !isPaused)
-      ? `<button type="button" class="gms-mini-qbtn" onclick="event.stopPropagation(); if(typeof openProgressModal==='function'){openProgressModal('all', ${ord.paso});}else{window._gmsCtrl.markOrder(${ord.paso}, true);}" title="Marcar Paso #${ord.paso} realizada">✅ OK</button>`
-      : `<button type="button" class="gms-mini-qbtn nav" onclick="event.stopPropagation(); window._gmsCtrl.navigateOrder(${ord.paso})" title="Iniciar ruta al Paso #${ord.paso}">▶ IR</button>`;
     sheet.innerHTML = `
       <div class="gms-mini-bar" onclick="window._gmsCtrl.expandFromMini()" title="Toca para expandir el menú inferior">
         <div class="gms-mini-left">
@@ -2557,7 +2522,6 @@ function initMobileSheet(cfg) {
           <div class="gms-mini-t2">${escHtml(ord.cliente)}${ord.nombre ? (' · ' + escHtml(ord.nombre)) : ''}${dTag} · <span class="gms-mini-deuda">${fmtCop(ord.deuda)}</span></div>
         </div>
         <div class="gms-mini-acts">
-          ${quickAct}
           <button type="button" class="gms-mini-expand-btn" onclick="event.stopPropagation(); window._gmsCtrl.expandFromMini()" title="Expandir botones del paso">🔼 MENÚ</button>
         </div>
       </div>`;
@@ -2589,12 +2553,7 @@ function initMobileSheet(cfg) {
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${navO.paso})" style="cursor:pointer">
           ${tdcPill} · 📍 <b>${escHtml(navO.direccion)}</b>${navO.barrio ? (' · ' + escHtml(navO.barrio)) : ''} · Med: <b>${escHtml(navO.medidor)}</b>
         </div>
-        ${buildStepArrowsHtml(navO.paso)}
-        <div class="gms-big-3row">
-          <button type="button" id="btnSheetVerDest" class="gms-big-act dest" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview(${navO.paso})" title="Alternar 3 vistas hacia el destino">
-            <span class="act-ico">🎯</span>
-            <span class="act-txt">VER DESTINO (1/3)</span>
-          </button>
+        <div class="gms-big-2row">
           <button type="button" class="gms-big-act ficha" onclick="window._gmsCtrl.openOrder(${navO.paso})" title="Ver ficha completa del cliente">
             <span class="act-ico">👤</span>
             <span class="act-txt">FICHA CLIENTE</span>
@@ -2604,8 +2563,6 @@ function initMobileSheet(cfg) {
             <span class="act-txt">RUTA DEL DÍA</span>
           </button>
         </div>
-        ${pausedActions}
-        <button type="button" class="gms-peek-done-big" id="btnPeekDone" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${navO.paso});}else{window._gmsCtrl.markOrder(${navO.paso}, true);}">✅ MARCAR EJECUTADA / REALIZADA (#${navO.paso})</button>
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
   };
@@ -2654,10 +2611,6 @@ function initMobileSheet(cfg) {
     const distTag = (userLL && typeof haversineMeters === 'function')
       ? `<span class="dist-near-tag">📍 ${formatDist(haversineMeters(userLL[0], userLL[1], nextOrder.disp_lat, nextOrder.disp_lon))}</span>`
       : '';
-    const isPeekDone = !!(doneMap && isDoneVal(doneMap[nextOrder.paso]));
-    const navQuickBtn = cfg.onNavigateOrder
-      ? `<button type="button" id="btnSheetStartNav" class="gms-big-start-btn" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ INICIAR #${nextOrder.paso}</button>`
-      : '';
     sheet.innerHTML = `
       <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" title="Ver ficha completa o Ocultar">
         <span class="gms-handle-hint">▲ Ficha #${nextOrder.paso}</span>
@@ -2672,12 +2625,7 @@ function initMobileSheet(cfg) {
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" style="cursor:pointer">
           ${tdcPill} · 📍 <b>${escHtml(nextOrder.direccion)}</b>${nextOrder.barrio ? (' · ' + escHtml(nextOrder.barrio)) : ''} · <span class="gms-peek-hist ${hc}">Med: <b>${escHtml(nextOrder.medidor)}</b></span>
         </div>
-        ${buildStepArrowsHtml(nextOrder.paso)}
-        <div class="gms-big-3row">
-          <button type="button" id="btnSheetVerDest" class="gms-big-act dest" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview(${nextOrder.paso})" title="Alternar 3 vistas al destino">
-            <span class="act-ico">🎯</span>
-            <span class="act-txt">VER DESTINO (1/3)</span>
-          </button>
+        <div class="gms-big-2row">
           <button type="button" class="gms-big-act ficha" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" title="Ver ficha completa del cliente">
             <span class="act-ico">👤</span>
             <span class="act-txt">FICHA CLIENTE</span>
@@ -2686,12 +2634,6 @@ function initMobileSheet(cfg) {
             <span class="act-ico">🛣️</span>
             <span class="act-txt">RUTA DEL DÍA</span>
           </button>
-        </div>
-        <div class="gms-peek-acts2">
-          ${nextOrder && !isCuentaNueva300(nextOrder) && (cfg.allowDone || nextOrder.gps_url) ? `<button class="gms-mini-pill" style="flex:0.86;min-height:41px;background:#111827;color:#fff;border:1.5px solid #fbbc04;font-weight:900;font-size:10px" onclick="if(typeof openTargetInGoogleMapsApp==='function'){openTargetInGoogleMapsApp(${nextOrder.paso});}else{window.open('${escHtml(nextOrder.gps_url)}','_blank','noopener');}" title="Prefiero navegar en Google Maps">🗺️ MAPS</button>` : ''}
-          ${nextOrder && isCuentaNueva300(nextOrder) ? `<span class="gms-mini-pill" style="flex:0.95;min-height:41px;background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b;font-weight:900;font-size:10px;display:flex;align-items:center;justify-content:center;text-align:center">📋 CTA NUEVA · DATOS INST.</span>` : ''}
-          ${navQuickBtn}
-          ${cfg.allowDone ? `<button type="button" class="gms-mini-pill ok" id="btnPeekDone" style="flex:0.94;min-height:41px;font-weight:900;font-size:10px;${isPeekDone ? 'background:#e37400;border-color:#e37400' : ''}" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${nextOrder.paso});}else{window._gmsCtrl.markOrder(${nextOrder.paso}, ${!isPeekDone});}">${isPeekDone ? '✓ CASILLERO #' + nextOrder.paso : '✅ REALIZADA #' + nextOrder.paso}</button>` : ''}
         </div>
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
@@ -2707,12 +2649,8 @@ function initMobileSheet(cfg) {
     const idx = cfg.orders.indexOf(o);
     const prevO = idx > 0 ? cfg.orders[idx - 1] : null;
     const nextO = (idx >= 0 && idx < cfg.orders.length - 1) ? cfg.orders[idx + 1] : null;
-    const navPill = cfg.onNavigateOrder
-      ? `<button class="gms-act-pill nav" onclick="window._gmsCtrl.navigateOrder(${o.paso})">▶ Iniciar</button>`
-      : '';
-    const donePill = cfg.allowDone
-      ? `<button class="gms-act-pill done ${isDone ? 'is-done' : ''}" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${o.paso});}else{window._gmsCtrl.markOrder(${o.paso}, ${!isDone}, true);}">${isDone ? ('✓ Realizada' + (doneAt ? ' ' + doneAt : ' OK') + ' · Casillero') : '✅ MARCAR EN CASILLERO'}</button>`
-      : '';
+    const navPill = '';
+    const donePill = '';
     const listPill = cfg.allowDone
       ? `<button class="gms-act-pill sec" onclick="window._gmsCtrl.expandList()">📋 Lista (${cfg.orders.length})</button>`
       : '';
@@ -3009,11 +2947,11 @@ let trailPts = JSON.parse(localStorage.getItem(TRAIL_KEY) || '[]');
 const map = L.map('map', { preferCanvas: true, zoomControl: false, rotate: true, touchRotate: true, shiftKeyRotate: true, rotateControl: false, touchZoom: true, bounceAtZoomLimits: false, zoomSnap: 0.25, zoomDelta: 0.5 }).setView([4.335, -74.367], 14);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 const appHistory = initAppHistory(map);
-initRotateAndCompass(map, true);
+initRotateAndCompass(map, false);
 
 const corteLayer = L.layerGroup().addTo(map);
 const recoxLayer = L.layerGroup().addTo(map);
-const routeLayer = L.layerGroup().addTo(map);
+const routeLayer = L.layerGroup();
 const trailLayer = L.layerGroup().addTo(map);
 const smartNearLayer = L.layerGroup().addTo(map);
 const navRouteLayer = L.layerGroup().addTo(map);
@@ -3814,15 +3752,14 @@ function updateQuickNavBtn() {
   const miniNav = document.getElementById('btnMiniStartNav');
   const nearPill = document.getElementById('nearSuggestPill');
   const gappSub = document.getElementById('gappSubLbl');
-  if (!btn) return;
-  const lbl = btn.querySelector('.qnav-lbl');
-  const sub = btn.querySelector('.qnav-sub');
-  const tag = btn.querySelector('.qnav-tag');
+  const lbl = btn ? btn.querySelector('.qnav-lbl') : null;
+  const sub = btn ? btn.querySelector('.qnav-sub') : null;
+  const tag = btn ? btn.querySelector('.qnav-tag') : null;
   const near = window.getNearestPendingInfo();
   const gps = (window.getLastGpsLatLng && window.getLastGpsLatLng()) || null;
 
   if (activeNavOrder && activeNavPaused) {
-    btn.classList.add('resuming');
+    if (btn) btn.classList.add('resuming');
     const dirP = activeNavOrder.direccion ? activeNavOrder.direccion.slice(0, 22) : 'Navegación guardada';
     if (lbl) lbl.textContent = `▶ RETOMAR · #${activeNavOrder.paso}`;
     if (sub) sub.textContent = dirP;
@@ -3834,7 +3771,7 @@ function updateQuickNavBtn() {
     refreshSmartNearestVisuals(false);
     return;
   }
-  btn.classList.remove('resuming');
+  if (btn) btn.classList.remove('resuming');
   const doneAll = (DATA.orders || []).length > 0 && DATA.orders.every(o => isDoneVal(doneMap[o.paso]));
   if (doneAll) {
     if (lbl) lbl.textContent = '🏁 RUTA COMPLETADA';
@@ -4073,7 +4010,6 @@ function showFullRouteOverview() {
   setPanoramicMode(true);
   const sb = document.getElementById('sidebar');
   if (sb && window.innerWidth <= 720) sb.classList.add('collapsed');
-  const lr = document.getElementById('lyRoute'); if (lr && !lr.checked) lr.checked = true;
   const lt = document.getElementById('lyTrail'); if (lt && !lt.checked) lt.checked = true;
   const lh = document.getElementById('lyHideDone'); if (lh && lh.checked) lh.checked = false;
   if (window._gmsCtrl) window._gmsCtrl.retractToMini(true);
@@ -4228,6 +4164,8 @@ function syncLayers() {
 
   if (showRoute) { if (!map.hasLayer(routeLayer)) map.addLayer(routeLayer); }
   else { if (map.hasLayer(routeLayer)) map.removeLayer(routeLayer); }
+  const legRouteEl = document.getElementById('legRouteItem');
+  if (legRouteEl) legRouteEl.style.display = showRoute ? '' : 'none';
 
   if (showTrail) { if (!map.hasLayer(trailLayer)) map.addLayer(trailLayer); }
   else { if (map.hasLayer(trailLayer)) map.removeLayer(trailLayer); }

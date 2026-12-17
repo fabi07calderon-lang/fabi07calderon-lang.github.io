@@ -712,6 +712,7 @@
     .gms-peek-hist.pago { color: #137333; }
     .gms-peek-btns { display: flex; gap: 5px; flex-shrink: 0; }
     .gms-big-3row { display: flex; gap: 5px; width: 100%; align-items: stretch; margin-top: 3px; }
+    .gms-big-2row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; align-items: stretch; margin-top: 4px; }
     .gms-big-act {
       flex: 1; min-width: 0; border-radius: 12px; min-height: 36px; padding: 4px 5px;
       border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a;
@@ -1037,7 +1038,7 @@
         <label class="layer-chk"><input type="checkbox" id="lyCorte" checked onchange="applyFilters()"/><span class="dot" style="background:#d32f2f"></span>Cortes<span class="cnt-pill">240</span></label>
         <label class="layer-chk"><input type="checkbox" id="lyRecox" checked onchange="applyFilters()"/><span class="dot" style="background:#188038"></span>Reconexión<span class="cnt-pill">23</span></label>
         <label class="layer-chk"><input type="checkbox" id="lyAlertsOnly" onchange="applyFilters()"/><span class="dot" style="background:#f57f17"></span>Solo Alertas<span class="cnt-pill">109</span></label>
-        <label class="layer-chk"><input type="checkbox" id="lyRoutes" checked onchange="toggleRoutesLayer()"/><span class="dot" style="background:#1a73e8"></span>Rutas TSP</label>
+        <label class="layer-chk"><input type="checkbox" id="lyRoutes" onchange="toggleRoutesLayer()"/><span class="dot" style="background:#1a73e8"></span>Trazos rutas</label>
         <label class="layer-chk" style="grid-column:span 2;"><input type="checkbox" id="lyLabels" onchange="toggleLabels(this.checked)"/>📍 Mostrar Direcciones en Mapa (Dir · Cli · Deuda)</label>
       </div>
     </div>
@@ -1069,9 +1070,9 @@
       <div id="layerList"></div>
     </div>
   </aside>
-  <main class="map-wrap sheet-is-closed is-general-map">
+  <main class="map-wrap sheet-is-closed is-general-map top-retracted">
     <div id="map"></div>
-    <div class="gmaps-top-wrap" id="gmapsTopWrap">
+    <div class="gmaps-top-wrap top-retracted" id="gmapsTopWrap">
       <div class="gmaps-search-pill">
         <button class="gmaps-menu-btn" onclick="toggleSidebar()" title="Cuadrillas (12)">☰</button>
         <input type="text" id="topSearchBox" class="gmaps-search-inp" placeholder="Buscar cliente, titular, técnico, dir..." autocomplete="off"/>
@@ -1081,21 +1082,17 @@
       <div class="top-menu-body" id="topMenuBody">
         <button type="button" class="offline-big-btn" id="btnOffline" onclick="saveMapOffline(DATA.orders)" title="Toca aquí antes de salir para guardar el mapa y verlo sin datos móviles">📥 GUARDAR PARA VER SIN DATOS</button>
         <div class="gmaps-chips">
-          <button class="toggle-sb-btn" onclick="openGuideModal()" title="Ver para qué sirve cada botón">❓ Ayuda</button>
-          <button class="toggle-sb-btn" id="btnAutoRotate" onclick="toggleAutoRotate()" title="Activar giro automático suave del mapa">🧭 ACTIVAR AUTO GIRO</button>
-          <button class="toggle-sb-btn" onclick="fitVisible()" title="Ver todas las cuadrillas y rutas">🛣️ Ver toda la ruta</button>
+          <button class="toggle-sb-btn" onclick="fitVisible()" title="Ver todas las cuadrillas">🛣️ Ver toda la ruta</button>
           <button class="toggle-sb-btn" id="btnTopLabels" onclick="toggleLabelsTop()" title="Solo puntos por defecto; mostrar direcciones al pulsar">📍 Direcciones: OFF</button>
           <button class="toggle-sb-btn" onclick="openDataTable()" title="Lista completa de clientes y deudas">📊 Tabla (lista)</button>
-          <button class="toggle-sb-btn active" id="btnLegend" onclick="toggleLegend()" title="Mostrar / ocultar significado de colores">📌 Colores</button>
+          <button class="toggle-sb-btn" id="btnLegend" onclick="toggleLegend()" title="Mostrar / ocultar significado de colores">📌 Colores</button>
         </div>
       </div>
       <div class="top-retract-bar" id="topRetractBar">
-        <button type="button" class="top-retract-btn" id="btnToggleTopMenu" onclick="toggleTopMenuCollapse()" title="Ocultar botones superiores para ver mejor el mapa">🔼 OCULTAR MENÚ</button>
-        <button type="button" class="top-mini-pill offline top-mini-only" id="btnMiniOffline" onclick="saveMapOffline(DATA.orders)" title="Guardar mapa para ver sin datos">📥 Sin datos</button>
-        <button type="button" class="top-mini-pill top-mini-only" id="btnMiniAutoRot" onclick="toggleAutoRotate()" title="Activar o desactivar auto giro">🧭 OFF</button>
+        <button type="button" class="top-retract-btn" id="btnToggleTopMenu" onclick="toggleTopMenuCollapse()" title="Abrir u ocultar menú superior">🔽 VER MENÚ</button>
       </div>
     </div>
-    <div class="legend-box" id="legendBox">
+    <div class="legend-box hidden" id="legendBox">
       <div class="legend-hdr">
         <span>📌 Convenciones</span>
         <span style="cursor:pointer;font-size:13px;padding:0 2px" onclick="toggleLegend()">✕</span>
@@ -1105,7 +1102,7 @@
       <div class="legend-item"><span class="leg-pin" style="background:#188038;border-color:#b9f6ca"></span>Reconexión</div>
       <div class="legend-item"><span class="leg-pin" style="background:#f57f17;border-color:#fff59d"></span>Novedad GPS (No coincide / Sin GPS)</div>
       <div class="legend-item"><span class="leg-pin" style="background:#7b1fa2;border-color:#e1bee7"></span>Cliente Externo Buscado (Reconexión)</div>
-      <div class="legend-item"><span class="leg-line" style="background:#1976d2"></span>Ruta Programada por Cuadrilla</div>
+      <div class="legend-item" id="legRoutesItem" style="display:none"><span class="leg-line" style="background:#1976d2"></span>Ruta Programada por Cuadrilla</div>
       <div style="margin-top:5px;padding-top:4px;border-top:1px solid #eee;font-size:10px;color:#5f6368">👆 Toca cualquier pin para ver todos los datos de la orden y abrir GPS.</div>
     </div>
     <div class="offline-toast" id="offlineToast"></div>
@@ -2474,9 +2471,6 @@ function initMobileSheet(cfg) {
     const dTag = (userLL && typeof haversineMeters === 'function')
       ? ` · ${formatDist(haversineMeters(userLL[0], userLL[1], ord.disp_lat, ord.disp_lon))}`
       : '';
-    const quickAct = (isNavActive && !isPaused)
-      ? `<button type="button" class="gms-mini-qbtn" onclick="event.stopPropagation(); if(typeof openProgressModal==='function'){openProgressModal('all', ${ord.paso});}else{window._gmsCtrl.markOrder(${ord.paso}, true);}" title="Marcar Paso #${ord.paso} realizada">✅ OK</button>`
-      : `<button type="button" class="gms-mini-qbtn nav" onclick="event.stopPropagation(); window._gmsCtrl.navigateOrder(${ord.paso})" title="Iniciar ruta al Paso #${ord.paso}">▶ IR</button>`;
     sheet.innerHTML = `
       <div class="gms-mini-bar" onclick="window._gmsCtrl.expandFromMini()" title="Toca para expandir el menú inferior">
         <div class="gms-mini-left">
@@ -2486,7 +2480,6 @@ function initMobileSheet(cfg) {
           <div class="gms-mini-t2">${escHtml(ord.cliente)}${ord.nombre ? (' · ' + escHtml(ord.nombre)) : ''}${dTag} · <span class="gms-mini-deuda">${fmtCop(ord.deuda)}</span></div>
         </div>
         <div class="gms-mini-acts">
-          ${quickAct}
           <button type="button" class="gms-mini-expand-btn" onclick="event.stopPropagation(); window._gmsCtrl.expandFromMini()" title="Expandir botones del paso">🔼 MENÚ</button>
         </div>
       </div>`;
@@ -2518,12 +2511,7 @@ function initMobileSheet(cfg) {
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${navO.paso})" style="cursor:pointer">
           ${tdcPill} · 📍 <b>${escHtml(navO.direccion)}</b>${navO.barrio ? (' · ' + escHtml(navO.barrio)) : ''} · Med: <b>${escHtml(navO.medidor)}</b>
         </div>
-        ${buildStepArrowsHtml(navO.paso)}
-        <div class="gms-big-3row">
-          <button type="button" id="btnSheetVerDest" class="gms-big-act dest" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview(${navO.paso})" title="Alternar 3 vistas hacia el destino">
-            <span class="act-ico">🎯</span>
-            <span class="act-txt">VER DESTINO (1/3)</span>
-          </button>
+        <div class="gms-big-2row">
           <button type="button" class="gms-big-act ficha" onclick="window._gmsCtrl.openOrder(${navO.paso})" title="Ver ficha completa del cliente">
             <span class="act-ico">👤</span>
             <span class="act-txt">FICHA CLIENTE</span>
@@ -2533,8 +2521,6 @@ function initMobileSheet(cfg) {
             <span class="act-txt">RUTA DEL DÍA</span>
           </button>
         </div>
-        ${pausedActions}
-        <button type="button" class="gms-peek-done-big" id="btnPeekDone" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${navO.paso});}else{window._gmsCtrl.markOrder(${navO.paso}, true);}">✅ MARCAR EJECUTADA / REALIZADA (#${navO.paso})</button>
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
   };
@@ -2583,10 +2569,6 @@ function initMobileSheet(cfg) {
     const distTag = (userLL && typeof haversineMeters === 'function')
       ? `<span class="dist-near-tag">📍 ${formatDist(haversineMeters(userLL[0], userLL[1], nextOrder.disp_lat, nextOrder.disp_lon))}</span>`
       : '';
-    const isPeekDone = !!(doneMap && isDoneVal(doneMap[nextOrder.paso]));
-    const navQuickBtn = cfg.onNavigateOrder
-      ? `<button type="button" id="btnSheetStartNav" class="gms-big-start-btn" onclick="window._gmsCtrl.navigateOrder(${nextOrder.paso})" title="Iniciar navegación tipo Google Maps">▶ INICIAR #${nextOrder.paso}</button>`
-      : '';
     sheet.innerHTML = `
       <div class="gms-handle-bar" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" title="Ver ficha completa o Ocultar">
         <span class="gms-handle-hint">▲ Ficha #${nextOrder.paso}</span>
@@ -2601,12 +2583,7 @@ function initMobileSheet(cfg) {
         <div class="gms-peek-r2" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" style="cursor:pointer">
           ${tdcPill} · 📍 <b>${escHtml(nextOrder.direccion)}</b>${nextOrder.barrio ? (' · ' + escHtml(nextOrder.barrio)) : ''} · <span class="gms-peek-hist ${hc}">Med: <b>${escHtml(nextOrder.medidor)}</b></span>
         </div>
-        ${buildStepArrowsHtml(nextOrder.paso)}
-        <div class="gms-big-3row">
-          <button type="button" id="btnSheetVerDest" class="gms-big-act dest" onclick="if(typeof previewNavRouteOverview==='function')previewNavRouteOverview(${nextOrder.paso})" title="Alternar 3 vistas al destino">
-            <span class="act-ico">🎯</span>
-            <span class="act-txt">VER DESTINO (1/3)</span>
-          </button>
+        <div class="gms-big-2row">
           <button type="button" class="gms-big-act ficha" onclick="window._gmsCtrl.openOrder(${nextOrder.paso})" title="Ver ficha completa del cliente">
             <span class="act-ico">👤</span>
             <span class="act-txt">FICHA CLIENTE</span>
@@ -2615,12 +2592,6 @@ function initMobileSheet(cfg) {
             <span class="act-ico">🛣️</span>
             <span class="act-txt">RUTA DEL DÍA</span>
           </button>
-        </div>
-        <div class="gms-peek-acts2">
-          ${nextOrder && !isCuentaNueva300(nextOrder) && (cfg.allowDone || nextOrder.gps_url) ? `<button class="gms-mini-pill" style="flex:0.86;min-height:41px;background:#111827;color:#fff;border:1.5px solid #fbbc04;font-weight:900;font-size:10px" onclick="if(typeof openTargetInGoogleMapsApp==='function'){openTargetInGoogleMapsApp(${nextOrder.paso});}else{window.open('${escHtml(nextOrder.gps_url)}','_blank','noopener');}" title="Prefiero navegar en Google Maps">🗺️ MAPS</button>` : ''}
-          ${nextOrder && isCuentaNueva300(nextOrder) ? `<span class="gms-mini-pill" style="flex:0.95;min-height:41px;background:#fef3c7;color:#92400e;border:1.5px solid #f59e0b;font-weight:900;font-size:10px;display:flex;align-items:center;justify-content:center;text-align:center">📋 CTA NUEVA · DATOS INST.</span>` : ''}
-          ${navQuickBtn}
-          ${cfg.allowDone ? `<button type="button" class="gms-mini-pill ok" id="btnPeekDone" style="flex:0.94;min-height:41px;font-weight:900;font-size:10px;${isPeekDone ? 'background:#e37400;border-color:#e37400' : ''}" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${nextOrder.paso});}else{window._gmsCtrl.markOrder(${nextOrder.paso}, ${!isPeekDone});}">${isPeekDone ? '✓ CASILLERO #' + nextOrder.paso : '✅ REALIZADA #' + nextOrder.paso}</button>` : ''}
         </div>
       </div>`;
     requestAnimationFrame(syncFabsToSheet);
@@ -2636,12 +2607,8 @@ function initMobileSheet(cfg) {
     const idx = cfg.orders.indexOf(o);
     const prevO = idx > 0 ? cfg.orders[idx - 1] : null;
     const nextO = (idx >= 0 && idx < cfg.orders.length - 1) ? cfg.orders[idx + 1] : null;
-    const navPill = cfg.onNavigateOrder
-      ? `<button class="gms-act-pill nav" onclick="window._gmsCtrl.navigateOrder(${o.paso})">▶ Iniciar</button>`
-      : '';
-    const donePill = cfg.allowDone
-      ? `<button class="gms-act-pill done ${isDone ? 'is-done' : ''}" onclick="if(typeof openProgressModal==='function'){openProgressModal('all', ${o.paso});}else{window._gmsCtrl.markOrder(${o.paso}, ${!isDone}, true);}">${isDone ? ('✓ Realizada' + (doneAt ? ' ' + doneAt : ' OK') + ' · Casillero') : '✅ MARCAR EN CASILLERO'}</button>`
-      : '';
+    const navPill = '';
+    const donePill = '';
     const listPill = cfg.allowDone
       ? `<button class="gms-act-pill sec" onclick="window._gmsCtrl.expandList()">📋 Lista (${cfg.orders.length})</button>`
       : '';
@@ -3980,7 +3947,7 @@ function setSelectedKey(newKey) {
 }
 
 DATA.cuadrillas.forEach(c => {
-  layerGroups[c.id] = { markers: L.layerGroup().addTo(map), route: L.layerGroup().addTo(map), visible: true, meta: c, orderList: [] };
+  layerGroups[c.id] = { markers: L.layerGroup().addTo(map), route: L.layerGroup(), visible: true, meta: c, orderList: [] };
 });
 
 DATA.orders.forEach(o => {
@@ -4103,6 +4070,8 @@ function toggleAllLayers(show) { document.querySelectorAll('#layerList input[typ
 function toggleRoutesLayer() {
   const show = document.getElementById('lyRoutes').checked;
   Object.values(layerGroups).forEach(b => { if (show && b.visible) map.addLayer(b.route); else map.removeLayer(b.route); });
+  const legEl = document.getElementById('legRoutesItem');
+  if (legEl) legEl.style.display = show ? '' : 'none';
 }
 function toggleLabels(show) {
   const cb = document.getElementById('lyLabels');
