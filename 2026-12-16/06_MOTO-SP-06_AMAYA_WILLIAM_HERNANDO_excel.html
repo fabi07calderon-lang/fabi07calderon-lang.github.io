@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-SP-06 · AMAYA WILLIAM HERNANDO · 2026-12-16</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #388E3C">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-SP-06 - AMAYA WILLIAM HERNANDO</div>
+        <div class="xl-sub">Moto · 2026-12-16 · SILVANIA · 24 órdenes · Deuda: $32.080.338</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (24)</button>
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/24 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-SP-06)</span>
+    <span id="lblVisibleCount">24 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-16_MOTO-SP-06";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MP SILVANIA LT 2 LA MARIA CONJ RESIDENCIAL PIEDRA", "cliente": "4410246", "medidor": "322749", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.401493,-74.388895", "cells": ["MP SILVANIA LT 2 LA MARIA CONJ RESIDENCIAL PIEDRA", "4410246", "322749.0", "5292084", "Reconexión", "$0", "PIEDRA GRANDE", "SILVANIA", "35", "517", "Ciclo 2 CO-Reconexion Masiva", "1035361024", "333789045", "Programable", "411 [14/12] > 433 [11/08] > 460 [11/07] > 411 [10/07]", "HISTORIAL REGULAR (411)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "121", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.399093", "-74.392286", "MSSVU03203", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "is_recox": true, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DG 10 NO 6 38", "cliente": "4045693", "medidor": "24822629", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.403375,-74.387807", "cells": ["DG 10 NO 6 38", "4045693", "24822629.0", "5045693", "Reconexión", "$0", "LOS ANDES", "SILVANIA", "35", "515", "Ciclo 2 CO-Reconexion Masiva", "1035347116", "333774640", "Enviado Al Campo", "411 [14/12] > 439 [25/11] > 439 [20/11] > 462 [13/08]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "29", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "AMAYA WILLIAM HERNANDO", "14/12/2026", "📍 Abrir GPS", "4.4033405", "-74.387828", "MSSVU12304", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CALLE 12 # 3 - 53 PISO 2", "cliente": "4139632", "medidor": "40519284", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.405471,-74.387328", "cells": ["CALLE 12 # 3 - 53 PISO 2", "4139632", "40519284.0", "5139632", "Reconexión", "$0", "LOS ANDES", "SILVANIA", "35", "515", "Ciclo 2 CO-Reconexion Masiva", "1035346940", "333774464", "Enviado Al Campo", "411 [14/12]", "HISTORIAL REGULAR (411)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "356", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "AMAYA WILLIAM HERNANDO", "14/12/2026", "📍 Abrir GPS", "4.4052845", "-74.387269", "MSSVU12304", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FCA EL PLACER VDA SANTA RITA", "cliente": "4598793", "medidor": "375111", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.400667,-74.375599", "cells": ["FCA EL PLACER VDA SANTA RITA", "4598793", "375111.0", "5322965", "Reconexión", "$0", "SANTA RITA BAJA", "SILVANIA", "35", "511", "Ciclo 2 CO-Reconexion Masiva", "1035360076", "333788372", "Enviado Al Campo", "411 [15/12] > 460 [20/11] > 411 [19/11]", "HISTORIAL REGULAR (411)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "75", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.40056483", "-74.375679", "MSSVV25639", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA SANTA RITA BAJA- SILVANIA", "cliente": "2553291", "medidor": "9944", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.400532,-74.367152", "cells": ["VDA SANTA RITA BAJA- SILVANIA", "2553291", "9944.0", "2553291", "Reconexión", "$0", "SANTA RITA BAJA", "SILVANIA", "35", "511", "Ciclo 2 CO-Reconexion Masiva", "1035361303", "333789329", "Programable", "411 [15/12] > 460 [24/10] > 411 [21/10] > 460 [27/07]", "HISTORIAL REGULAR (411)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "30", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.400532", "-74.367152", "MSSVV25639", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "is_recox": true, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "LT 4 EL ENCANTO VD SANTA RITA MP SILVANIA", "cliente": "270903154", "medidor": "22543281", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.41253725,-74.354187", "cells": ["LT 4 EL ENCANTO VD SANTA RITA MP SILVANIA", "270903154", "22543281.0", "7781255", "Reconexión", "$0", "SANTA RITA BAJA", "SILVANIA", "35", "512", "Ciclo 2 CO-Reconexion Masiva", "1035361137", "333789198", "Programable", "411 [15/12] > 750 [21/10] > 434 [27/07] > 750 [21/05]", "HISTORIAL REGULAR (411)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "181", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.41253725", "-74.354187", "MSSVV25638", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR COND LOS ALPES VDA PANA", "cliente": "4044755", "medidor": "32471", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.386642,-74.397738", "cells": ["DIR COND LOS ALPES VDA PANA", "4044755", "32471.0", "5044755", "Corte", "$45.173", "ALTO DE LA VIRGEN", "SILVANIA", "35", "513", "Ciclo 4 CO-Corte Masivo", "1035348018", "333777164", "Enviado Al Campo", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "55", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.38657783", "-74.397765", "MSSVU10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR CON.ALPES V.PANAMA L", "cliente": "4044760", "medidor": "8650486", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.386901,-74.3992", "cells": ["DIR CON.ALPES V.PANAMA L", "4044760", "8650486.0", "5044760", "Corte", "$137.402", "ALTO DE LA VIRGEN", "SILVANIA", "35", "513", "Ciclo 4 CO-Corte Masivo", "1035348412", "333776613", "Enviado Al Campo", "460 [19/11] > 411 [18/11] > 433 [21/10] > 433 [22/06]", "PAGO TARDÍO HABITUAL (433/422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "45", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.385999", "-74.396357", "MSSVU10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: Municipio difiere (Excel SILVANIA vs Maestro FUSAGASUGA) (ir por dirección física)", "direccion": "DIR PARADOR EL CACIQUE A", "cliente": "4096998", "medidor": "50336279", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=DIR+PARADOR+EL+CACIQUE+A%2C+SILVANIA%2C+Colombia", "cells": ["DIR PARADOR EL CACIQUE A", "4096998", "50336279.0", "5096998", "Corte", "$797.032", "MOLINO ROJO", "SILVANIA", "36", "519", "Ciclo 4 CO-Corte Masivo", "1035316695", "333739318", "Pre-asignado", "462 [25/09] > 488 [23/09] > 488 [21/09] > 488 [19/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "COORD. NO FIABLE: Municipio difiere (Excel SILVANIA vs Maestro FUSAGASUGA) (ir por dirección física)", "False", "False", "", "3", "210", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "AMAYA WILLIAM HERNANDO", "11/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSSVU12", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VEREDA SANTA RITA ALTA FCA SAN ISIDRO", "cliente": "203094963", "medidor": "39984", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.39072117,-74.33388", "cells": ["VEREDA SANTA RITA ALTA FCA SAN ISIDRO", "203094963", "39984.0", "7036841", "Corte", "$64.192", "SANTA RITA ALTA", "SILVANIA", "35", "524", "Ciclo 4 CO-Corte Masivo", "1035347827", "333776624", "Programable", "460 [23/09] > 411 [21/09] > 434 [29/07] > 460 [06/06]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "65", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.39072117", "-74.33388", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA STA RITA ALTA SECT HORMEZAQUE", "cliente": "1099978", "medidor": "22584707", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3925413,-74.333258", "cells": ["VDA STA RITA ALTA SECT HORMEZAQUE", "1099978", "22584707.0", "1099978", "Corte", "$37.960", "SANTA RITA ALTA", "SILVANIA", "35", "524", "Ciclo 4 CO-Corte Masivo", "1035348132", "333777173", "Programable", "750 [21/10] > 434 [21/08]", "HISTORIAL REGULAR (750)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "26", "Última visita registrada con resultado 750. Seguir criterio estándar de deuda/altura.", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.3925413", "-74.333258", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA SANTA RITA ALTA", "cliente": "784255", "medidor": "22571286", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3969955,-74.329373", "cells": ["VDA SANTA RITA ALTA", "784255", "22571286.0", "784255", "Corte", "$54.998", "SANTA RITA ALTA", "SILVANIA", "35", "524", "Ciclo 4 CO-Corte Masivo", "1035347891", "333777155", "Programable", "434 [21/08] > 750 [21/05]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "56", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.3969955", "-74.329373", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "is_recox": false, "is_alert": true, "is_nueva": true, "coord_confianza": "CUENTA_NUEVA", "coord_alerta": "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "direccion": "MP SILVANIA VD SANTA RITA ALTA FC LOS NARANJOS", "cliente": "300329222", "medidor": "93231", "has_gps": false, "maps_url": "", "cells": ["MP SILVANIA VD SANTA RITA ALTA FC LOS NARANJOS", "300329222", "93231.0", "SIN CUENTA EN MAESTRO", "Corte", "$622.078", "SANTA RITA ALTA", "SILVANIA", "35", "524", "Ciclo 3 CO-Corte Masivo (deuda alta)", "1035347842", "333776602", "Programable", "434 [24/11]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)", "False", "False", "", "2", "67", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "CUENTA NUEVA · Consultar datos instalación", "CUENTA NUEVA · Consultar datos instalación", "MSSVV25", "CENTROIDE GRUPO LECTURA"]}, {"paso": 14, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "V STA RITA", "cliente": "784294", "medidor": "139975", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4014047,-74.348319", "cells": ["V STA RITA", "784294", "139975.0", "784294", "Corte", "$7.070.232", "SANTA RITA ALTA", "SILVANIA", "36", "504", "Ciclo 5 CO- Recorte Masivo", "1035316757", "333748643", "Pre-asignado", "411 [19/11] > 439 [31/10] > 434 [09/10] > 434 [22/09]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "26", "26", "Histórico con 1 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "AMAYA WILLIAM HERNANDO", "11/12/2026", "📍 Abrir GPS", "4.4014047", "-74.348319", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "SILVANIA VEREDA SANTA RITA LAS PALMAS FINCA EL AM", "cliente": "205760542", "medidor": "72816", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.41045033,-74.351991", "cells": ["SILVANIA VEREDA SANTA RITA LAS PALMAS FINCA EL AM", "205760542", "72816.0", "7073176", "Corte", "$86.202", "SANTA RITA BAJA", "SILVANIA", "36", "504", "Ciclo 5 CO- Recorte Masivo", "1035316604", "333748646", "Pre-asignado", "411 [23/11] > 434 [11/09] > 433 [13/08]", "HISTORIAL REGULAR (411)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "2", "74", "Última visita registrada con resultado 411. Seguir criterio estándar de deuda/altura.", "AMAYA WILLIAM HERNANDO", "11/12/2026", "📍 Abrir GPS", "4.41045033", "-74.351991", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA. VICTORIA ALTA", "cliente": "2166557", "medidor": "19351729", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4170823,-74.355359", "cells": ["VDA. VICTORIA ALTA", "2166557", "19351729.0", "2166557", "Corte", "$40.092", "SANTA RITA BAJA", "SILVANIA", "35", "512", "Ciclo 4 CO-Corte Masivo", "1035348094", "333777169", "Enviado Al Campo", "750 [21/05]", "HISTORIAL REGULAR (750)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "91", "Última visita registrada con resultado 750. Seguir criterio estándar de deuda/altura.", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.4170823", "-74.355359", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MP SILVANIA VD STA RITA FC LA ESMERALDA", "cliente": "105815777", "medidor": "12058521", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.411645,-74.361835", "cells": ["MP SILVANIA VD STA RITA FC LA ESMERALDA", "105815777", "12058521.0", "3401293", "Corte", "$96.536", "SANTA RITA ALTA", "SILVANIA", "35", "512", "Ciclo 4 CO-Corte Masivo", "1035356687", "333776616", "Programable", "750 [21/05]", "HISTORIAL REGULAR (750)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "68", "Última visita registrada con resultado 750. Seguir criterio estándar de deuda/altura.", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.41167483", "-74.361846", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "V STA RITA BAJA", "cliente": "782846", "medidor": "19345737", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4046775,-74.367938", "cells": ["V STA RITA BAJA", "782846", "19345737.0", "782846", "Corte", "$60.139", "SANTA RITA BAJA", "SILVANIA", "35", "511", "Ciclo 4 CO-Corte Masivo", "1035347859", "333776626", "Enviado Al Campo", "462 [23/06] > 411 [22/06]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "51", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "AMAYA WILLIAM HERNANDO", "15/12/2026", "📍 Abrir GPS", "4.4046775", "-74.367938", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CRA 3 6 03 EL PROGRESO", "cliente": "4042694", "medidor": "SIN MEDIDOR", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.402547,-74.384824", "cells": ["CRA 3 6 03 EL PROGRESO", "4042694", "0.0", "5042694", "Corte", "$954.616", "ALTO DE LA VIRGEN", "SILVANIA", "35", "518", "Ciclo 3 CO-Corte Masivo (deuda alta)", "1035369216", "333798257", "Programable", "421 [10/11]", "421 Cuenta en Reclamo", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "2", "108", "Visitas recientes con 421 Cuenta en Reclamo. Asignar moto para validación administrativa sin gastar camioneta.", "AMAYA WILLIAM HERNANDO", "16/12/2026", "📍 Abrir GPS", "4.40258933", "-74.384786", "MSSVU10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 7 NO 03 - 99", "cliente": "4408233", "medidor": "SIN MEDIDOR", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.408092,-74.384212", "cells": ["CL 7 NO 03 - 99", "4408233", "0.0", "5291745", "Corte", "$21.236.564", "ALTO DE LA VIRGEN", "SILVANIA", "35", "518", "7 CO-Aseguramiento", "1035369582", "333798255", "Programable", "420 [26/11] > 420 [05/11] > 420 [17/10] > 420 [27/08]", "REITERATIVO 420: SE ENCONTRÓ SUSPENDIDO (5x)", "POR ASEGURAMIENTO DE SUSPENSIÓN", "CORRECTO", "False", "False", "", "28", "515", "El predio ya fue cortado y en 5 visitas recientes se constató 420 (Sigue suspendido). Asignar moto para toma de soporte y foto; libera cupo de camioneta.", "AMAYA WILLIAM HERNANDO", "16/12/2026", "📍 Abrir GPS", "4.40115917", "-74.386958", "MSSVU10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Dirección indica 'QUEBRADA HONDA' (a 2.3 km), pero figura en Barrio 'ALTO DE LA VIRGEN'", "direccion": "FCA EL JARDIN VDA QUEBRADA HONDA", "cliente": "4128441", "medidor": "8314155", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.43513,-74.405", "cells": ["FCA EL JARDIN VDA QUEBRADA HONDA", "4128441", "8314155.0", "5128441", "Corte", "$51.728", "ALTO DE LA VIRGEN", "SILVANIA", "59", "503", "Ciclo 5 CO- Recorte Masivo", "1035316974", "333734744", "Enviado Al Campo", "411 [19/11] > 434 [21/08]", "HISTORIAL REGULAR (411)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "REVISAR CICLO/SECTOR: Dirección indica 'QUEBRADA HONDA' (a 2.3 km), pero figura en Barrio 'ALTO DE LA VIRGEN'", "False", "False", "", "2", "16", "Última visita registrada con resultado 411. Seguir criterio estándar de deuda/altura.", "AMAYA WILLIAM HERNANDO", "11/12/2026", "📍 Abrir GPS", "4.43653433", "-74.405972", "MSSVV10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "SUBIA ALTA LA UNI�N", "cliente": "4214333", "medidor": "202508002035", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.477093,-74.358843", "cells": ["SUBIA ALTA LA UNI�N", "4214333", "202508002035.0", "5214333", "Corte", "$408.977", "ALTO DE LA VIRGEN", "SILVANIA", "60", "518", "Ciclo 4 CO-Corte Masivo", "1035248193", "333671230", "Enviado Al Campo", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "3", "26", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "AMAYA WILLIAM HERNANDO", "04/12/2026", "📍 Abrir GPS", "4.47710817", "-74.358796", "MSSVV10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FCA LA ESPERANZA VDA NORUEGA BAJ", "cliente": "4572317", "medidor": "93735", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.483471,-74.352477", "cells": ["FCA LA ESPERANZA VDA NORUEGA BAJ", "4572317", "93735.0", "5318648", "Corte", "$184.052", "ALTO DE LA VIRGEN", "SILVANIA", "60", "519", "Ciclo 5 CO- Recorte Masivo", "1035317510", "333734723", "Enviado Al Campo", "420 [23/11] > 418 [19/10] > 411 [17/09] > 460 [08/07]", "REITERATIVO 420: SE ENCONTRÓ SUSPENDIDO (1x)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "4", "43", "El predio ya fue cortado y en 1 visitas recientes se constató 420 (Sigue suspendido). Asignar moto para toma de soporte y foto; libera cupo de camioneta.", "AMAYA WILLIAM HERNANDO", "11/12/2026", "📍 Abrir GPS", "4.48350083", "-74.352466", "MSSVV10", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 24, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR FCA EL OCASO NORUEGA ALTA", "cliente": "4128873", "medidor": "11044995", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.48701,-74.332881", "cells": ["DIR FCA EL OCASO NORUEGA ALTA", "4128873", "11044995.0", "5128873", "Corte", "$132.365", "ALTO DE LA VIRGEN", "SILVANIA", "60", "519", "Ciclo 4 CO-Corte Masivo", "1035248640", "333671234", "Enviado Al Campo", "434 [02/12] > 439 [20/11] > 434 [27/07]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "7", "6", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "AMAYA WILLIAM HERNANDO", "04/12/2026", "📍 Abrir GPS", "4.48702833", "-74.332789", "MSSVV10", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : ''),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${safeV}</td>`;
+    }).join('');
+
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>
