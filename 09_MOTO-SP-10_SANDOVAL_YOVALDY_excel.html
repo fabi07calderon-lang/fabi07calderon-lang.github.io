@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-SP-10 · SANDOVAL YOVALDY · 2026-12-18</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #5D4037">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-SP-10 - SANDOVAL YOVALDY</div>
+        <div class="xl-sub">Moto · 2026-12-18 · SILVANIA · 16 órdenes · Deuda: $9.240.414</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="09_MOTO-SP-10_SANDOVAL_YOVALDY.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="09_MOTO-SP-10_SANDOVAL_YOVALDY_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (16)</button>
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/16 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-SP-10)</span>
+    <span id="lblVisibleCount">16 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-18_MOTO-SP-10";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "V S RITA MP SILVAN", "cliente": "782849", "medidor": "639227", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.406349,-74.361148", "cells": ["V S RITA MP SILVAN", "782849", "639227.0", "782849", "Corte", "$45.429", "SANTA RITA ALTA", "SILVANIA", "35", "511", "Ciclo 4 CO-Corte Masivo", "1035384245", "333815499", "Programable", "455 [15/12] > 418 [02/12] > 455 [23/11] > 418 [22/06]", "REQUERIMIENTO TÉCNICO CAMIONETA (455)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "5", "13", "Última visita finalizó con 455 Programar Camioneta. Requiere asegurar suspensión o intervención técnica con camioneta.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.406349", "-74.361148", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "V STA RITA", "cliente": "784294", "medidor": "139975", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4014047,-74.348319", "cells": ["V STA RITA", "784294", "139975.0", "784294", "Corte", "$7.070.232", "SANTA RITA ALTA", "SILVANIA", "36", "504", "Ciclo 5 CO- Recorte Masivo", "1035316757", "333748643", "Pre-asignado", "411 [19/11] > 439 [31/10] > 434 [09/10] > 434 [22/09]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "26", "26", "Histórico con 1 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "SANDOVAL YOVALDY", "11/12/2026", "📍 Abrir GPS", "4.4014047", "-74.348319", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA STA RITA ALTA SECT DON PASTOR", "cliente": "784293", "medidor": "626004", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4016818,-74.345968", "cells": ["VDA STA RITA ALTA SECT DON PASTOR", "784293", "626004.0", "784293", "Corte", "$203.820", "SANTA RITA ALTA", "SILVANIA", "36", "503", "Ciclo 4 CO-Corte Masivo", "1035384446", "333805756", "Programable", "439 [30/10] > 433 [26/06]", "HISTORIAL REGULAR (439)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "34", "Última visita registrada con resultado 439. Seguir criterio estándar de deuda/altura.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.4016818", "-74.345968", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MPIO SILVANIA", "cliente": "784144", "medidor": "837193", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3995677,-74.330904", "cells": ["MPIO SILVANIA", "784144", "837193.0", "784144", "Corte", "$44.311", "SANTA RITA ALTA", "SILVANIA", "35", "524", "Ciclo 4 CO-Corte Masivo", "1035384250", "333815500", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "63", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.3995677", "-74.330904", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VEREDA SANTA ISABEL", "cliente": "784153", "medidor": "2868041", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4038433,-74.32209", "cells": ["VEREDA SANTA ISABEL", "784153", "2868041.0", "784153", "Corte", "$132.345", "SANTA ISABEL", "SILVANIA", "38", "502", "Ciclo 4 CO-Corte Masivo", "1035384488", "333804270", "Programable", "462 [19/11] > 411 [20/10] > 411 [11/09] > 462 [23/05]", "CLIENTE AUTORECONECTADO (462 - FRAUDE) (2x)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "13", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.4038433", "-74.32209", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VEREDA SANTA ISABEL ALTA KM 16", "cliente": "1562727", "medidor": "758982", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4095432,-74.32459", "cells": ["VEREDA SANTA ISABEL ALTA KM 16", "1562727", "758982.0", "1562727", "Corte", "$97.468", "SANTA ISABEL", "SILVANIA", "38", "502", "Ciclo 4 CO-Corte Masivo", "1035383903", "333804281", "Programable", "750 [21/10]", "HISTORIAL REGULAR (750)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "2", "30", "Última visita registrada con resultado 750. Seguir criterio estándar de deuda/altura.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.4095432", "-74.32459", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA AGUA BONITA", "cliente": "2647018", "medidor": "8582", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4311527,-74.33749", "cells": ["VDA AGUA BONITA", "2647018", "8582.0", "2647018", "Corte", "$37.008", "AGUA BONITA", "SILVANIA", "38", "501", "Ciclo 4 CO-Corte Masivo", "1035384321", "333804323", "Programable", "434 [11/09]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "105", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.4311527", "-74.33749", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MP SILVANIA VD AGUA BONITA LT 9", "cliente": "272493663", "medidor": "21505520", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4382195,-74.33712", "cells": ["MP SILVANIA VD AGUA BONITA LT 9", "272493663", "21505520.0", "7790211", "Corte", "$88.612", "AGUA BONITA", "SILVANIA", "38", "501", "Ciclo 4 CO-Corte Masivo", "1035383941", "333804287", "Programable", "038 [31/08]", "HISTORIAL REGULAR (038)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "167", "Última visita registrada con resultado 038. Seguir criterio estándar de deuda/altura.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.4382195", "-74.33712", "MSSVV25", "GPS REAL DE SCAR"]}, {"paso": 9, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "V AGUA BONITA", "cliente": "784100", "medidor": "6016552", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4396327,-74.336121", "cells": ["V AGUA BONITA", "784100", "6016552.0", "784100", "Corte", "$42.662", "AGUA BONITA", "SILVANIA", "38", "501", "Ciclo 4 CO-Corte Masivo", "1035384268", "333804315", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "137", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.4396327", "-74.336121", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "V AGUA BONITA F BRIS", "cliente": "771684", "medidor": "6016541", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4400328,-74.335453", "cells": ["V AGUA BONITA F BRIS", "771684", "6016541.0", "771684", "Corte", "$38.036", "AGUA BONITA", "SILVANIA", "38", "501", "Ciclo 4 CO-Corte Masivo", "1035384309", "333804321", "Programable", "750 [21/10] > 433 [21/07]", "HISTORIAL REGULAR (750)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "135", "Última visita registrada con resultado 750. Seguir criterio estándar de deuda/altura.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.4400328", "-74.335453", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA AGUA BONITA SCT LA ESCUELA EL PORVENIR", "cliente": "771678", "medidor": "230995", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4363698,-74.334087", "cells": ["VDA AGUA BONITA SCT LA ESCUELA EL PORVENIR", "771678", "230995.0", "771678", "Corte", "$101.926", "AGUA BONITA", "SILVANIA", "38", "501", "Ciclo 4 CO-Corte Masivo", "1035384551", "333804278", "Programable", "750 [21/10] > 460 [13/08] > 411 [21/07] > 434 [21/05]", "HISTORIAL REGULAR (750)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "2", "120", "Última visita registrada con resultado 750. Seguir criterio estándar de deuda/altura.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.4363698", "-74.334087", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "V AGUA BONITA MIGUE", "cliente": "771670", "medidor": "6016568", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4311928,-74.326366", "cells": ["V AGUA BONITA MIGUE", "771670", "6016568.0", "771670", "Corte", "$100.800", "AGUA BONITA", "SILVANIA", "38", "501", "Ciclo 4 CO-Corte Masivo", "1035384555", "333804280", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "67", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "SANDOVAL YOVALDY", "17/12/2026", "📍 Abrir GPS", "4.4311928", "-74.326366", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VEREDA AGUABONITA FINCA EL PORVENIR", "cliente": "212503872", "medidor": "18262698", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.440694,-74.324795", "cells": ["VEREDA AGUABONITA FINCA EL PORVENIR", "212503872", "18262698.0", "7171981", "Corte", "$97.280", "AGUA BONITA", "SILVANIA", "33", "507", "Ciclo 4 CO-Corte Masivo", "1035356686", "333776549", "Pre-asignado", "460 [23/10] > 411 [20/10] > 434 [09/10] > 434 [06/10]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "13", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "SANDOVAL YOVALDY", "15/12/2026", "📍 Abrir GPS", "4.440694", "-74.324795", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MP SILVANIA VD AGUA BONITA SCT MONTE RICO FC LOS", "cliente": "139192567", "medidor": "374784", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.450843,-74.332343", "cells": ["MP SILVANIA VD AGUA BONITA SCT MONTE RICO FC LOS", "139192567", "374784.0", "4504197", "Corte", "$70.783", "JALISCO", "SILVANIA", "33", "501", "Ciclo 4 CO-Corte Masivo", "1035347793", "333776559", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "38", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "SANDOVAL YOVALDY", "15/12/2026", "📍 Abrir GPS", "4.45074783", "-74.33216", "MSSVV24", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VIA TELECOM AGUABONITA", "cliente": "771735", "medidor": "24069992", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4686095,-74.328901", "cells": ["VIA TELECOM AGUABONITA", "771735", "24069992.0", "771735", "Corte", "$42.662", "AGUA BONITA", "SILVANIA", "33", "506", "Ciclo 4 CO-Corte Masivo", "1035348059", "333776578", "Pre-asignado", "455 [21/10] > 038 [02/09]", "REQUERIMIENTO TÉCNICO CAMIONETA (455)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "28", "Última visita finalizó con 455 Programar Camioneta. Requiere asegurar suspensión o intervención técnica con camioneta.", "SANDOVAL YOVALDY", "15/12/2026", "📍 Abrir GPS", "4.4686095", "-74.328901", "MSSVV25", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VEREDA JALISCO SILVANIA", "cliente": "2227134", "medidor": "849809", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.4622645,-74.355431", "cells": ["VEREDA JALISCO SILVANIA", "2227134", "849809.0", "2227134", "Corte", "$1.027.040", "JALISCO", "SILVANIA", "33", "506", "Ciclo 4 CO-Corte Masivo", "1035248783", "333659052", "Pre-asignado", "418 [23/11] > 455 [09/11] > 418 [20/10] > 434 [09/10]", "418-1: DESDE POSTE (REQUIERE CAMIONETA)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "71", "55", "418 Tipo 1: Sin acceso a nivel de piso pero suspendible desde poste. Requiere camioneta/escalera.", "SANDOVAL YOVALDY", "04/12/2026", "📍 Abrir GPS", "4.4622645", "-74.355431", "MSSVV24", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : ''),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${safeV}</td>`;
+    }).join('');
+
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>

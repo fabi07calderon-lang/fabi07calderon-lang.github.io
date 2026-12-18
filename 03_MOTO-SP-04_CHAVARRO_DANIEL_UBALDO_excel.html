@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-SP-04 · CHAVARRO DANIEL UBALDO · 2026-12-18</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #00897B">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-SP-04 - CHAVARRO DANIEL UBALDO</div>
+        <div class="xl-sub">Moto · 2026-12-18 · FUSAGASUGA · 27 órdenes · Deuda: $6.123.634</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="03_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="03_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (27)</button>
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/27 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-SP-04)</span>
+    <span id="lblVisibleCount">27 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-18_MOTO-SP-04";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA CUCHARAL", "cliente": "785060", "medidor": "381618", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3565983,-74.395767", "cells": ["VDA CUCHARAL", "785060", "381618.0", "785060", "Corte", "$37.602", "CUCHARAL", "FUSAGASUGA", "38", "511", "Ciclo 4 CO-Corte Masivo", "1035384316", "333804322", "Programable", "462 [08/10] > 411 [07/10]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "165", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3565983", "-74.395767", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VEREDA CUCHARAL ALTO SEC\\GALLERA", "cliente": "1593277", "medidor": "17994321", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3585672,-74.391709", "cells": ["VEREDA CUCHARAL ALTO SEC\\GALLERA", "1593277", "17994321.0", "1593277", "Corte", "$273.961", "CUCHARAL", "FUSAGASUGA", "38", "511", "Ciclo 4 CO-Corte Masivo", "1035384418", "333804264", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "150", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3585672", "-74.391709", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MP FUSAGASUGA VD CUCHARAL ALTO FC TICARFUSA", "cliente": "121991204", "medidor": "325090", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.354801,-74.385209", "cells": ["MP FUSAGASUGA VD CUCHARAL ALTO FC TICARFUSA", "121991204", "325090.0", "3924530", "Corte", "$133.743", "CUCHARAL", "FUSAGASUGA", "38", "511", "Ciclo 4 CO-Corte Masivo", "1035384483", "333804271", "Programable", "462 [21/11] > 411 [09/11] > 411 [16/10] > 439 [09/10]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "85", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.35478733", "-74.385223", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 38 Grupo 511 (dista 3.6 km vs radio 1.1 km) | Dista 3.3 km de su Transformador 70453TR1 (radio 0.2 km) (ir por dirección física)", "direccion": "VDA CUCHARAL LOMA LINDA LOTE B", "cliente": "280654916", "medidor": "21383640", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=VDA+CUCHARAL+LOMA+LINDA+LOTE+B%2C+FUSAGASUGA%2C+Colombia", "cells": ["VDA CUCHARAL LOMA LINDA LOTE B", "280654916", "21383640.0", "7830295", "Corte", "$255.516", "CUCHARAL", "FUSAGASUGA", "38", "511", "Ciclo 4 CO-Corte Masivo", "1035317383", "333738456", "Enviado Al Campo", "460 [19/11] > 411 [19/11] > 422 [19/10] > 439 [09/10]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 38 Grupo 511 (dista 3.6 km vs radio 1.1 km) | Dista 3.3 km de su Transformador 70453TR1 (radio 0.2 km) (ir por dirección física)", "False", "False", "", "36", "213", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "CHAVARRO DANIEL UBALDO", "11/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSFSV55", "CENTROIDE GRUPO LECTURA"]}, {"paso": 5, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA CUCHARAL ALTO SECTOR GALLERA", "cliente": "2635604", "medidor": "1015087", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3563988,-74.383438", "cells": ["VDA CUCHARAL ALTO SECTOR GALLERA", "2635604", "1015087.0", "2635604", "Corte", "$46.509", "CUCHARAL", "FUSAGASUGA", "38", "511", "Ciclo 4 CO-Corte Masivo", "1035384237", "333804312", "Programable", "750 [21/10] > 462 [16/09] > 411 [16/09] > 460 [22/07]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "76", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3563988", "-74.383438", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CUCHARAL FUSA", "cliente": "784988", "medidor": "634941", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.352667,-74.37729", "cells": ["CUCHARAL FUSA", "784988", "634941.0", "784988", "Corte", "$254.309", "CUCHARAL", "FUSAGASUGA", "38", "511", "Ciclo 4 CO-Corte Masivo", "1035317387", "333738457", "Enviado Al Campo", "460 [15/09] > 411 [14/09] > 222 [09/06]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "24", "43", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "CHAVARRO DANIEL UBALDO", "11/12/2026", "📍 Abrir GPS", "4.352667", "-74.37729", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 38 Grupo 511 (dista 2.7 km vs radio 1.1 km; cae cerca del Grupo 516 (0.3 km)) (ir por dirección física)", "direccion": "VEREDA CUCHARAL LOMA LINDA", "cliente": "254871942", "medidor": "21466088", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=VEREDA+CUCHARAL+LOMA+LINDA%2C+FUSAGASUGA%2C+Colombia", "cells": ["VEREDA CUCHARAL LOMA LINDA", "254871942", "21466088.0", "7697876", "Corte", "$1.345.309", "CUCHARAL", "FUSAGASUGA", "38", "511", "Ciclo 4 CO-Corte Masivo", "1035384481", "333804254", "Programable", "462 [20/10] > 411 [20/10]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 38 Grupo 511 (dista 2.7 km vs radio 1.1 km; cae cerca del Grupo 516 (0.3 km)) (ir por dirección física)", "False", "False", "", "1", "192", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Dirección indica 'AGUADITA' (a 4.1 km), pero figura en Barrio 'EL JORDÁN'", "direccion": "MP FUSAGASUGA VDA LA PALMA VIA LA AGUADITA PASA", "cliente": "132662441", "medidor": "56098", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.356548,-74.352909", "cells": ["MP FUSAGASUGA VDA LA PALMA VIA LA AGUADITA PASA", "132662441", "56098.0", "4359864", "Corte", "$62.409", "EL JORDÁN", "FUSAGASUGA", "38", "509", "Ciclo 4 CO-Corte Masivo", "1035384077", "333804301", "Programable", "750 [21/10] > 462 [08/09] > 411 [01/09] > 418 [19/08]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "REVISAR CICLO/SECTOR: Dirección indica 'AGUADITA' (a 4.1 km), pero figura en Barrio 'EL JORDÁN'", "False", "False", "", "1", "98", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.35656733", "-74.35291", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA EL JORDAN KM 5", "cliente": "1513617", "medidor": "5741", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3583665,-74.350459", "cells": ["VDA EL JORDAN KM 5", "1513617", "5741.0", "1513617", "Corte", "$41.427", "TIERRA NEGRA", "FUSAGASUGA", "38", "510", "Ciclo 4 CO-Corte Masivo", "1035384281", "333804319", "Programable", "434 [15/09] > 418 [19/08] > 460 [03/06] > 411 [28/05]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "124", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3583665", "-74.350459", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA.EL JORDAN KM 5 SECTOR LA DORA", "cliente": "1525417", "medidor": "8311509", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3602707,-74.353646", "cells": ["VDA.EL JORDAN KM 5 SECTOR LA DORA", "1525417", "8311509.0", "1525417", "Corte", "$104.461", "EL JORDÁN", "FUSAGASUGA", "38", "509", "Ciclo 4 CO-Corte Masivo", "1035384542", "333804277", "Programable", "433 [19/08] > 433 [27/07] > 460 [20/05] > 411 [19/05]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "86", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3602707", "-74.353646", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MP DE FUSAGASUGA VD PIAMONTE FC LA ESPERANSA", "cliente": "135509856", "medidor": "87179", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.366721,-74.349418", "cells": ["MP DE FUSAGASUGA VD PIAMONTE FC LA ESPERANSA", "135509856", "87179.0", "4432408", "Corte", "$44.798", "PIAMONTE", "FUSAGASUGA", "38", "508", "Ciclo 4 CO-Corte Masivo", "1035384249", "333804313", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "5", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.36673617", "-74.349437", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VD PIAMONTE FINCA SAN ANTONIO CS 2", "cliente": "219739626", "medidor": "18342159", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.36528033,-74.34766633", "cells": ["VD PIAMONTE FINCA SAN ANTONIO CS 2", "219739626", "18342159.0", "7325652", "Corte", "$33.924", "TIERRA NEGRA", "FUSAGASUGA", "38", "510", "Ciclo 4 CO-Corte Masivo", "1035384363", "333805007", "Programable", "434 [15/09] > 433 [27/07]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "73", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.36528033", "-74.34766633", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VEREDA PIAMONTE", "cliente": "784596", "medidor": "19012245", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3655337,-74.3453", "cells": ["VEREDA PIAMONTE", "784596", "19012245.0", "784596", "Corte", "$51.914", "TIERRA NEGRA", "FUSAGASUGA", "38", "510", "Ciclo 4 CO-Corte Masivo", "1035384161", "333804306", "Programable", "434 [15/09] > 433 [19/08]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "65", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3655337", "-74.3453", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VEREDA PIAMONTE KM 50", "cliente": "784598", "medidor": "18035", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3664872,-74.346833", "cells": ["VEREDA PIAMONTE KM 50", "784598", "18035.0", "784598", "Corte", "$179.741", "TIERRA NEGRA", "FUSAGASUGA", "38", "510", "Ciclo 4 CO-Corte Masivo", "1035384458", "333804267", "Programable", "434 [15/09] > 433 [27/07] > 433 [28/05] > 434 [20/05]", "PAGO TARDÍO HABITUAL (433/422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "72", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3664872", "-74.346833", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Dirección indica 'PARCELA' (a 21.7 km), pero figura en Barrio 'TIERRA NEGRA'", "direccion": "VD PIAMONTE PARCELA 8 VILLA CLAUDIA", "cliente": "267095542", "medidor": "22262205", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.37020688,-74.3460547", "cells": ["VD PIAMONTE PARCELA 8 VILLA CLAUDIA", "267095542", "22262205.0", "7760828", "Corte", "$47.802", "TIERRA NEGRA", "FUSAGASUGA", "38", "510", "Ciclo 4 CO-Corte Masivo", "1035384211", "333804310", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "REVISAR CICLO/SECTOR: Dirección indica 'PARCELA' (a 21.7 km), pero figura en Barrio 'TIERRA NEGRA'", "False", "False", "", "1", "60", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.37020688", "-74.3460547", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA. PIAMONTE", "cliente": "2188089", "medidor": "935", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3709025,-74.351844", "cells": ["VDA. PIAMONTE", "2188089", "935.0", "2188089", "Corte", "$86.631", "PIAMONTE", "FUSAGASUGA", "38", "508", "Ciclo 4 CO-Corte Masivo", "1035383954", "333804288", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "20", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3709025", "-74.351844", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "LOTE 2 PIAMONTE", "cliente": "784630", "medidor": "202509018522", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3796627,-74.359802", "cells": ["LOTE 2 PIAMONTE", "784630", "202509018522.0", "784630", "Corte", "$980.674", "PIAMONTE", "FUSAGASUGA", "38", "508", "Ciclo 4 CO-Corte Masivo", "1035383900", "333804255", "Programable", "433 [19/11] > Realizado [07/10]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "44", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3796627", "-74.359802", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VEREDA PIAMONTE", "cliente": "1722994", "medidor": "22572421", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3775838,-74.362552", "cells": ["VEREDA PIAMONTE", "1722994", "22572421.0", "1722994", "Corte", "$107.859", "PIAMONTE", "FUSAGASUGA", "38", "508", "Ciclo 4 CO-Corte Masivo", "1035384534", "333804275", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "59", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3775838", "-74.362552", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Dirección indica 'LA ESPERANZA' (a 3.2 km), pero figura en Barrio 'PIAMONTE'", "direccion": "MP FUSAGASUGA VD PIAMONTE FC LA ESPERANZA", "cliente": "150367358", "medidor": "23583659", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.38169,-74.363872", "cells": ["MP FUSAGASUGA VD PIAMONTE FC LA ESPERANZA", "150367358", "23583659.0", "4753439", "Corte", "$41.708", "PIAMONTE", "FUSAGASUGA", "38", "508", "Ciclo 4 CO-Corte Masivo", "1035384279", "333804318", "Programable", "433 [19/08]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "REVISAR CICLO/SECTOR: Dirección indica 'LA ESPERANZA' (a 3.2 km), pero figura en Barrio 'PIAMONTE'", "False", "False", "", "1", "69", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.38169583", "-74.363916", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA.SANTA RITA ALTA SECT/3 ESQUINAS", "cliente": "782867", "medidor": "630830", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3925877,-74.343229", "cells": ["VDA.SANTA RITA ALTA SECT/3 ESQUINAS", "782867", "630830.0", "782867", "Corte", "$86.631", "AGUADITA", "FUSAGASUGA", "38", "505", "Ciclo 4 CO-Corte Masivo", "1035383961", "333804289", "Programable", "433 [09/11] > 418 [14/09] > 433 [23/07] > 434 [20/05]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "74", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3925877", "-74.343229", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA STA RITA ALTA", "cliente": "784274", "medidor": "21501035", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3950542,-74.341095", "cells": ["VDA STA RITA ALTA", "784274", "21501035.0", "784274", "Corte", "$88.612", "AGUADITA", "FUSAGASUGA", "38", "505", "Ciclo 4 CO-Corte Masivo", "1035383944", "333804286", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "83", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3950542", "-74.341095", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA S RITA ALTA FUSA", "cliente": "784279", "medidor": "118802", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.398176,-74.337584", "cells": ["VDA S RITA ALTA FUSA", "784279", "118802.0", "784279", "Corte", "$69.723", "AGUADITA", "FUSAGASUGA", "38", "505", "Ciclo 4 CO-Corte Masivo", "1035384022", "333804299", "Programable", "434 [14/09]", "HISTORIAL REGULAR (434)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "92", "Última visita registrada con resultado 434. Seguir criterio estándar de deuda/altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.398176", "-74.337584", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VEREDA LA AGUADITA SECT HORMEZAQUE", "cliente": "1557296", "medidor": "21501236", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3892657,-74.336007", "cells": ["VEREDA LA AGUADITA SECT HORMEZAQUE", "1557296", "21501236.0", "1557296", "Corte", "$48.491", "AGUADITA", "FUSAGASUGA", "38", "505", "Ciclo 4 CO-Corte Masivo", "1035384205", "333804308", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "42", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3892657", "-74.336007", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 24, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA AGUADITA APTO 1", "cliente": "109301052", "medidor": "213386", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.387258,-74.325043", "cells": ["VDA AGUADITA APTO 1", "109301052", "213386.0", "3487143", "Corte", "$34.130", "AGUADITA", "FUSAGASUGA", "38", "504", "Ciclo 4 CO-Corte Masivo", "1035384357", "333804328", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "26", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3871955", "-74.325009", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 25, "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "INSPECCION CASERIO LA AGUADITA", "cliente": "784227", "medidor": "202508023411", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3876278,-74.324732", "cells": ["INSPECCION CASERIO LA AGUADITA", "784227", "202508023411.0", "784227", "Corte", "$786.676", "LA AGUADITA", "FUSAGASUGA", "38", "504", "Ciclo 4 CO-Corte Masivo", "1035383979", "333804256", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "22", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3876278", "-74.324732", "MSFSC55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 26, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MP FUSAGASUGA CASERIO LA AGUADITA APTO P1", "cliente": "140514944", "medidor": "372774", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.38852,-74.324686", "cells": ["MP FUSAGASUGA CASERIO LA AGUADITA APTO P1", "140514944", "372774.0", "4540752", "Corte", "$785.509", "LA AGUADITA", "FUSAGASUGA", "38", "504", "Ciclo 5 CO- Recorte Masivo", "1035247795", "333668189", "Enviado Al Campo", "411 [21/10] > 462 [23/09] > 411 [14/08] > 411 [22/07]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "2", "89", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "CHAVARRO DANIEL UBALDO", "04/12/2026", "📍 Abrir GPS", "4.388517", "-74.32466", "MSFSC55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 27, "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "INSPECCION CASERIO LA AGUADITA", "cliente": "784182", "medidor": "6048458", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3896965,-74.322598", "cells": ["INSPECCION CASERIO LA AGUADITA", "784182", "6048458.0", "784182", "Corte", "$93.565", "LA AGUADITA", "FUSAGASUGA", "38", "504", "Ciclo 4 CO-Corte Masivo", "1035383925", "333804283", "Programable", "462 [14/08] > 411 [14/08]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "9", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "CHAVARRO DANIEL UBALDO", "17/12/2026", "📍 Abrir GPS", "4.3896965", "-74.322598", "MSFSC55", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : ''),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${safeV}</td>`;
+    }).join('');
+
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>
