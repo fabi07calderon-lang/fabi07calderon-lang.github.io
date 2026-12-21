@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-SP-01 · GARZON EDGAR ANDRES · 2026-12-21</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #D32F2F">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-SP-01 - GARZON EDGAR ANDRES</div>
+        <div class="xl-sub">Moto · 2026-12-21 · FUSAGASUGA · 29 órdenes · Deuda: $10.103.307</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="01_MOTO-SP-01_GARZON_EDGAR_ANDRES.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="01_MOTO-SP-01_GARZON_EDGAR_ANDRES_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (29)</button>
+      
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/29 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-SP-01)</span>
+    <span id="lblVisibleCount">29 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-21_MOTO-SP-01";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: Coordenada fuera de zona (FUERA_SUMAPAZ; ir por dirección física)", "direccion": "MPO FUSAGASUGA CHINAUTA CONJ MONTE BELLO IV MZ A", "cliente": "5070545", "medidor": "23064", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MPO+FUSAGASUGA+CHINAUTA+CONJ+MONTE+BELLO+IV+MZ+A%2C+FUSAGASUGA%2C+Colombia", "cells": ["MPO FUSAGASUGA CHINAUTA CONJ MONTE BELLO IV MZ A", "5070545", "23064.0", "5616691", "Corte", "$165.975", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035410420", "333849044", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "COORD. NO FIABLE: Coordenada fuera de zona (FUERA_SUMAPAZ; ir por dirección física)", "False", "False", "", "1", "91", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Dirección indica 'SAN JORGE' (a 21.9 km), pero figura en Barrio 'ACROPOLIS'", "direccion": "VD SAN BARTOLO LT 2 SAN JORGE", "cliente": "265257393", "medidor": "21473195", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.2834234,-74.564903", "cells": ["VD SAN BARTOLO LT 2 SAN JORGE", "265257393", "21473195.0", "7748084", "Corte", "$134.471", "ACROPOLIS", "FUSAGASUGA", "21", "518", "Ciclo 4 CO-Corte Masivo", "1035369648", "333799984", "Pre-asignado", "439 [25/11] > 422 [28/10] > 434 [24/06]", "HISTORIAL REGULAR (439)", "DEUDA PENDIENTE", "REVISAR CICLO/SECTOR: Dirección indica 'SAN JORGE' (a 21.9 km), pero figura en Barrio 'ACROPOLIS'", "False", "False", "", "2", "59", "Última visita registrada con resultado 439. Seguir criterio estándar de deuda/altura.", "GARZON EDGAR ANDRES", "16/12/2026", "📍 Abrir GPS", "4.2834234", "-74.564903", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FINCA EL MANGON VDA SAN BARTOLO", "cliente": "4139657", "medidor": "40522476", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28824867,-74.555931", "cells": ["FINCA EL MANGON VDA SAN BARTOLO", "4139657", "40522476.0", "5139657", "Corte", "$163.405", "ACROPOLIS", "FUSAGASUGA", "21", "518", "Ciclo 4 CO-Corte Masivo", "1035369614", "333799978", "Pre-asignado", "434 [27/11] > 422 [28/10] > 433 [19/08] > 434 [30/07]", "PAGO TARDÍO HABITUAL (433/422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "41", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "GARZON EDGAR ANDRES", "16/12/2026", "📍 Abrir GPS", "4.28824867", "-74.555931", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR VIA GIRARDOT", "cliente": "4088503", "medidor": "370678", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.25664517,-74.549896", "cells": ["DIR VIA GIRARDOT", "4088503", "370678.0", "5088503", "Corte", "$30.326", "ACROPOLIS", "FUSAGASUGA", "27", "517", "Ciclo 4 CO-Corte Masivo", "1035348296", "333775262", "Pre-asignado", "460 [31/08] > 411 [26/08] > 460 [23/05] > 411 [19/05]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "140", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "GARZON EDGAR ANDRES", "15/12/2026", "📍 Abrir GPS", "4.25664517", "-74.549896", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR. 4 NO. 3 A -76/96", "cliente": "4242184", "medidor": "110930", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.25718667,-74.549039", "cells": ["KR. 4 NO. 3 A -76/96", "4242184", "110930.0", "5242184", "Corte", "$59.111", "BOQUERON TOLIMA", "FUSAGASUGA", "27", "517", "Ciclo 4 CO-Corte Masivo", "1035347868", "333775261", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "134", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "15/12/2026", "📍 Abrir GPS", "4.25718667", "-74.549039", "MSFSV57", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CONJ GANSOS APTO 301 BLQ ILUSION", "cliente": "4146071", "medidor": "50438368", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.25869817,-74.524518", "cells": ["CONJ GANSOS APTO 301 BLQ ILUSION", "4146071", "50438368.0", "5146071", "Corte", "$32.468", "ACROPOLIS", "FUSAGASUGA", "21", "515", "Ciclo 4 CO-Corte Masivo", "1035384374", "333815479", "Pre-asignado", "460 [20/05] > 411 [19/05]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "65", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "GARZON EDGAR ANDRES", "17/12/2026", "📍 Abrir GPS", "4.25869817", "-74.524518", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MNZ 9 LOT 10 LAS PIRAMIDES", "cliente": "4086894", "medidor": "41169", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.262218,-74.507649", "cells": ["MNZ 9 LOT 10 LAS PIRAMIDES", "4086894", "41169.0", "5086894", "Corte", "$30.173", "ACROPOLIS", "FUSAGASUGA", "21", "517", "Ciclo 4 CO-Corte Masivo", "1035384412", "333815484", "Pre-asignado", "433 [22/06] > 460 [20/05] > 411 [19/05]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "42", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "GARZON EDGAR ANDRES", "17/12/2026", "📍 Abrir GPS", "4.262218", "-74.507649", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR FCA DONA ANA CHINAUTA", "cliente": "4086754", "medidor": "202509001918", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.28657483,-74.453215", "cells": ["DIR FCA DONA ANA CHINAUTA", "4086754", "202509001918.0", "5086754", "Corte", "$292.936", "ACROPOLIS", "FUSAGASUGA", "21", "509", "Ciclo 4 CO-Corte Masivo", "1035410279", "333846598", "Programable", "462 [26/11] > 411 [24/11] > 038 [01/10] > 460 [26/08]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "7", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.28657483", "-74.453215", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "LOTE 15 D CA VILLA FERNANDA VDA", "cliente": "4548420", "medidor": "52737", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29383,-74.453389", "cells": ["LOTE 15 D CA VILLA FERNANDA VDA", "4548420", "52737.0", "5314905", "Corte", "$206.693", "CHINAUTA", "FUSAGASUGA", "21", "511", "Ciclo 4 CO-Corte Masivo", "1035393932", "333825104", "Pre-asignado", "460 [06/11] > 411 [23/10] > 460 [19/08] > 411 [19/08]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "4", "88", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "GARZON EDGAR ANDRES", "18/12/2026", "📍 Abrir GPS", "4.29383", "-74.453389", "MSFSV06", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FCA VILLA MILITHZA CHINAUTA", "cliente": "4086158", "medidor": "257524", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.296631,-74.447718", "cells": ["FCA VILLA MILITHZA CHINAUTA", "4086158", "257524.0", "5086158", "Corte", "$31.152", "ACROPOLIS", "FUSAGASUGA", "21", "510", "Ciclo 4 CO-Corte Masivo", "1035384400", "333815483", "Pre-asignado", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "215", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "17/12/2026", "📍 Abrir GPS", "4.296631", "-74.447718", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "AVE LUIS C.GALAN OCOBOS HIN", "cliente": "4088606", "medidor": "7908", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.302151,-74.447336", "cells": ["AVE LUIS C.GALAN OCOBOS HIN", "4088606", "7908.0", "5088606", "Corte", "$2.930.309", "ACROPOLIS", "FUSAGASUGA", "21", "510", "Ciclo 5 CO- Recorte Masivo", "1035393857", "333832571", "Pre-asignado", "411 [02/12] > 411 [10/11] > 411 [16/10] > 411 [25/09]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "13", "125", "Histórico con 5 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GARZON EDGAR ANDRES", "18/12/2026", "📍 Abrir GPS", "4.302151", "-74.447336", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FCA LOS ALERCES FTE V/DEL S", "cliente": "4086822", "medidor": "256460", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.30658917,-74.444792", "cells": ["FCA LOS ALERCES FTE V/DEL S", "4086822", "256460.0", "5086822", "Corte", "$793.453", "ACROPOLIS", "FUSAGASUGA", "21", "506", "Ciclo 4 CO-Corte Masivo", "1035409860", "333848438", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "196", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.30658917", "-74.444792", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MONTEBELLO 4 CASA U 5 MONTEBELLO IV", "cliente": "212646371", "medidor": "18005661", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29936,-74.4406", "cells": ["MONTEBELLO 4 CASA U 5 MONTEBELLO IV", "212646371", "18005661.0", "7172398", "Corte", "$141.166", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035410458", "333849057", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "34", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.29936", "-74.4406", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MPO FUSAGASUGA VDA A CHINAUTA CONDOMINIO MONTEBEL", "cliente": "5081439", "medidor": "17683", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29930467,-74.440471", "cells": ["MPO FUSAGASUGA VDA A CHINAUTA CONDOMINIO MONTEBEL", "5081439", "17683.0", "5617872", "Corte", "$87.523", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035409820", "333849778", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "109", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.29930467", "-74.440471", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MP FUSAGASUGA VD LAPUERTA CJ MONTEBELLO 4 C5 3", "cliente": "265849832", "medidor": "21469080", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29789487,-74.44038267", "cells": ["MP FUSAGASUGA VD LAPUERTA CJ MONTEBELLO 4 C5 3", "265849832", "21469080.0", "7752168", "Corte", "$51.761", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035410056", "333850547", "Programable", "433 [06/11] > 434 [28/10] > 422 [25/09] > 433 [27/08]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "41", "Cliente con 3 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.29789487", "-74.44038267", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CONJUNTO MONTEBELLO ETAPA 4 MZN P CASA 15 CHINAUT", "cliente": "216435776", "medidor": "18234296", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29801769,-74.43738587", "cells": ["CONJUNTO MONTEBELLO ETAPA 4 MZN P CASA 15 CHINAUT", "216435776", "18234296.0", "7229905", "Corte", "$456.438", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035410122", "333848468", "Programable", "418 [10/12] > 418 [24/11]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "2", "62", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.29801769", "-74.43738587", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "AC LOS CEREZOS", "cliente": "4088406", "medidor": "40528", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.29982083,-74.438807", "cells": ["AC LOS CEREZOS", "4088406", "40528.0", "5088406", "Corte", "$1.488.826", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035410446", "333848024", "Programable", "462 [25/11] > 411 [24/11]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "113", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.29982083", "-74.438807", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CA 40 COND SAINT SOLE AGRUP 2 VD", "cliente": "4591588", "medidor": "374195", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.30297667,-74.438689", "cells": ["CA 40 COND SAINT SOLE AGRUP 2 VD", "4591588", "374195.0", "5321781", "Corte", "$87.523", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035409823", "333849777", "Programable", "433 [23/10] > 433 [24/07] > 433 [23/06]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "152", "Cliente con 3 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.30297667", "-74.438689", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "LA BLANQUITA", "cliente": "4088211", "medidor": "102016056", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.30552417,-74.436354", "cells": ["LA BLANQUITA", "4088211", "102016056.0", "5088211", "Corte", "$49.797", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035410089", "333850555", "Programable", "418 [09/09] > 418 [28/08] > 433 [23/06] > 418 [06/05]", "418-3: CLIENTE NO PERMITE EL CORTE (CAMIONETA APOYO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "6", "197", "418 Tipo 3: Cliente se interpone al corte. Programar camioneta para corte desde red o apoyo operativo.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.30552417", "-74.436354", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA LA PUERTA LOTE 3 SOBRE AV OCOBOS", "cliente": "4149911", "medidor": "23926684", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.30652767,-74.437129", "cells": ["VDA LA PUERTA LOTE 3 SOBRE AV OCOBOS", "4149911", "23926684.0", "5149911", "Corte", "$468.672", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035410116", "333848461", "Programable", "433 [24/11]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "212", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.30652767", "-74.437129", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR PATRICIA ENTR.CUTUCUMAY", "cliente": "4086807", "medidor": "41486", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.31117767,-74.439211", "cells": ["DIR PATRICIA ENTR.CUTUCUMAY", "4086807", "41486.0", "5086807", "Corte", "$395.983", "ACROPOLIS", "FUSAGASUGA", "21", "506", "Ciclo 4 CO-Corte Masivo", "1035410188", "333848465", "Programable", "460 [23/10] > 411 [23/10] > 460 [24/07] > 411 [24/07]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "180", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.31117767", "-74.439211", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR FCA CUTUCUMARY CHINA", "cliente": "4086806", "medidor": "23925630", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.31206933,-74.44061", "cells": ["DIR FCA CUTUCUMARY CHINA", "4086806", "23925630.0", "5086806", "Corte", "$263.511", "ACROPOLIS", "FUSAGASUGA", "21", "506", "Ciclo 4 CO-Corte Masivo", "1035410297", "333848482", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "177", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.31206933", "-74.44061", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA LA PUERTA LOTE 1 VILLA MANUELA", "cliente": "4214013", "medidor": "43717534", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.315171,-74.43511", "cells": ["VDA LA PUERTA LOTE 1 VILLA MANUELA", "4214013", "43717534.0", "5214013", "Corte", "$202.789", "ACROPOLIS", "FUSAGASUGA", "21", "506", "Ciclo 4 CO-Corte Masivo", "1035410351", "333849019", "Programable", "462 [26/11] > 411 [24/11] > 462 [25/09] > 411 [23/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE) (2x)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "95", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.315171", "-74.43511", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 24, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "DIR KM 63 5 CHIN URB FOR", "cliente": "4086274", "medidor": "261673", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3185915,-74.430319", "cells": ["DIR KM 63 5 CHIN URB FOR", "4086274", "261673.0", "5086274", "Corte", "$791.023", "ACROPOLIS", "FUSAGASUGA", "21", "506", "Ciclo 4 CO-Corte Masivo", "1035409866", "333848439", "Programable", "460 [24/10] > 411 [23/10] > 462 [24/09] > 411 [23/09]", "CLIENTE AUTORECONECTADO (462 - FRAUDE) (2x)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "72", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.3185915", "-74.430319", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 25, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FCA VILLA MARCELA VDA LA PUERTA", "cliente": "4547077", "medidor": "8419863", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3186075,-74.430259", "cells": ["FCA VILLA MARCELA VDA LA PUERTA", "4547077", "8419863.0", "5314711", "Corte", "$245.156", "ACROPOLIS", "FUSAGASUGA", "21", "506", "Ciclo 4 CO-Corte Masivo", "1035410306", "333848490", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "50", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.3186075", "-74.430259", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 26, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "VDA LA PUERTA CHINAUTA FC LOS MANGOS", "cliente": "4086272", "medidor": "3232", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3202265,-74.429451", "cells": ["VDA LA PUERTA CHINAUTA FC LOS MANGOS", "4086272", "3232.0", "5086272", "Corte", "$242.112", "ACROPOLIS", "FUSAGASUGA", "21", "506", "Ciclo 4 CO-Corte Masivo", "1035410315", "333849005", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "48", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.3202265", "-74.429451", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 27, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KMT 7 VIA GIRARDOT CHINAUTA", "cliente": "4086267", "medidor": "7039453", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32433083,-74.418837", "cells": ["KMT 7 VIA GIRARDOT CHINAUTA", "4086267", "7039453.0", "5086267", "Corte", "$69.766", "ACROPOLIS", "FUSAGASUGA", "21", "506", "Ciclo 4 CO-Corte Masivo", "1035409909", "333850503", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "42", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "4.32433083", "-74.418837", "MSFSV55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 28, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física", "direccion": "MP FUSAGASUGA VD LA PUERTA LOTE 4", "cliente": "280434607", "medidor": "20207887", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MP+FUSAGASUGA+VD+LA+PUERTA+LOTE+4%2C+FUSAGASUGA%2C+Colombia", "cells": ["MP FUSAGASUGA VD LA PUERTA LOTE 4", "280434607", "20207887.0", "7828126", "Corte", "$76.915", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035409879", "333849794", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física", "False", "False", "", "1", "1", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSFSV56", "CENTROIDE GRUPO LECTURA"]}, {"paso": 29, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "NO_FIABLE", "coord_alerta": "COORD. NO FIABLE: No coincide con Ciclo 21 Grupo 519 (dista 10.0 km vs radio 0.8 km) (ir por dirección física)", "direccion": "MPO FUSAGASUGA VDA CHINAUTA LA PUERTA MONTE BELLO MZ L CS 5", "cliente": "5043708", "medidor": "18984", "has_gps": false, "maps_url": "https://www.google.com/maps/search/?api=1&query=MPO+FUSAGASUGA+VDA+CHINAUTA+LA+PUERTA+MONTE+BELLO+MZ+L+CS+5%2C+FUSAGASUGA%2C+Colombia", "cells": ["MPO FUSAGASUGA VDA CHINAUTA LA PUERTA MONTE BELLO MZ L CS 5", "5043708", "18984.0", "5610286", "Corte", "$113.874", "GUAVIO", "FUSAGASUGA", "21", "519", "Ciclo 4 CO-Corte Masivo", "1035410523", "333849738", "Programable", "433 [19/08] > 433 [19/05]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "COORD. NO FIABLE: No coincide con Ciclo 21 Grupo 519 (dista 10.0 km vs radio 0.8 km) (ir por dirección física)", "False", "False", "", "1", "86", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "GARZON EDGAR ANDRES", "21/12/2026", "📍 Abrir GPS", "NO FIABLE (Ver Alerta)", "NO FIABLE (Ver Alerta)", "MSFSV56", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
+    }).join('');
+
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>

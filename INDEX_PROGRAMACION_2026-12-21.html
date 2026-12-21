@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Centro de Mapas SCR · 2026-12-21</title>
+<style>
+  * { box-sizing:border-box; }
+  body { font-family:'Segoe UI',Roboto,Arial,sans-serif; background:#f1f3f4; margin:0; color:#202124; }
+  .hero { background:linear-gradient(135deg,#1a73e8,#0d47a1); color:#fff; padding:18px 22px; }
+  .hero h1 { margin:0; font-size:19px; } .hero p { margin:5px 0 0; opacity:.92; font-size:12.5px; }
+  .wrap { max-width:1200px; margin:16px auto; padding:0 16px 40px; }
+  .sec-gen { background:#fff8e1; border:2px solid #f59e0b; border-radius:11px; padding:14px 16px; margin-bottom:20px; box-shadow:0 2px 8px rgba(180,83,9,.08); }
+  .sec-gen.hidden { display:none; }
+  .sec-hdr { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .sec-badge { display:inline-block; background:#b45309; color:#fff; font-size:11px; font-weight:800; padding:3px 9px; border-radius:14px; letter-spacing:.3px; }
+  .sec-gen h2 { margin:4px 0 2px; font-size:16px; color:#78350f; }
+  .sec-gen .sec-note { margin:0 0 10px; font-size:12px; color:#92400e; }
+  .ha { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  .ha:last-child { margin-bottom:0; }
+  .hb { padding:8px 12px; border-radius:7px; text-decoration:none; font-weight:700; font-size:12px; border:none; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; gap:5px; }
+  .hb.m { background:#1a73e8; color:#fff; }
+  .hb.dk { background:#0f172a; color:#fff; }
+  .hb.ok { background:#137333; color:#fff; }
+  .hb.a { background:#fff; color:#78350f; border:1px solid #f59e0b; }
+  .hb.hide { background:#fef3c7; color:#78350f; border:1px dashed #b45309; margin-left:auto; }
+  .sec-tec-hdr { background:#fff; border-left:5px solid #137333; border-radius:9px; padding:12px 16px; margin-bottom:14px; box-shadow:0 1px 5px rgba(0,0,0,.06); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .sec-tec-hdr h2 { margin:0 0 3px; font-size:16px; color:#137333; }
+  .sec-tec-hdr p { margin:0; font-size:12px; color:#5f6368; }
+  .sec-tec-tools { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:15px; }
+  .card { background:#fff; border-radius:10px; padding:14px 15px; box-shadow:0 2px 7px rgba(0,0,0,.08); display:flex; flex-direction:column; gap:5px; }
+  .ch { display:flex; justify-content:space-between; align-items:center; }
+  .pill { color:#fff; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:11px; }
+  .rec { font-size:11px; color:#5f6368; font-weight:600; }
+  h3 { margin:2px 0 0; font-size:14.5px; } .meta { margin:0; font-size:12.5px; }
+  .deuda { color:#c62828; font-weight:700; } .muni { margin:0; font-size:11px; color:#5f6368; }
+  .tramos { display:flex; flex-wrap:wrap; gap:4px; margin:2px 0; }
+  .mini { font-size:10.5px; background:#e6f4ea; color:#137333; padding:3px 7px; border-radius:5px; text-decoration:none; font-weight:600; }
+  .link-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:5px 8px; font-family:Consolas,monospace; font-size:10.5px; color:#334155; word-break:break-all; margin:3px 0; }
+  .actions { display:flex; gap:6px; margin-top:2px; }
+  .sub-actions { display:flex; gap:6px; margin-top:2px; }
+  .btn { flex:1; text-align:center; text-decoration:none; padding:8px 6px; border-radius:6px; font-size:11.5px; font-weight:700; border:none; cursor:pointer; font-family:inherit; transition:background .15s; }
+  .btn.copy-link { background:#0d9488; color:#fff; flex:1.15; }
+  .btn.w { background:#188038; color:#fff; flex:1.15; }
+  .btn.wa { background:#25d366; color:#064e3b; flex:0.7; }
+  .btn.p { background:#e8f0fe; color:#1967d2; padding:6px; font-size:11px; }
+  .btn.s { background:#f1f5f9; color:#475569; padding:6px; font-size:11px; flex:0.55; }
+  .btn.copied, .hb.copied { background:#065f46 !important; color:#fff !important; }
+  .toast { position:fixed; bottom:18px; right:18px; background:#0f172a; color:#fff; padding:10px 15px; border-radius:8px; font-size:12.5px; font-weight:600; box-shadow:0 4px 16px rgba(0,0,0,.25); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity .18s, transform .18s; z-index:9999; max-width:340px; }
+  .toast.show { opacity:1; transform:translateY(0); }
+  .show-gen-bar { display:none; margin-bottom:12px; }
+  .show-gen-bar.show { display:flex; justify-content:flex-end; }
+</style></head><body>
+<header class="hero">
+  <h1>🗺️ Programación Diaria SCR · SUMAPAZ (SUBZONA 5) · 2026-12-21</h1>
+  <p>DELTEC S.A. · 12/12 Cuadrillas · 328/328 Órdenes (Consolidado OK ✓) · Deuda Total: $134.354.673</p>
+</header>
+<main class="wrap">
+  <div id="showGenBar" class="show-gen-bar show">
+    <button type="button" class="hb a" onclick="toggleGeneralSection(true)">🔒 Mapa General (Solo Uso Interno)</button>
+  </div>
+  <section id="secGeneral" class="sec-gen hidden">
+    <div class="sec-hdr">
+      <div>
+        <span class="sec-badge">🔒 SOLO PARA NOSOTROS · NO COMPARTIR A TÉCNICOS</span>
+        <h2>APARTADO 1 · MAPA GENERAL (SUPERVISIÓN / COORDINACIÓN)</h2>
+      </div>
+      <button type="button" class="hb hide" onclick="toggleGeneralSection(false)">👁️ Ocultar General</button>
+    </div>
+    <p class="sec-note">⚠️ Este mapa reúne todas las cuadrillas y rutas completas. No enviarlo a técnicos individuales; usar solo para control interno.</p>
+    <div class="ha">
+      <a class="hb m" href="00_MAPA_GENERAL_2026-12-21.html" target="_blank">🌍 Abrir Mapa GENERAL</a>
+      <button type="button" class="hb dk" onclick="copyGeneralOnlyLink(this)">🔗 Copiar Link General</button>
+      <button type="button" class="hb dk" onclick="copyGeneralMsg(this)">📋 Copiar Mensaje General</button>
+      <a class="hb a" href="../kml_mymaps/00_MYMAPS_GENERAL_2026-12-21.kml" download>📥 KML General</a>
+      <a class="hb a" href="https://www.google.com/maps/d/" target="_blank">☁️ Abrir Google My Maps</a>
+    </div>
+    <div class="ha">
+      <button type="button" class="hb ok" id="btnCopyAllIndex" onclick="copyAllMsgs(this)">📋 Copiar TODOS los Links (General + Técnicos)</button>
+      <button type="button" class="hb ok" onclick="copyTechOnlyMsgs(this)">👷 Copiar SOLO Links Técnicos (Espaciados)</button>
+      <button type="button" class="hb a" onclick="copyTechPortalUrl(this)">📲 Copiar Link Portal SOLO Técnicos</button>
+    </div>
+  </section>
+
+  <section id="secTecnicos">
+    <div class="sec-tec-hdr">
+      <div>
+        <h2>👷 COMPARTIR A LOS TÉCNICOS (LINK MAPA + LINK RUTA EXCEL)</h2>
+        <p>Cada técnico tiene sus dos enlaces fáciles de copiar y enviar: <b>Link Mapa</b> y <b>Link Ruta Excel</b>.</p>
+      </div>
+      <div class="sec-tec-tools">
+        <button type="button" class="hb ok" onclick="copyTechOnlyMsgs(this)">📋 Copiar Lista Técnicos (2 Links)</button>
+      </div>
+    </div>
+    <div class="grid">
+        <div class="card" style="border-top:4px solid #D32F2F">
+          <div class="ch">
+            <span class="pill" style="background:#D32F2F">#1 · MOTO-SP-01</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>GARZON EDGAR ANDRES</h3>
+          <p class="meta"><b>29 órd.</b> (29 C / 0 R) · <span class="deuda">$10.103.307</span></p>
+          <p class="muni">📍 FUSAGASUGA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.2834234,-74.564903&amp;destination=4.302151,-74.447336&amp;waypoints=4.28824867,-74.555931|4.25664517,-74.549896|4.25718667,-74.549039|4.25869817,-74.524518|4.262218,-74.507649|4.28657483,-74.453215|4.29383,-74.453389|4.296631,-74.447718" target="_blank">🧭 Tramo 2→11</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.302151,-74.447336&amp;destination=4.30652767,-74.437129&amp;waypoints=4.30658917,-74.444792|4.29936,-74.4406|4.29930467,-74.440471|4.29789487,-74.44038267|4.29801769,-74.43738587|4.29982083,-74.438807|4.30297667,-74.438689|4.30552417,-74.436354" target="_blank">🧭 Tramo 11→20</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.30652767,-74.437129&amp;destination=4.32433083,-74.418837&amp;waypoints=4.31117767,-74.439211|4.31206933,-74.44061|4.315171,-74.43511|4.3185915,-74.430319|4.3186075,-74.430259|4.3202265,-74.429451" target="_blank">🧭 Tramo 20→27</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-01"><b>🗺️ Link Mapa:</b> 01_MOTO-SP-01_GARZON_EDGAR_ANDRES.html<br/><b>📊 Link Ruta Excel:</b> 01_MOTO-SP-01_GARZON_EDGAR_ANDRES_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-01', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-01', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-01', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-01')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="01_MOTO-SP-01_GARZON_EDGAR_ANDRES.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="01_MOTO-SP-01_GARZON_EDGAR_ANDRES_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="01_MOTO-SP-01_GARZON_EDGAR_ANDRES_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/01_MOTO-SP-01_GARZON_EDGAR_ANDRES.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #1976D2">
+          <div class="ch">
+            <span class="pill" style="background:#1976D2">#2 · MOTO-SP-02</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>CRUZ WILDER HERNANDO</h3>
+          <p class="meta"><b>28 órd.</b> (28 C / 0 R) · <span class="deuda">$7.991.633</span></p>
+          <p class="muni">📍 FUSAGASUGA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.33279458,-74.396966&amp;destination=4.34568367,-74.376742&amp;waypoints=4.33278473,-74.396953|4.33277121,-74.39696|4.33287821,-74.396971|4.33288105,-74.396958|4.33286368,-74.39694|4.33287592,-74.396881|4.33289759,-74.396863|4.34579393,-74.376972" target="_blank">🧭 Tramo 1→10</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34568367,-74.376742&amp;destination=4.34442645,-74.373908&amp;waypoints=4.34544658,-74.376504|4.34522585,-74.376422|4.34518298,-74.376814|4.34468743,-74.376588|4.34388665,-74.376119|4.34403789,-74.375624|4.34414845,-74.375533|4.34424178,-74.373958" target="_blank">🧭 Tramo 10→19</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34442645,-74.373908&amp;destination=4.34500227,-74.37631&amp;waypoints=4.34443487,-74.373905|4.34442613,-74.375777|4.34536425,-74.375998|4.34624409,-74.375964|4.34703463,-74.376413|4.34679867,-74.377233|4.34667824,-74.377307|4.3440334,-74.375628" target="_blank">🧭 Tramo 19→28</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-02"><b>🗺️ Link Mapa:</b> 02_MOTO-SP-02_CRUZ_WILDER_HERNANDO.html<br/><b>📊 Link Ruta Excel:</b> 02_MOTO-SP-02_CRUZ_WILDER_HERNANDO_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-02', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-02', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-02', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-02')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="02_MOTO-SP-02_CRUZ_WILDER_HERNANDO.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="02_MOTO-SP-02_CRUZ_WILDER_HERNANDO_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="02_MOTO-SP-02_CRUZ_WILDER_HERNANDO_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/02_MOTO-SP-02_CRUZ_WILDER_HERNANDO.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #00897B">
+          <div class="ch">
+            <span class="pill" style="background:#00897B">#3 · MOTO-SP-03</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>BAQUERO SAMUEL AUGUSTO</h3>
+          <p class="meta"><b>23 órd.</b> (23 C / 0 R) · <span class="deuda">$2.839.676</span></p>
+          <p class="muni">📍 PASCA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.333377,-74.36402&amp;destination=4.241993,-74.264362&amp;waypoints=4.345145,-74.354613|4.311017,-74.30612|4.279287,-74.313075|4.272302,-74.32284|4.2375092,-74.355578|4.226275,-74.295242|4.236647,-74.291998|4.231427,-74.283257" target="_blank">🧭 Tramo 1→12</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.241993,-74.264362&amp;destination=4.284918,-74.304017&amp;waypoints=4.246157,-74.266112|4.259812,-74.27447|4.263637,-74.277812|4.267845,-74.28038|4.267975,-74.289483|4.272173,-74.286598|4.27552,-74.289686|4.281295,-74.298885" target="_blank">🧭 Tramo 12→21</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.284918,-74.304017&amp;destination=4.287305,-74.289127&amp;waypoints=4.287812,-74.297572" target="_blank">🧭 Tramo 21→23</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-03"><b>🗺️ Link Mapa:</b> 03_MOTO-SP-03_BAQUERO_SAMUEL_AUGUSTO.html<br/><b>📊 Link Ruta Excel:</b> 03_MOTO-SP-03_BAQUERO_SAMUEL_AUGUSTO_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-03', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-03', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-03', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-03')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="03_MOTO-SP-03_BAQUERO_SAMUEL_AUGUSTO.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="03_MOTO-SP-03_BAQUERO_SAMUEL_AUGUSTO_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="03_MOTO-SP-03_BAQUERO_SAMUEL_AUGUSTO_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/03_MOTO-SP-03_BAQUERO_SAMUEL_AUGUSTO.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #7B1FA2">
+          <div class="ch">
+            <span class="pill" style="background:#7B1FA2">#4 · MOTO-SP-04</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>CHAVARRO DANIEL UBALDO</h3>
+          <p class="meta"><b>31 órd.</b> (31 C / 0 R) · <span class="deuda">$6.577.504</span></p>
+          <p class="muni">📍 FUSAGASUGA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34246369,-74.367236&amp;destination=4.34310262,-74.365655&amp;waypoints=4.34281007,-74.367206|4.34316063,-74.367137|4.34319351,-74.367137|4.34310454,-74.366706|4.3427316,-74.366081|4.34271465,-74.366033|4.34268337,-74.365852|4.34291631,-74.365663" target="_blank">🧭 Tramo 1→10</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34310262,-74.365655&amp;destination=4.34452313,-74.365219&amp;waypoints=4.3432874,-74.365722|4.3440839,-74.365396|4.34448029,-74.365563|4.34439627,-74.365618|4.34445452,-74.365857|4.34461811,-74.365889|4.34484859,-74.365863|4.34451147,-74.365404" target="_blank">🧭 Tramo 10→19</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34452313,-74.365219&amp;destination=4.34184766,-74.365385&amp;waypoints=4.34488563,-74.364925|4.34421849,-74.364877|4.34352008,-74.364724|4.34311801,-74.365202|4.34311801,-74.365202|4.34305301,-74.365197|4.34229185,-74.365437|4.34220875,-74.365486" target="_blank">🧭 Tramo 19→28</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34184766,-74.365385&amp;destination=4.34135781,-74.365553&amp;waypoints=4.34161999,-74.365353|4.34142602,-74.365571" target="_blank">🧭 Tramo 28→31</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-04"><b>🗺️ Link Mapa:</b> 04_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.html<br/><b>📊 Link Ruta Excel:</b> 04_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-04', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-04', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-04', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-04')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="04_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="04_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="04_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/04_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #F57C00">
+          <div class="ch">
+            <span class="pill" style="background:#F57C00">#5 · MOTO-SP-05</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>GUZMAN ERWIN CLEMENTE</h3>
+          <p class="meta"><b>24 órd.</b> (24 C / 0 R) · <span class="deuda">$2.191.946</span></p>
+          <p class="muni">📍 FUSAGASUGA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34708534,-74.368373&amp;destination=4.34672419,-74.366367&amp;waypoints=4.34741908,-74.368133|4.34741908,-74.368133|4.34677933,-74.367796|4.34643399,-74.367221|4.34615911,-74.36723|4.34484298,-74.36635|4.34591911,-74.366041|4.34650387,-74.366237" target="_blank">🧭 Tramo 2→11</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34672419,-74.366367&amp;destination=4.34873164,-74.367093&amp;waypoints=4.34695479,-74.366038|4.34690984,-74.366443|4.3461962,-74.366812|4.34676686,-74.366774|4.34725963,-74.366864|4.34752892,-74.367446|4.34752892,-74.367446|4.34841806,-74.367105" target="_blank">🧭 Tramo 11→22</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34873164,-74.367093&amp;destination=4.3487247,-74.366318&amp;waypoints=4.34881,-74.366755" target="_blank">🧭 Tramo 22→24</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-05"><b>🗺️ Link Mapa:</b> 05_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE.html<br/><b>📊 Link Ruta Excel:</b> 05_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-05', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-05', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-05', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-05')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="05_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="05_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="05_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/05_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #388E3C">
+          <div class="ch">
+            <span class="pill" style="background:#388E3C">#6 · MOTO-SP-06</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>AMAYA WILLIAM HERNANDO</h3>
+          <p class="meta"><b>38 órd.</b> (38 C / 0 R) · <span class="deuda">$30.976.159</span></p>
+          <p class="muni">📍 FUSAGASUGA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34225391,-74.365494&amp;destination=4.34270968,-74.365257&amp;waypoints=4.342269,-74.36523|4.34226231,-74.365229|4.34226231,-74.365229|4.34226231,-74.365229|4.34258296,-74.364997|4.34264145,-74.365004|4.34266082,-74.365009|4.34264708,-74.364981" target="_blank">🧭 Tramo 2→11</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34270968,-74.365257&amp;destination=4.34201031,-74.364231&amp;waypoints=4.34299333,-74.364815|4.34234684,-74.364832|4.34210796,-74.364553|4.34206267,-74.364516|4.34217254,-74.364308|4.34217254,-74.364308|4.34217254,-74.364308|4.34201031,-74.364231" target="_blank">🧭 Tramo 11→20</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34201031,-74.364231&amp;destination=4.34263412,-74.363872&amp;waypoints=4.34201031,-74.364231|4.34197083,-74.364022|4.34212737,-74.363984|4.34209364,-74.363889|4.34200656,-74.363773|4.34196328,-74.363751|4.34240052,-74.364106|4.34264802,-74.363903" target="_blank">🧭 Tramo 20→29</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34263412,-74.363872&amp;destination=4.34163862,-74.365302&amp;waypoints=4.34263412,-74.363872|4.34271209,-74.363526|4.34271788,-74.363519|4.34277966,-74.363386|4.34279066,-74.363042|4.34264419,-74.362634|4.34172234,-74.364401|4.34187001,-74.365014" target="_blank">🧭 Tramo 29→38</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-06"><b>🗺️ Link Mapa:</b> 06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.html<br/><b>📊 Link Ruta Excel:</b> 06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-06', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-06', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-06', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-06')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #C2185B">
+          <div class="ch">
+            <span class="pill" style="background:#C2185B">#7 · MOTO-SP-07</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>HORTUA MICHAEL IGNACIO</h3>
+          <p class="meta"><b>29 órd.</b> (29 C / 0 R) · <span class="deuda">$2.917.733</span></p>
+          <p class="muni">📍 FUSAGASUGA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.35015108,-74.372618&amp;destination=4.35035168,-74.371578&amp;waypoints=4.3498786,-74.372523|4.34995164,-74.372282|4.34993374,-74.372262|4.35078785,-74.372047|4.35029863,-74.371824|4.35026892,-74.371825|4.3502491,-74.371827|4.35029726,-74.371743" target="_blank">🧭 Tramo 1→10</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.35035168,-74.371578&amp;destination=4.3499259,-74.369373&amp;waypoints=4.35074981,-74.371238|4.35098093,-74.369787|4.35088533,-74.369786|4.35067731,-74.369958|4.35049834,-74.370185|4.34950243,-74.370171|4.34912545,-74.370127|4.34995627,-74.369898" target="_blank">🧭 Tramo 10→22</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.3499259,-74.369373&amp;destination=4.35052402,-74.367477&amp;waypoints=4.35024581,-74.369091|4.35091795,-74.36916|4.3510066,-74.369177|4.35062699,-74.368343|4.35061946,-74.368298|4.35049418,-74.367506" target="_blank">🧭 Tramo 22→29</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-07"><b>🗺️ Link Mapa:</b> 07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO.html<br/><b>📊 Link Ruta Excel:</b> 07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-07', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-07', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-07', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-07')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #0097A7">
+          <div class="ch">
+            <span class="pill" style="background:#0097A7">#8 · MOTO-SP-08</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>PATIÑO LUIS ORLANDO</h3>
+          <p class="meta"><b>28 órd.</b> (28 C / 0 R) · <span class="deuda">$4.294.392</span></p>
+          <p class="muni">📍 FUSAGASUGA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34373517,-74.373333&amp;destination=4.34843102,-74.376172&amp;waypoints=4.34401183,-74.373336|4.344302,-74.373614|4.344324,-74.373627|4.3440925,-74.372599|4.344615,-74.372547|4.34500067,-74.37264|4.345159,-74.372909|4.34799719,-74.375061" target="_blank">🧭 Tramo 2→17</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34843102,-74.376172&amp;destination=4.3504331,-74.377417&amp;waypoints=4.34920266,-74.376634|4.34907606,-74.376766|4.34933148,-74.377984|4.34924001,-74.378132|4.34893103,-74.378451|4.35083887,-74.378599|4.35078083,-74.378195" target="_blank">🧭 Tramo 17→27</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-08"><b>🗺️ Link Mapa:</b> 08_MOTO-SP-08_PATINO_LUIS_ORLANDO.html<br/><b>📊 Link Ruta Excel:</b> 08_MOTO-SP-08_PATINO_LUIS_ORLANDO_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-08', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-08', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-08', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-08')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="08_MOTO-SP-08_PATINO_LUIS_ORLANDO.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="08_MOTO-SP-08_PATINO_LUIS_ORLANDO_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="08_MOTO-SP-08_PATINO_LUIS_ORLANDO_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/08_MOTO-SP-08_PATINO_LUIS_ORLANDO.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #5D4037">
+          <div class="ch">
+            <span class="pill" style="background:#5D4037">#9 · MOTO-SP-09</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>AMAYA FREDY MAURICIO</h3>
+          <p class="meta"><b>21 órd.</b> (21 C / 0 R) · <span class="deuda">$12.983.642</span></p>
+          <p class="muni">📍 SILVANIA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.41931417,-74.368472&amp;destination=4.4221855,-74.338948&amp;waypoints=4.40633933,-74.361196|4.3996993,-74.359739|4.4028497,-74.352738|4.4014047,-74.348319|4.40166783,-74.345997|4.41645333,-74.350363|4.42219033,-74.35698|4.4207005,-74.35179" target="_blank">🧭 Tramo 1→11</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.4221855,-74.338948&amp;destination=4.48702833,-74.332789&amp;waypoints=4.45074783,-74.33216|4.4622595,-74.355441|4.47710817,-74.358796|4.488347,-74.38501|4.49183967,-74.372973|4.49202483,-74.368803|4.49215317,-74.3683" target="_blank">🧭 Tramo 11→20</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-09"><b>🗺️ Link Mapa:</b> 09_MOTO-SP-09_AMAYA_FREDY_MAURICIO.html<br/><b>📊 Link Ruta Excel:</b> 09_MOTO-SP-09_AMAYA_FREDY_MAURICIO_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-09', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-09', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-09', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-09')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="09_MOTO-SP-09_AMAYA_FREDY_MAURICIO.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="09_MOTO-SP-09_AMAYA_FREDY_MAURICIO_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="09_MOTO-SP-09_AMAYA_FREDY_MAURICIO_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/09_MOTO-SP-09_AMAYA_FREDY_MAURICIO.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #303F9F">
+          <div class="ch">
+            <span class="pill" style="background:#303F9F">#10 · MOTO-SP-10</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>SANDOVAL YOVALDY</h3>
+          <p class="meta"><b>24 órd.</b> (24 C / 0 R) · <span class="deuda">$45.437.609</span></p>
+          <p class="muni">📍 FUSAGASUGA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.32511852,-74.416153&amp;destination=4.326288,-74.347698&amp;waypoints=4.32719071,-74.409527|4.32961319,-74.407324|4.32867087,-74.397809|4.34130059,-74.396867|4.34107063,-74.396205|4.33688206,-74.393062|4.319999,-74.359885|4.325085,-74.350195" target="_blank">🧭 Tramo 3→21</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.326288,-74.347698&amp;destination=4.3293533,-74.347688" target="_blank">🧭 Tramo 21→22</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-10"><b>🗺️ Link Mapa:</b> 10_MOTO-SP-10_SANDOVAL_YOVALDY.html<br/><b>📊 Link Ruta Excel:</b> 10_MOTO-SP-10_SANDOVAL_YOVALDY_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-10', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-10', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-10', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-10')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="10_MOTO-SP-10_SANDOVAL_YOVALDY.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="10_MOTO-SP-10_SANDOVAL_YOVALDY_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="10_MOTO-SP-10_SANDOVAL_YOVALDY_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/10_MOTO-SP-10_SANDOVAL_YOVALDY.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #AFB42B">
+          <div class="ch">
+            <span class="pill" style="background:#AFB42B">#11 · MOTO-SP-11</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>RODRIGUEZ FABIO</h3>
+          <p class="meta"><b>25 órd.</b> (25 C / 0 R) · <span class="deuda">$4.619.494</span></p>
+          <p class="muni">📍 FUSAGASUGA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.3447805,-74.36418&amp;destination=4.34562133,-74.36377&amp;waypoints=4.34290733,-74.364445|4.34320583,-74.363205|4.34340367,-74.362991|4.34349717,-74.362782|4.34366,-74.363147|4.343795,-74.363095|4.34463317,-74.363255|4.345441,-74.363991" target="_blank">🧭 Tramo 2→13</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.34562133,-74.36377&amp;destination=4.34254617,-74.362576&amp;waypoints=4.34630583,-74.363607|4.34641683,-74.362423|4.34559833,-74.362829|4.3451045,-74.363286|4.34412083,-74.362422|4.34306633,-74.362321|4.34270267,-74.362522" target="_blank">🧭 Tramo 13→25</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-11"><b>🗺️ Link Mapa:</b> 11_MOTO-SP-11_RODRIGUEZ_FABIO.html<br/><b>📊 Link Ruta Excel:</b> 11_MOTO-SP-11_RODRIGUEZ_FABIO_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-11', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-11', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-11', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-11')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="11_MOTO-SP-11_RODRIGUEZ_FABIO.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="11_MOTO-SP-11_RODRIGUEZ_FABIO_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="11_MOTO-SP-11_RODRIGUEZ_FABIO_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/11_MOTO-SP-11_RODRIGUEZ_FABIO.kml" download>📍 KML</a>
+          </div>
+        </div>
+        <div class="card" style="border-top:4px solid #E64A19">
+          <div class="ch">
+            <span class="pill" style="background:#E64A19">#12 · MOTO-SP-12</span>
+            <span class="rec">Moto</span>
+          </div>
+          <h3>ACOSTA JHON</h3>
+          <p class="meta"><b>28 órd.</b> (28 C / 0 R) · <span class="deuda">$3.421.578</span></p>
+          <p class="muni">📍 PASCA</p>
+          <div class="tramos"><a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.315472,-74.31815167&amp;destination=4.328422,-74.301585&amp;waypoints=4.31608,-74.307763|4.317085,-74.306025|4.31814,-74.30526|4.31567,-74.299647|4.315446,-74.29795583|4.315395,-74.297587|4.324038,-74.298712|4.325295,-74.299096" target="_blank">🧭 Tramo 2→12</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.328422,-74.301585&amp;destination=4.316308,-74.278295&amp;waypoints=4.33129,-74.293653|4.33826717,-74.289106|4.334327,-74.288286|4.33479283,-74.285748|4.331915,-74.284262|4.330442,-74.287142|4.317085,-74.28544|4.317445,-74.28354" target="_blank">🧭 Tramo 12→21</a> <a class="mini" href="https://www.google.com/maps/dir/?api=1&amp;origin=4.316308,-74.278295&amp;destination=4.353504,-74.265594&amp;waypoints=4.322251,-74.276163|4.333118,-74.273367|4.33491667,-74.27049|4.334567,-74.266967|4.34254626,-74.27018323|4.34526,-74.279538" target="_blank">🧭 Tramo 21→28</a></div>
+          <div class="link-box" data-file-preview="MOTO-SP-12"><b>🗺️ Link Mapa:</b> 12_MOTO-SP-12_ACOSTA_JHON.html<br/><b>📊 Link Ruta Excel:</b> 12_MOTO-SP-12_ACOSTA_JHON_excel.html</div>
+          <div class="actions">
+            <button type="button" class="btn copy-link" onclick="copyOneLink('MOTO-SP-12', this)">🔗 Link Mapa</button>
+            <button type="button" class="btn copy-link" style="background:#0f766e" onclick="copyOneExcelLink('MOTO-SP-12', this)">📊 Link Excel</button>
+            <button type="button" class="btn w" onclick="copyMsg('MOTO-SP-12', this)">📋 Msj (2 Links)</button>
+            <button type="button" class="btn wa" onclick="openWaTech('MOTO-SP-12')" title="Enviar directo en WhatsApp">📲 WA</button>
+          </div>
+          <div class="sub-actions">
+            <a class="btn p" href="12_MOTO-SP-12_ACOSTA_JHON.html" target="_blank">🌐 Ver Mapa</a>
+            <a class="btn p" style="background:#e6f4ea;color:#137333" href="12_MOTO-SP-12_ACOSTA_JHON_excel.html" target="_blank">📊 Ver Excel</a>
+            <a class="btn s" href="12_MOTO-SP-12_ACOSTA_JHON_excel.xlsx" download>📥 .xlsx</a>
+            <a class="btn s" href="../kml_mymaps/12_MOTO-SP-12_ACOSTA_JHON.kml" download>📍 KML</a>
+          </div>
+        </div></div>
+  </section>
+</main>
+<div id="toast" class="toast"></div>
+<script>
+const MSGS = {"MOTO-SP-01": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-01 - GARZON EDGAR ANDRES (Moto)\n📋 *Órdenes:* 29 | 💰 *Deuda:* $10.103.307\n🏘️ *Sector:* FUSAGASUGA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/01_MOTO-SP-01_GARZON_EDGAR_ANDRES.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/01_MOTO-SP-01_GARZON_EDGAR_ANDRES_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (4):* Paso #1 (Cli 5070545: COORD. NO FIABLE: Coordenada fuera de zona (FUERA_SUMAPAZ; ir por dirección física)); Paso #2 (Cli 265257393: REVISAR CICLO/SECTOR: Dirección indica 'SAN JORGE' (a 21.9 km), pero figura en Barrio 'ACROPOLIS'); Paso #28 (Cli 280434607: COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física); Paso #29 (Cli 5043708: COORD. NO FIABLE: No coincide con Ciclo 21 Grupo 519 (dista 10.0 km vs radio 0.8 km) (ir por dirección física)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_", "MOTO-SP-02": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-02 - CRUZ WILDER HERNANDO (Moto)\n📋 *Órdenes:* 28 | 💰 *Deuda:* $7.991.633\n🏘️ *Sector:* FUSAGASUGA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/02_MOTO-SP-02_CRUZ_WILDER_HERNANDO.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/02_MOTO-SP-02_CRUZ_WILDER_HERNANDO_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_", "MOTO-SP-03": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-03 - BAQUERO SAMUEL AUGUSTO (Moto)\n📋 *Órdenes:* 23 | 💰 *Deuda:* $2.839.676\n🏘️ *Sector:* PASCA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/03_MOTO-SP-03_BAQUERO_SAMUEL_AUGUSTO.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/03_MOTO-SP-03_BAQUERO_SAMUEL_AUGUSTO_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (2):* Paso #3 (Cli 4127052: COORD. NO FIABLE: No coincide con Ciclo 19 Grupo 511 del día (dista 11.3 km) (ir por dirección física)); Paso #6 (Cli 300332396: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_", "MOTO-SP-04": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-04 - CHAVARRO DANIEL UBALDO (Moto)\n📋 *Órdenes:* 31 | 💰 *Deuda:* $6.577.504\n🏘️ *Sector:* FUSAGASUGA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/04_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/04_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (8):* Paso #8 (Cli 4068311: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/532 vs Maestro 2/534)); Paso #9 (Cli 4068317: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/532 vs Maestro 2/534)); Paso #10 (Cli 4067304: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/532 vs Maestro 2/534)); Paso #11 (Cli 4068325: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/532 vs Maestro 2/534)); Paso #26 (Cli 4066924: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/532 vs Maestro 2/534)); Paso #27 (Cli 4066920: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/532 vs Maestro 2/534)); Paso #28 (Cli 4066910: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/532 vs Maestro 2/534)); Paso #29 (Cli 4066754: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/532 vs Maestro 2/534)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_", "MOTO-SP-05": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-05 - GUZMAN ERWIN CLEMENTE (Moto)\n📋 *Órdenes:* 24 | 💰 *Deuda:* $2.191.946\n🏘️ *Sector:* FUSAGASUGA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/05_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/05_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (3):* Paso #1 (Cli 300047045: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #15 (Cli 300187743: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #16 (Cli 300302826: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_", "MOTO-SP-06": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-06 - AMAYA WILLIAM HERNANDO (Moto)\n📋 *Órdenes:* 38 | 💰 *Deuda:* $30.976.159\n🏘️ *Sector:* FUSAGASUGA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (23):* Paso #1 (Cli 4318557: COORD. NO FIABLE: No coincide con Ciclo 2 Grupo 534 (dista 3.7 km vs radio 0.2 km) | Dista 3.7 km de su Transformador E7178TR1 (radio 0.1 km) (ir por dirección física)); Paso #12 (Cli 4067918: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #14 (Cli 4068521: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #16 (Cli 4070092: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #17 (Cli 4070260: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #18 (Cli 4069485: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #19 (Cli 4442002: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #20 (Cli 4070492: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #21 (Cli 4070471: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #22 (Cli 4136276: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #23 (Cli 4068094: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #24 (Cli 4068095: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #25 (Cli 4067602: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #26 (Cli 4067601: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #28 (Cli 4068098: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #29 (Cli 4068097: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #30 (Cli 4068100: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #31 (Cli 4481839: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #32 (Cli 4067611: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #33 (Cli 4067606: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #34 (Cli 4066646: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #35 (Cli 4068743: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)); Paso #36 (Cli 4067526: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 2/534 vs Maestro 2/532)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_", "MOTO-SP-07": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-07 - HORTUA MICHAEL IGNACIO (Moto)\n📋 *Órdenes:* 29 | 💰 *Deuda:* $2.917.733\n🏘️ *Sector:* FUSAGASUGA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (3):* Paso #16 (Cli 300280062: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #17 (Cli 300200940: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #18 (Cli 300322642: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_", "MOTO-SP-08": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-08 - PATIÑO LUIS ORLANDO (Moto)\n📋 *Órdenes:* 28 | 💰 *Deuda:* $4.294.392\n🏘️ *Sector:* FUSAGASUGA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/08_MOTO-SP-08_PATINO_LUIS_ORLANDO.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/08_MOTO-SP-08_PATINO_LUIS_ORLANDO_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (10):* Paso #1 (Cli 242609276: COORD. NO FIABLE: No coincide con Ciclo 1 Grupo 532 (dista 3.0 km vs radio 0.5 km) | Dista 3.0 km de su Transformador E7163TR1 (radio 0.1 km) (ir por dirección física)); Paso #3 (Cli 300222945: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #4 (Cli 300222971: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #5 (Cli 300222936: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #6 (Cli 300222918: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #7 (Cli 300223004: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #9 (Cli 300000840: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #24 (Cli 300144059: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #25 (Cli 300144060: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #28 (Cli 300222911: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_", "MOTO-SP-09": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-09 - AMAYA FREDY MAURICIO (Moto)\n📋 *Órdenes:* 21 | 💰 *Deuda:* $12.983.642\n🏘️ *Sector:* SILVANIA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/09_MOTO-SP-09_AMAYA_FREDY_MAURICIO.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/09_MOTO-SP-09_AMAYA_FREDY_MAURICIO_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (3):* Paso #5 (Cli 300329222: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #15 (Cli 300334028: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #21 (Cli 238473973: COORD. NO FIABLE: Sin coordenada verídica en Maestro (ir por dirección física)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_", "MOTO-SP-10": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-10 - SANDOVAL YOVALDY (Moto)\n📋 *Órdenes:* 24 | 💰 *Deuda:* $45.437.609\n🏘️ *Sector:* FUSAGASUGA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/10_MOTO-SP-10_SANDOVAL_YOVALDY.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/10_MOTO-SP-10_SANDOVAL_YOVALDY_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (14):* Paso #1 (Cli 300172322: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #2 (Cli 300260759: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #4 (Cli 300071778: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #7 (Cli 300175175: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #9 (Cli 300146609: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #10 (Cli 300094211: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #14 (Cli 300063209: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #15 (Cli 300042903: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #16 (Cli 300034582: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #17 (Cli 300042913: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #19 (Cli 300165119: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #22 (Cli 262962499: REVISAR CICLO/SECTOR: Dirección indica 'LOS SAUCES' (a 1.5 km), pero figura en Barrio 'ACROPOLIS'); Paso #23 (Cli 300120598: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #24 (Cli 300317077: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_", "MOTO-SP-11": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-11 - RODRIGUEZ FABIO (Moto)\n📋 *Órdenes:* 25 | 💰 *Deuda:* $4.619.494\n🏘️ *Sector:* FUSAGASUGA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/11_MOTO-SP-11_RODRIGUEZ_FABIO.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/11_MOTO-SP-11_RODRIGUEZ_FABIO_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (7):* Paso #1 (Cli 300100771: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #4 (Cli 300104792: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #11 (Cli 285004494: COORD. NO FIABLE (Origen Excel: CENTROIDE GRUPO LECTURA): Solo centroide aproximado, confirmar dirección física); Paso #15 (Cli 300100772: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #16 (Cli 300071504: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #17 (Cli 300071498: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #20 (Cli 300049828: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_", "MOTO-SP-12": "📍 *PROGRAMACIÓN SCR - 2026-12-21*\n👷 *Cuadrilla:* MOTO-SP-12 - ACOSTA JHON (Moto)\n📋 *Órdenes:* 28 | 💰 *Deuda:* $3.421.578\n🏘️ *Sector:* PASCA\n\n🗺️ *Link Mapa:*\nhttps://fabi07calderon-lang.github.io/12_MOTO-SP-12_ACOSTA_JHON.html\n\n📊 *Link Ruta Excel:*\nhttps://fabi07calderon-lang.github.io/12_MOTO-SP-12_ACOSTA_JHON_excel.html\n\n_(En Link Mapa ves la ruta GPS paso a paso; en Link Ruta Excel ves y descargas solo tus órdenes en Excel)_\n\n⚠️ *Novedad GPS en Ruta (3):* Paso #1 (Cli 300161028: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)); Paso #7 (Cli 242151395: REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 20/518 vs Maestro 19/504)); Paso #9 (Cli 300132571: CUENTA NUEVA (300/3000): Consultar datos instalación (no dar coordenada)) _(Coord. no verídica/excluida del trazo; ubicar por dirección física)_"};
+const FILES = {"MOTO-SP-01": "01_MOTO-SP-01_GARZON_EDGAR_ANDRES.html", "MOTO-SP-02": "02_MOTO-SP-02_CRUZ_WILDER_HERNANDO.html", "MOTO-SP-03": "03_MOTO-SP-03_BAQUERO_SAMUEL_AUGUSTO.html", "MOTO-SP-04": "04_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO.html", "MOTO-SP-05": "05_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE.html", "MOTO-SP-06": "06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO.html", "MOTO-SP-07": "07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO.html", "MOTO-SP-08": "08_MOTO-SP-08_PATINO_LUIS_ORLANDO.html", "MOTO-SP-09": "09_MOTO-SP-09_AMAYA_FREDY_MAURICIO.html", "MOTO-SP-10": "10_MOTO-SP-10_SANDOVAL_YOVALDY.html", "MOTO-SP-11": "11_MOTO-SP-11_RODRIGUEZ_FABIO.html", "MOTO-SP-12": "12_MOTO-SP-12_ACOSTA_JHON.html"};
+const EXCEL_FILES = {"MOTO-SP-01": "01_MOTO-SP-01_GARZON_EDGAR_ANDRES_excel.html", "MOTO-SP-02": "02_MOTO-SP-02_CRUZ_WILDER_HERNANDO_excel.html", "MOTO-SP-03": "03_MOTO-SP-03_BAQUERO_SAMUEL_AUGUSTO_excel.html", "MOTO-SP-04": "04_MOTO-SP-04_CHAVARRO_DANIEL_UBALDO_excel.html", "MOTO-SP-05": "05_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE_excel.html", "MOTO-SP-06": "06_MOTO-SP-06_AMAYA_WILLIAM_HERNANDO_excel.html", "MOTO-SP-07": "07_MOTO-SP-07_HORTUA_MICHAEL_IGNACIO_excel.html", "MOTO-SP-08": "08_MOTO-SP-08_PATINO_LUIS_ORLANDO_excel.html", "MOTO-SP-09": "09_MOTO-SP-09_AMAYA_FREDY_MAURICIO_excel.html", "MOTO-SP-10": "10_MOTO-SP-10_SANDOVAL_YOVALDY_excel.html", "MOTO-SP-11": "11_MOTO-SP-11_RODRIGUEZ_FABIO_excel.html", "MOTO-SP-12": "12_MOTO-SP-12_ACOSTA_JHON_excel.html"};
+const META_MAP = {"MOTO-SP-01": {"id": "MOTO-SP-01", "tecnico": "GARZON EDGAR ANDRES", "recurso": "Moto", "ordenes": 29, "deuda": 10103307, "municipios": "FUSAGASUGA"}, "MOTO-SP-02": {"id": "MOTO-SP-02", "tecnico": "CRUZ WILDER HERNANDO", "recurso": "Moto", "ordenes": 28, "deuda": 7991633, "municipios": "FUSAGASUGA"}, "MOTO-SP-03": {"id": "MOTO-SP-03", "tecnico": "BAQUERO SAMUEL AUGUSTO", "recurso": "Moto", "ordenes": 23, "deuda": 2839676, "municipios": "PASCA"}, "MOTO-SP-04": {"id": "MOTO-SP-04", "tecnico": "CHAVARRO DANIEL UBALDO", "recurso": "Moto", "ordenes": 31, "deuda": 6577504, "municipios": "FUSAGASUGA"}, "MOTO-SP-05": {"id": "MOTO-SP-05", "tecnico": "GUZMAN ERWIN CLEMENTE", "recurso": "Moto", "ordenes": 24, "deuda": 2191946, "municipios": "FUSAGASUGA"}, "MOTO-SP-06": {"id": "MOTO-SP-06", "tecnico": "AMAYA WILLIAM HERNANDO", "recurso": "Moto", "ordenes": 38, "deuda": 30976159, "municipios": "FUSAGASUGA"}, "MOTO-SP-07": {"id": "MOTO-SP-07", "tecnico": "HORTUA MICHAEL IGNACIO", "recurso": "Moto", "ordenes": 29, "deuda": 2917733, "municipios": "FUSAGASUGA"}, "MOTO-SP-08": {"id": "MOTO-SP-08", "tecnico": "PATIÑO LUIS ORLANDO", "recurso": "Moto", "ordenes": 28, "deuda": 4294392, "municipios": "FUSAGASUGA"}, "MOTO-SP-09": {"id": "MOTO-SP-09", "tecnico": "AMAYA FREDY MAURICIO", "recurso": "Moto", "ordenes": 21, "deuda": 12983642, "municipios": "SILVANIA"}, "MOTO-SP-10": {"id": "MOTO-SP-10", "tecnico": "SANDOVAL YOVALDY", "recurso": "Moto", "ordenes": 24, "deuda": 45437609, "municipios": "FUSAGASUGA"}, "MOTO-SP-11": {"id": "MOTO-SP-11", "tecnico": "RODRIGUEZ FABIO", "recurso": "Moto", "ordenes": 25, "deuda": 4619494, "municipios": "FUSAGASUGA"}, "MOTO-SP-12": {"id": "MOTO-SP-12", "tecnico": "ACOSTA JHON", "recurso": "Moto", "ordenes": 28, "deuda": 3421578, "municipios": "PASCA"}};
+const GENERAL_FILE = "00_MAPA_GENERAL_2026-12-21.html";
+const PORTAL_FILE = "INDEX_PROGRAMACION_2026-12-21.html";
+
+function mkUrl(f) {
+  if (!f) return '';
+  if (window.location.protocol.startsWith('http')) {
+    return new URL(encodeURIComponent(f), window.location.href).href;
+  }
+  return f;
+}
+function mkTechPortalUrl() {
+  if (window.location.protocol.startsWith('http')) {
+    const u = new URL(window.location.href);
+    u.searchParams.set('vista', 'tecnicos');
+    u.hash = '';
+    return u.href;
+  }
+  return PORTAL_FILE + '?vista=tecnicos';
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTmr);
+  window._toastTmr = setTimeout(() => t.classList.remove('show'), 2300);
+}
+function flashBtn(btn, doneText) {
+  if (!btn) return;
+  if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+  btn.textContent = doneText || '✅ ¡Copiado!';
+  btn.classList.add('copied');
+  clearTimeout(btn._rstTmr);
+  btn._rstTmr = setTimeout(() => {
+    btn.textContent = btn.dataset.origText;
+    btn.classList.remove('copied');
+  }, 1600);
+}
+function copyTextSmart(txt, onOk) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => onOk && onOk()).catch(() => fallbackCopy(txt, onOk));
+  } else {
+    fallbackCopy(txt, onOk);
+  }
+}
+function fallbackCopy(txt, onOk) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  if (onOk) onOk();
+}
+function buildTechMsgText(id) {
+  let txt = MSGS[id] || '';
+  const f = FILES[id];
+  const fxl = EXCEL_FILES[id];
+  if (f && window.location.protocol.startsWith('http') && !txt.includes(f)) {
+    const liveUrl = mkUrl(f);
+    txt = txt.replace(/⚠️.*$/m, '🗺️ *Link Mapa:*\n' + liveUrl);
+  }
+  if (fxl && window.location.protocol.startsWith('http') && !txt.includes(fxl)) {
+    const xlUrl = mkUrl(fxl);
+    txt += '\n\n📊 *Link Ruta Excel:*\n' + xlUrl;
+  }
+  return txt;
+}
+function copyOneLink(id, btn) {
+  const u = mkUrl(FILES[id]);
+  const m = META_MAP[id] || {};
+  copyTextSmart(u, () => {
+    flashBtn(btn, '✅ Mapa Cop.');
+    showToast('🔗 Link Mapa copiado: ' + (m.id || id) + ' · ' + (m.tecnico || ''));
+  });
+}
+function copyOneExcelLink(id, btn) {
+  const u = mkUrl(EXCEL_FILES[id]);
+  const m = META_MAP[id] || {};
+  copyTextSmart(u, () => {
+    flashBtn(btn, '✅ Excel Cop.');
+    showToast('📊 Link Excel copiado: ' + (m.id || id) + ' · ' + (m.tecnico || ''));
+  });
+}
+function copyMsg(id, btn) {
+  const txt = buildTechMsgText(id);
+  const m = META_MAP[id] || {};
+  copyTextSmart(txt, () => {
+    flashBtn(btn, '✅ Msj Copiado');
+    showToast('📋 Mensaje listo para pegar en WhatsApp: ' + (m.tecnico || id));
+  });
+}
+function openWaTech(id) {
+  const txt = buildTechMsgText(id);
+  const url = 'https://wa.me/?text=' + encodeURIComponent(txt);
+  window.open(url, '_blank', 'noopener');
+}
+function copyGeneralOnlyLink(btn) {
+  const u = mkUrl(GENERAL_FILE);
+  copyTextSmart(u, () => {
+    flashBtn(btn, '✅ Link Copiado');
+    showToast('🔒 Link del Mapa General copiado (solo uso interno).');
+  });
+}
+function copyGeneralMsg(btn) {
+  const u = mkUrl(GENERAL_FILE);
+  const txt = [
+    `🌍 *MAPA GENERAL PROGRAMACIÓN SCR - 2026-12-21*`,
+    `📋 *Total:* 12 cuadrillas | 328 órdenes | 💰 $134.354.673`,
+    `⚠️ _(Uso interno supervisión — NO compartir a técnicos)_`,
+    ``,
+    `🗺️ *Abre el Mapa General completo:*`,
+    u
+  ].join('\n');
+  copyTextSmart(txt, () => {
+    flashBtn(btn, '✅ Msj Copiado');
+    showToast('🔒 Mensaje del Mapa General copiado (solo nosotros).');
+  });
+}
+function copyTechPortalUrl(btn) {
+  const u = mkTechPortalUrl();
+  copyTextSmart(u, () => {
+    flashBtn(btn, '✅ Link Copiado');
+    showToast('📲 Link de Portal SOLO Técnicos copiado (sin Mapa General).');
+  });
+}
+function buildTechSectionLines() {
+  const ids = Object.keys(FILES);
+  const out = [
+    `👷 *LINKS PARA COMPARTIR A LOS TÉCNICOS*`,
+    `_(Link Mapa + Link Ruta Excel por cada técnico):_`,
+    ``
+  ];
+  ids.forEach((id, idx) => {
+    const m = META_MAP[id] || {};
+    out.push(`*${idx + 1}. ${m.id || id} · ${m.tecnico || ''}* (${m.recurso || ''} · ${m.ordenes || 0} órd. · ${m.municipios || ''})`);
+    out.push('🗺️ Link Mapa: ' + mkUrl(FILES[id]));
+    if (EXCEL_FILES[id]) out.push('📊 Link Ruta Excel: ' + mkUrl(EXCEL_FILES[id]));
+    out.push('');
+  });
+  out.push('_(Cada técnico recibe únicamente sus dos enlaces: Link Mapa y Link Ruta Excel)_');
+  return out;
+}
+function copyTechOnlyMsgs(btn) {
+  const ids = Object.keys(FILES);
+  const lines = [
+    `👷 *LINKS MAPAS PARA COMPARTIR A LOS TÉCNICOS · SUMAPAZ (SUBZONA 5) · 2026-12-21*`,
+    `📋 *${ids.length} Cuadrillas · Separados por espacio para copiar y enviar 1 por 1:*`,
+    ``,
+    ...buildTechSectionLines().slice(2)
+  ];
+  copyTextSmart(lines.join('\n'), () => {
+    flashBtn(btn, '✅ ¡Copiado!');
+    showToast('👷 Copiados SOLO los links de ' + ids.length + ' técnicos (sin Mapa General).');
+  });
+}
+function copyAllMsgs(btn) {
+  const ids = Object.keys(FILES);
+  const portalUrl = window.location.protocol.startsWith('http') ? window.location.href.split('#')[0] : PORTAL_FILE;
+  const lines = [
+    `🗺️ *PROGRAMACIÓN SCR SUMAPAZ (SUBZONA 5) · 2026-12-21*`,
+    `📋 *12 Cuadrillas · 328 Órdenes · $134.354.673*`,
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🔒 *APARTADO MAPA GENERAL (SOLO PARA NOSOTROS)*`,
+    `⚠️ _Uso interno — NO enviar estos enlaces a los técnicos:_`,
+    ``,
+    `🌍 *Mapa General (todas las cuadrillas):*`,
+    mkUrl(GENERAL_FILE),
+    ``,
+    `🌐 *Portal Web Completo (con botón fácil por técnico):*`,
+    portalUrl,
+    ``,
+    `📲 *Link Portal SOLO Técnicos (oculta el Mapa General · ideal para copiar 1 por 1):*`,
+    mkTechPortalUrl(),
+    ``,
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    ...buildTechSectionLines()
+  ];
+  copyTextSmart(lines.join('\n'), () => {
+    flashBtn(btn, '✅ ¡Todo Copiado!');
+    showToast('📋 Copiados Apartado General + ' + ids.length + ' técnicos separados por espacio.');
+  });
+}
+function toggleGeneralSection(show) {
+  const sec = document.getElementById('secGeneral');
+  const bar = document.getElementById('showGenBar');
+  if (!sec || !bar) return;
+  if (show) {
+    sec.classList.remove('hidden');
+    bar.classList.remove('show');
+  } else {
+    sec.classList.add('hidden');
+    bar.classList.add('show');
+  }
+}
+// Inicialización de enlaces visibles y soporte ?admin=1
+(function initPortal() {
+  Object.keys(FILES).forEach(id => {
+    const el = document.querySelector(`[data-file-preview="${CSS.escape(id)}"]`);
+    if (el) el.innerHTML = '<b>🗺️ Link Mapa:</b> ' + mkUrl(FILES[id]) + (EXCEL_FILES[id] ? '<br/><b>📊 Link Ruta Excel:</b> ' + mkUrl(EXCEL_FILES[id]) : '');
+  });
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('admin') === '1') {
+    toggleGeneralSection(true);
+  }
+})();
+</script></body></html>
