@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-SP-12 · ACOSTA JHON · 2026-12-28</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #E64A19">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-SP-12 - ACOSTA JHON</div>
+        <div class="xl-sub">Moto · 2026-12-28 · FUSAGASUGA · 25 órdenes · Deuda: $4.545.834</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="12_MOTO-SP-12_ACOSTA_JHON.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="12_MOTO-SP-12_ACOSTA_JHON_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (25)</button>
+      
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/25 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-SP-12)</span>
+    <span id="lblVisibleCount">25 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-28_MOTO-SP-12";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 12 NO 5 41 COBURGO", "cliente": "4247686", "medidor": "111940", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33961718,-74.361159", "cells": ["CL 12 NO 5 41 COBURGO", "4247686", "111940.0", "5247686", "Corte", "$244.065", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459630", "333897270", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "132", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33961718", "-74.361159", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 6 NO 11 54", "cliente": "4055199", "medidor": "32866675", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33990843,-74.360803", "cells": ["KR 6 NO 11 54", "4055199", "32866675.0", "5055199", "Corte", "$473.893", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459594", "333897240", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "124", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33990843", "-74.360803", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 12 NO 4 34", "cliente": "4144454", "medidor": "11325104", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33963391,-74.360602", "cells": ["CL 12 NO 4 34", "4144454", "11325104.0", "5144454", "Corte", "$87.304", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459394", "333898708", "Programable", "462 [01/09] > 411 [31/08] > 433 [31/07]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "106", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33963391", "-74.360602", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 11 B NO 04 - 29", "cliente": "4290416", "medidor": "11054482", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33997028,-74.360533", "cells": ["CL 11 B NO 04 - 29", "4290416", "11054482.0", "5270280", "Corte", "$71.186", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459491", "333899262", "Programable", "460 [31/07] > 411 [31/07]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "93", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33997028", "-74.360533", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 4 NO 11 - 29", "cliente": "4338688", "medidor": "12058652", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33992939,-74.36016", "cells": ["KR 4 NO 11 - 29", "4338688", "12058652.0", "5279667", "Corte", "$135.253", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459752", "333897725", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "68", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33992939", "-74.36016", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 11 B NO 3 67 B COBURGO", "cliente": "4053504", "medidor": "202508022948", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33994122,-74.360106", "cells": ["CL 11 B NO 3 67 B COBURGO", "4053504", "202508022948.0", "5053504", "Corte", "$119.702", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459803", "333898181", "Programable", "038 [16/07]", "HISTORIAL REGULAR (038)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "37", "Última visita registrada con resultado 038. Seguir criterio estándar de deuda/altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33994122", "-74.360106", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CRA 4 NO 11A-20 AP 301 COBURGO", "cliente": "4250812", "medidor": "229595", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33993289,-74.360082", "cells": ["CRA 4 NO 11A-20 AP 301 COBURGO", "4250812", "229595.0", "5250812", "Corte", "$68.135", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459506", "333899276", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "34", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33993289", "-74.360082", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 12 NO 3 10 PI 2", "cliente": "4228619", "medidor": "70201344", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33953345,-74.36003", "cells": ["CL 12 NO 3 10 PI 2", "4228619", "70201344.0", "5228619", "Corte", "$134.745", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459753", "333897726", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "50", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33953345", "-74.36003", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 1 NO 11 17 19 21", "cliente": "4053310", "medidor": "38045", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33931355,-74.357687", "cells": ["KR 1 NO 11 17 19 21", "4053310", "38045.0", "5053310", "Corte", "$103.061", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459854", "333898217", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "418", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33931355", "-74.357687", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 11 NO 01 B 57", "cliente": "4587971", "medidor": "372131", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33897667,-74.356241", "cells": ["CL 11 NO 01 B 57", "4587971", "372131.0", "5320977", "Corte", "$88.169", "BELLAVISTA", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459386", "333898703", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "375", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33897667", "-74.356241", "MSFSU02", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 1 NO 10 04", "cliente": "4055582", "medidor": "87825", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34013982,-74.357312", "cells": ["KR 1 NO 10 04", "4055582", "87825.0", "5055582", "Corte", "$102.864", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459856", "333898219", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "211", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34013982", "-74.357312", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 1 No 10A-03 TEJAR", "cliente": "4052912", "medidor": "21506560", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33987511,-74.357413", "cells": ["KR 1 No 10A-03 TEJAR", "4052912", "21506560.0", "5052912", "Corte", "$573.927", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459588", "333897236", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "429", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33987511", "-74.357413", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 1 N 10A-33", "cliente": "4052763", "medidor": "200234834", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33962965,-74.357488", "cells": ["KR 1 N 10A-33", "4052763", "200234834.0", "5052763", "Corte", "$128.643", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459774", "333898161", "Programable", "455 [02/12] > 462 [06/06] > 488 [05/06] > 488 [03/06]", "REQUERIMIENTO TÉCNICO CAMIONETA (455)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "425", "Última visita finalizó con 455 Programar Camioneta. Requiere asegurar suspensión o intervención técnica con camioneta.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.33962965", "-74.357488", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 1A N 10A-40", "cliente": "4052921", "medidor": "290538", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3397823,-74.357832", "cells": ["KR 1A N 10A-40", "4052921", "290538.0", "5052921", "Corte", "$384.911", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459604", "333897247", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "439", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.3397823", "-74.357832", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 10 NO 1 54 LC", "cliente": "4145602", "medidor": "20303610", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34088124,-74.35813", "cells": ["CL 10 NO 1 54 LC", "4145602", "20303610.0", "5145602", "Corte", "$105.194", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459850", "333898214", "Programable", "433 [02/12] > 433 [01/07]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "203", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34088124", "-74.35813", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 10 NO 2 35", "cliente": "4055605", "medidor": "3002514", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34101069,-74.358593", "cells": ["CL 10 NO 2 35", "4055605", "3002514.0", "5055605", "Corte", "$166.270", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459681", "333897675", "Programable", "433 [28/10] > 433 [28/09] > 433 [01/06]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "256", "Cliente con 3 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34101069", "-74.358593", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 10 A NO 2 40", "cliente": "4052732", "medidor": "25659574", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34062198,-74.358882", "cells": ["CL 10 A NO 2 40", "4052732", "25659574.0", "5052732", "Corte", "$89.427", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459378", "333898697", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "291", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34062198", "-74.358882", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 10 NO 2 A - 31 PI 2", "cliente": "267453303", "medidor": "21506295", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34129806,-74.359211", "cells": ["CL 10 NO 2 A - 31 PI 2", "267453303", "21506295.0", "7763632", "Corte", "$173.084", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035453004", "333889843", "Pre-asignado", "460 [28/10] > 411 [28/10] > 460 [29/09] > 411 [28/09]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "279", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "ACOSTA JHON", "24/12/2026", "📍 Abrir GPS", "4.34129806", "-74.359211", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 10 NO 3 33", "cliente": "4055392", "medidor": "18304558", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34133013,-74.359528", "cells": ["CL 10 NO 3 33", "4055392", "18304558.0", "5055392", "Corte", "$62.433", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459555", "333899303", "Programable", "433 [02/09]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "179", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34133013", "-74.359528", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 10 N 3 - 53 ANTONIO NARI", "cliente": "4055389", "medidor": "87931", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34124362,-74.359783", "cells": ["CL 10 N 3 - 53 ANTONIO NARI", "4055389", "87931.0", "5055389", "Corte", "$89.898", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459375", "333898694", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "175", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34124362", "-74.359783", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 10 NO 4 27", "cliente": "4055381", "medidor": "202508034673", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34119274,-74.360301", "cells": ["CL 10 NO 4 27", "4055381", "202508034673.0", "5055381", "Corte", "$408.183", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459602", "333897245", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "166", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34119274", "-74.360301", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 10 NO 4 - 55 AP 102", "cliente": "243429873", "medidor": "20347869", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34119138,-74.360545", "cells": ["CL 10 NO 4 - 55 AP 102", "243429873", "20347869.0", "7585837", "Corte", "$137.882", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459746", "333897721", "Programable", "460 [01/12] > 411 [01/12]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "163", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34119138", "-74.360545", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 11 NO 5 25", "cliente": "4055221", "medidor": "8001093", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34065367,-74.361149", "cells": ["CL 11 NO 5 25", "4055221", "8001093.0", "5055221", "Corte", "$444.402", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459598", "333897242", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "151", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34065367", "-74.361149", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 24, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 4 NO 11 - 04", "cliente": "4281930", "medidor": "25662395", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34024405,-74.360237", "cells": ["KR 4 NO 11 - 04", "4281930", "25662395.0", "5269025", "Corte", "$87.457", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 4 CO-Corte Masivo", "1035459388", "333898705", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "78", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34024405", "-74.360237", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 25, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 11 No 3 - 37", "cliente": "4218154", "medidor": "402042", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34042874,-74.359849", "cells": ["CL 11 No 3 - 37", "4218154", "402042.0", "5218154", "Corte", "$65.746", "ACROPOLIS", "FUSAGASUGA", "07", "533", "Ciclo 3 CO-Corte Masivo (deuda alta)", "1035459521", "333899283", "Programable", "460 [31/07] > 411 [31/07]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "3", "4", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "ACOSTA JHON", "28/12/2026", "📍 Abrir GPS", "4.34042874", "-74.359849", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
+    }).join('');
+
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>

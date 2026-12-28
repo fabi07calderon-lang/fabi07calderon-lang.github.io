@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-SP-08 · PATIÑO LUIS ORLANDO · 2026-12-28</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #0097A7">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-SP-08 - PATIÑO LUIS ORLANDO</div>
+        <div class="xl-sub">Moto · 2026-12-28 · FUSAGASUGA · 30 órdenes · Deuda: $2.687.449</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="08_MOTO-SP-08_PATINO_LUIS_ORLANDO.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="08_MOTO-SP-08_PATINO_LUIS_ORLANDO_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (30)</button>
+      
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/30 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-SP-08)</span>
+    <span id="lblVisibleCount">30 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2026-12-28_MOTO-SP-08";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "BL. A INT. 31 ETAPA I", "cliente": "4251118", "medidor": "211473", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3497225,-74.356346", "cells": ["BL. A INT. 31 ETAPA I", "4251118", "211473.0", "5251118", "Corte", "$64.395", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459539", "333899293", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "1028", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.3497225", "-74.356346", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "TRANV 4 ESTE # 2 NORTE 182 BL. AINT.29", "cliente": "4247915", "medidor": "207497", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34970283,-74.356332", "cells": ["TRANV 4 ESTE # 2 NORTE 182 BL. AINT.29", "4247915", "207497.0", "5247915", "Corte", "$91.123", "CONJ. LAS PALMAS", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459370", "333898693", "Programable", "422 [24/09]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "1026", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.34970283", "-74.356332", "MSFSU11", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NORTE NO 4 ESTE - 100 B1 B CA 24", "cliente": "4247930", "medidor": "207506", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35002517,-74.356049", "cells": ["CL 2 NORTE NO 4 ESTE - 100 B1 B CA 24", "4247930", "207506.0", "5247930", "Corte", "$69.232", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459501", "333899270", "Programable", "433 [26/10] > 433 [03/07]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "989", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35002517", "-74.356049", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 6/532 vs Maestro 6/531)", "direccion": "CL 1 NO 2 45 ESTE IN 31 B", "cliente": "4067186", "medidor": "19474487", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3491534,-74.355075", "cells": ["CL 1 NO 2 45 ESTE IN 31 B", "4067186", "19474487.0", "5067186", "Corte", "$131.258", "ACROPOLIS", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459768", "333897736", "Programable", "433 [06/05]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 6/532 vs Maestro 6/531)", "False", "False", "", "1", "1274", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.3491534", "-74.355075", "MSFSUT5", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NORTE NO 4 ESTE - 100 IN 16 BQ C URB LA PALMA", "cliente": "4250871", "medidor": "230171", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34944017,-74.355034", "cells": ["CL 2 NORTE NO 4 ESTE - 100 IN 16 BQ C URB LA PALMA", "4250871", "230171.0", "5250871", "Corte", "$114.338", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459821", "333898193", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "746", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.34944017", "-74.355034", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NORTE NO 4 ESTE -100 BQ C IN 14 CONJ LA PALMA", "cliente": "4251028", "medidor": "230485", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.349481,-74.355129", "cells": ["CL 2 NORTE NO 4 ESTE -100 BQ C IN 14 CONJ LA PALMA", "4251028", "230485.0", "5251028", "Corte", "$63.963", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459545", "333899297", "Programable", "460 [21/08] > 411 [14/08] > 411 [28/07] > 433 [03/07]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "744", "Histórico con 2 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.349481", "-74.355129", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NORTE NO 4 ESTE - 100 IN 18 BQ D", "cliente": "4252828", "medidor": "25662918", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34976167,-74.35506", "cells": ["CL 2 NORTE NO 4 ESTE - 100 IN 18 BQ D", "4252828", "25662918.0", "5252828", "Corte", "$78.108", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459450", "333898742", "Programable", "433 [26/11]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "789", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.34976167", "-74.35506", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "BL. E INT. 15 LA PALMA", "cliente": "4250367", "medidor": "213648", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.34996617,-74.355103", "cells": ["BL. E INT. 15 LA PALMA", "4250367", "213648.0", "5250367", "Corte", "$67.153", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459515", "333899279", "Programable", "422 [24/09]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "827", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.34996617", "-74.355103", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "BL. E INT. 10 LA PALMA", "cliente": "4252174", "medidor": "231091", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35000483,-74.355035", "cells": ["BL. E INT. 10 LA PALMA", "4252174", "231091.0", "5252174", "Corte", "$69.318", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459497", "333899268", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "822", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35000483", "-74.355035", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NORTE NO 4 ESTE - 100 IN 8 BQ G", "cliente": "4252808", "medidor": "25659455", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.350607,-74.355284", "cells": ["CL 2 NORTE NO 4 ESTE - 100 IN 8 BQ G", "4252808", "25659455.0", "5252808", "Corte", "$122.323", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459793", "333898175", "Programable", "460 [26/11] > 411 [26/11] > 433 [26/10] > 433 [31/08]", "PAGO TARDÍO HABITUAL (433/422)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "900", "Cliente con 3 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.350607", "-74.355284", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NORTE NO 4 ESTE - 100 BQ I IN 7 BARRIO URB LA PALMA", "cliente": "4252342", "medidor": "25663106", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35105233,-74.355105", "cells": ["CL 2 NORTE NO 4 ESTE - 100 BQ I IN 7 BARRIO URB LA PALMA", "4252342", "25663106.0", "5252342", "Corte", "$64.042", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459543", "333899295", "Programable", "433 [27/11] > 433 [27/10] > 222 [02/07] > 038 [30/06]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "963", "Cliente con 3 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35105233", "-74.355105", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NO 05 A 92 IN", "cliente": "4457959", "medidor": "294347", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35085267,-74.354548", "cells": ["CL 2 NO 05 A 92 IN", "4457959", "294347.0", "5300130", "Corte", "$60.483", "FUSAGASUGA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459582", "333899317", "Programable", "433 [26/11] > 433 [24/09] > 433 [31/08] > 433 [28/07]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "599", "Cliente con 4 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35085267", "-74.354548", "MSFSU58", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NORTE 5 A ESTE- 92 BQ C IN 38.", "cliente": "4456977", "medidor": "322438", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.350551,-74.354779", "cells": ["CL 2 NORTE 5 A ESTE- 92 BQ C IN 38.", "4456977", "322438.0", "5299925", "Corte", "$72.848", "FUSAGASUGA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459474", "333899250", "Programable", "433 [30/06]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "646", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.350551", "-74.354779", "MSFSU58", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NO 5 A ESTE - 92 BQ C IN 6", "cliente": "4454500", "medidor": "290585", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35025517,-74.354581", "cells": ["CL 2 NO 5 A ESTE - 92 BQ C IN 6", "4454500", "290585.0", "5299547", "Corte", "$137.959", "FUSAGASUGA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459743", "333897720", "Programable", "433 [26/10] > 433 [24/09]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "654", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35025517", "-74.354581", "MSFSU58", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NO 05 A 92 IN", "cliente": "4466468", "medidor": "292166", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35055533,-74.353956", "cells": ["CL 2 NO 05 A 92 IN", "4466468", "292166.0", "5301629", "Corte", "$101.089", "FUSAGASUGA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459864", "333898227", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "568", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35055533", "-74.353956", "MSFSU58", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 16, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NORTE NO 05 A ESTE 40 BQ F IN 5", "cliente": "4459158", "medidor": "294342", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3501005,-74.353821", "cells": ["CL 2 NORTE NO 05 A ESTE 40 BQ F IN 5", "4459158", "294342.0", "5300298", "Corte", "$146.148", "FUSAGASUGA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459724", "333897706", "Programable", "433 [26/11] > 433 [24/09] > 433 [30/06] > 433 [29/05]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "523", "Cliente con 4 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.3501005", "-74.353821", "MSFSU58", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 17, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 2 NO 05 A 92 IN", "cliente": "4463795", "medidor": "338333", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.350354,-74.353469", "cells": ["CL 2 NO 05 A 92 IN", "4463795", "338333.0", "5301149", "Corte", "$65.689", "FUSAGASUGA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459527", "333899286", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "553", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.350354", "-74.353469", "MSFSU58", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 18, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 ESTE NO 02 NORTE - 118 UN A AP 108", "cliente": "4797370", "medidor": "388568", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3502465,-74.352679", "cells": ["KR 7 ESTE NO 02 NORTE - 118 UN A AP 108", "4797370", "388568.0", "5536940", "Corte", "$85.281", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459408", "333898716", "Programable", "433 [26/11] > 433 [28/10] > 433 [29/05]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "70", "Cliente con 3 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.3502465", "-74.352679", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 19, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 ESTE NO 02 NORTE - 118 UN A AP 109", "cliente": "4796655", "medidor": "375600", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35004417,-74.352706", "cells": ["KR 7 ESTE NO 02 NORTE - 118 UN A AP 109", "4796655", "375600.0", "5536797", "Corte", "$72.682", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459476", "333899251", "Programable", "460 [28/10] > 411 [28/10] > 460 [24/09] > 411 [24/09]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "52", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35004417", "-74.352706", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 20, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 ESTE NO 4 NORTE 02 TO F AP 201", "cliente": "4939199", "medidor": "23539497", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.349969,-74.352592", "cells": ["KR 7 ESTE NO 4 NORTE 02 TO F AP 201", "4939199", "23539497.0", "5578898", "Corte", "$87.378", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459392", "333898707", "Programable", "433 [30/06]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "131", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.349969", "-74.352592", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 21, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 ESTE NO 02 NORTE - 118 TO K3Y4 AP 207", "cliente": "4936061", "medidor": "390952", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35055833,-74.351823", "cells": ["KR 7 ESTE NO 02 NORTE - 118 TO K3Y4 AP 207", "4936061", "390952.0", "5578536", "Corte", "$64.704", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459537", "333899292", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "184", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35055833", "-74.351823", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 22, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 ESTE NO 02 NORTE - 118 TO K 3Y4 AP 406", "cliente": "4936213", "medidor": "390959", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35052417,-74.351717", "cells": ["KR 7 ESTE NO 02 NORTE - 118 TO K 3Y4 AP 406", "4936213", "390959.0", "5578564", "Corte", "$125.613", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459783", "333898169", "Programable", "460 [27/11] > 411 [26/11]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "189", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35052417", "-74.351717", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 23, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 ESTE NO 02 NORTE - 118 TO L 3Y4 AP 106", "cliente": "4935923", "medidor": "406390", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35078967,-74.351645", "cells": ["KR 7 ESTE NO 02 NORTE - 118 TO L 3Y4 AP 106", "4935923", "406390.0", "5578512", "Corte", "$63.064", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459553", "333899302", "Programable", "433 [26/11] > 460 [24/09] > 411 [24/09] > 422 [02/09]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "210", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35078967", "-74.351645", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 24, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 ESTE NO 02 NORTE - 118 TO M 3Y4 AP 406", "cliente": "4935821", "medidor": "406385", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35105483,-74.351558", "cells": ["KR 7 ESTE NO 02 NORTE - 118 TO M 3Y4 AP 406", "4935821", "406385.0", "5578494", "Corte", "$154.643", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459708", "333897696", "Programable", "460 [26/11] > 411 [26/11]", "SERVICIO RECONECTADO POR EMPRESA (460)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "223", "La empresa le reconectó el servicio al subsanarse el motivo/pago previo (460). Proceder con regla estándar según nueva deuda acumulada.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35105483", "-74.351558", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 25, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 ESTE NO 02 NORTE - 118 TO L 1Y2 AP 101", "cliente": "4934191", "medidor": "390399", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35093083,-74.352074", "cells": ["KR 7 ESTE NO 02 NORTE - 118 TO L 1Y2 AP 101", "4934191", "390399.0", "5578253", "Corte", "$113.866", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459826", "333898195", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "250", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35093083", "-74.352074", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 26, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 ESTE NO 02 NORTE - 118 TO K 1Y2 104", "cliente": "4934633", "medidor": "390384", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35066117,-74.352103", "cells": ["KR 7 ESTE NO 02 NORTE - 118 TO K 1Y2 104", "4934633", "390384.0", "5578327", "Corte", "$63.099", "LA PALMA", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459551", "333899301", "Programable", "038 [26/10] > 422 [26/10] > 460 [24/09] > 411 [24/09]", "HISTORIAL REGULAR (038)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "1", "268", "Última visita registrada con resultado 038. Seguir criterio estándar de deuda/altura.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35066117", "-74.352103", "MSFSU23", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 27, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 6/532 vs Maestro 6/531)", "direccion": "TV 4 NO 03 C 118 CA 11", "cliente": "4528415", "medidor": "8316454", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35252957,-74.355323", "cells": ["TV 4 NO 03 C 118 CA 11", "4528415", "8316454.0", "5311926", "Corte", "$100.129", "ACROPOLIS", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459870", "333898231", "Programable", "SIN HISTORIAL (5 MESES)", "SIN HISTORIAL 5M (CLIENTE NUEVO)", "DEUDA PENDIENTE", "REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 6/532 vs Maestro 6/531)", "False", "False", "", "1", "1100", "Sin antecedentes en histórico de 5 meses. Aplica regla estándar por Deuda y Altura.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35252957", "-74.355323", "MSFSUT5", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 28, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 6/532 vs Maestro 6/531)", "direccion": "DG 6 NORTE NO 03 ESTE - 57 MZ F CA 17", "cliente": "4528852", "medidor": "8311865", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3529011,-74.355392", "cells": ["DG 6 NORTE NO 03 ESTE - 57 MZ F CA 17", "4528852", "8311865.0", "5311989", "Corte", "$99.570", "ACROPOLIS", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459347", "333898232", "Programable", "433 [26/10]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 6/532 vs Maestro 6/531)", "False", "False", "", "1", "1144", "Cliente con 1 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.3529011", "-74.355392", "MSFSUT5", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 29, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 6/532 vs Maestro 6/531)", "direccion": "TV 4 NO 03 C 118 CA 07", "cliente": "4528541", "medidor": "8316450", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3529064,-74.355418", "cells": ["TV 4 NO 03 C 118 CA 07", "4528541", "8316450.0", "5311944", "Corte", "$76.026", "ACROPOLIS", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459456", "333898746", "Programable", "422 [27/11] > 433 [27/10] > 422 [24/09] > 433 [31/08]", "PAGO TARDÍO HABITUAL (422)", "DEUDA PENDIENTE", "REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 6/532 vs Maestro 6/531)", "False", "False", "", "1", "1113", "Cliente con 4 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.3529064", "-74.355418", "MSFSUT5", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 30, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "REVISAR", "coord_alerta": "REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 6/532 vs Maestro 6/531)", "direccion": "DIAGONAL 6 NORTE 3 ESTE 57 MANZANA C CASA 14", "cliente": "213364459", "medidor": "18268069", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.35323252,-74.3551", "cells": ["DIAGONAL 6 NORTE 3 ESTE 57 MANZANA C CASA 14", "213364459", "18268069.0", "7177101", "Corte", "$61.925", "ACROPOLIS", "FUSAGASUGA", "06", "532", "Ciclo 4 CO-Corte Masivo", "1035459563", "333899308", "Programable", "433 [26/10] > 433 [24/09]", "PAGO TARDÍO HABITUAL (433)", "DEUDA PENDIENTE", "REVISAR CICLO/SECTOR: Ciclo/Grupo difiere (Excel 6/532 vs Maestro 6/531)", "False", "False", "", "1", "1238", "Cliente con 2 visitas finalizadas por pago cancelado. Cultura de pago con presencia de cuadrilla. Asignar moto independiente de la deuda para recuperar cartera sin saturar camioneta.", "PATIÑO LUIS ORLANDO", "28/12/2026", "📍 Abrir GPS", "4.35323252", "-74.3551", "MSFSUT5", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
+    }).join('');
+
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
+        ? '<span class="gps-link warn" style="cursor:default" title="Cuenta nueva (300/3000): No usar coordenada">🆕 Cuenta nueva · Datos inst.</span>'
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>
