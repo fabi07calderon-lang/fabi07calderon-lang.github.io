@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=2.0"/>
+<title>Excel Ruta · MOTO-SP-05 · GUZMAN ERWIN CLEMENTE · 2027-01-02</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: #eef2f6; color: #0f172a; overflow: hidden; }
+  .xl-app { display: flex; flex-direction: column; height: 100dvh; width: 100%; }
+  .xl-top { background: linear-gradient(135deg, #107C41, #0B532C); color: #fff; padding: 8px 12px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .xl-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .xl-title { font-size: 14px; font-weight: 800; line-height: 1.2; }
+  .xl-sub { font-size: 11px; opacity: .92; margin-top: 2px; }
+  .xl-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .xl-btn { text-decoration: none; border: none; border-radius: 7px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; white-space: nowrap; }
+  .xl-btn.map { background: #ffffff; color: #0B532C; }
+  .xl-btn.dl { background: #1d4ed8; color: #fff; }
+  .xl-btn.zoom { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+
+  .xl-toolbar { background: #fff; border-bottom: 1px solid #cbd5e1; padding: 6px 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .xl-search { flex: 1; min-width: 170px; padding: 6px 10px; border: 1.5px solid #cbd5e1; border-radius: 7px; font-size: 12.5px; outline: none; }
+  .xl-search:focus { border-color: #107C41; }
+  .xl-chips { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+  .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .chip.active { background: #107C41; color: #fff; border-color: #107C41; }
+  .chip.chip-danger { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+  .chip.chip-danger.active { background: #dc2626; color: #fff; border-color: #dc2626; }
+  .xl-stats { font-size: 11px; font-weight: 700; color: #334155; background: #f1f5f9; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+  .xl-noasig-banner { background: #fef2f2; border-bottom: 2px solid #dc2626; color: #991b1b; padding: 7px 12px; font-size: 11.5px; line-height: 1.35; flex-shrink: 0; }
+
+  .xl-formula-bar { background: #f8fafc; border-bottom: 1px solid #cbd5e1; padding: 4px 10px; font-size: 11.5px; color: #1e293b; display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 26px; }
+  .fx-tag { background: #e2e8f0; color: #475569; font-weight: 800; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 10.5px; }
+  .fx-val { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Segoe UI', sans-serif; }
+
+  .xl-sheet-wrap { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; background: #fff; position: relative; }
+  table.xl-grid { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 12px; }
+  table.xl-grid th, table.xl-grid td { border-right: 1px solid #d1d5db; border-bottom: 1px solid #d1d5db; padding: 6px 9px; vertical-align: middle; white-space: nowrap; }
+  table.xl-grid thead th { position: sticky; top: 0; z-index: 20; background: #1F4E78; color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; border-bottom: 2px solid #0f172a; }
+  table.xl-grid th.col-fix0, table.xl-grid td.col-fix0 { position: sticky; left: 0; z-index: 15; min-width: 42px; max-width: 42px; text-align: center; background: #f1f5f9; }
+  table.xl-grid th.col-fix1, table.xl-grid td.col-fix1 { position: sticky; left: 42px; z-index: 15; min-width: 54px; max-width: 54px; text-align: center; font-weight: 800; border-right: 2px solid #64748b; background: #f8fafc; }
+  table.xl-grid thead th.col-fix0, table.xl-grid thead th.col-fix1 { z-index: 30; background: #163A59; }
+
+  table.xl-grid tbody tr { background: #ffffff; cursor: pointer; }
+  table.xl-grid tbody tr:nth-child(even) { background: #f8fafc; }
+  table.xl-grid tbody tr:nth-child(even) td.col-fix0, table.xl-grid tbody tr:nth-child(even) td.col-fix1 { background: #eff6ff; }
+  table.xl-grid tbody tr.row-recox { background: #ecfdf5; }
+  table.xl-grid tbody tr.row-recox td.col-fix1 { background: #d1fae5; color: #065f46; }
+  table.xl-grid tbody tr.row-alert { background: #fffbeb; }
+  table.xl-grid tbody tr.row-no-asig { background: #fef2f2 !important; color: #7f1d1d; }
+  table.xl-grid tbody tr.row-no-asig td.col-fix0, table.xl-grid tbody tr.row-no-asig td.col-fix1 { background: #fecaca !important; color: #991b1b; }
+  .badge-no-asig { display: inline-block; background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+  .badge-ok-asig { display: inline-block; background: #dcfce7; color: #166534; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+  table.xl-grid tbody tr.row-done { opacity: 0.65; }
+  table.xl-grid tbody tr.row-selected { outline: 2px solid #107C41; outline-offset: -2px; background: #dcfce7 !important; }
+  table.xl-grid tbody tr.row-selected td.col-fix0, table.xl-grid tbody tr.row-selected td.col-fix1 { background: #bbf7d0 !important; }
+  table.xl-grid td.td-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #991b1b; }
+  table.xl-grid td.td-center { text-align: center; }
+  table.xl-grid td.td-dir { min-width: 210px; max-width: 300px; white-space: normal; line-height: 1.25; font-weight: 600; }
+
+  .compact table.xl-grid { font-size: 11px; }
+  .compact table.xl-grid th, .compact table.xl-grid td { padding: 4px 6px; }
+
+  .done-btn { width: 24px; height: 24px; border-radius: 6px; border: 1.5px solid #94a3b8; background: #fff; cursor: pointer; font-weight: 800; font-size: 13px; color: #065f46; display: inline-flex; align-items: center; justify-content: center; }
+  .done-btn.on { background: #16a34a; border-color: #16a34a; color: #fff; }
+  .gps-link { display: inline-block; background: #e8f0fe; color: #1967d2; padding: 3px 8px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 11px; }
+  .gps-link.warn { background: #fef3c7; color: #92400e; }
+
+  .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast.show { opacity: 1; }
+  .xl-sheet-tab { background: #e2e8f0; border-top: 1px solid #cbd5e1; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #334155; flex-shrink: 0; }
+  .tab-pill { background: #fff; color: #107C41; font-weight: 800; padding: 3px 10px; border-radius: 4px 4px 0 0; border: 1px solid #cbd5e1; border-bottom: 2px solid #107C41; }
+</style>
+</head>
+<body>
+<div class="xl-app" id="xlApp">
+  <header class="xl-top" style="border-bottom:3px solid #1976D2">
+    <div class="xl-top-row">
+      <div>
+        <div class="xl-title">📊 EXCEL DE RUTA · MOTO-SP-05 - GUZMAN ERWIN CLEMENTE</div>
+        <div class="xl-sub">Moto · 2027-01-02 · FUSAGASUGA · 15 órdenes · Deuda: $80.766.134</div>
+      </div>
+      <div class="xl-actions">
+        <a class="xl-btn map" href="02_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE.html">🗺️ Ver Mi Mapa</a>
+        <a class="xl-btn dl" href="02_MOTO-SP-05_GUZMAN_ERWIN_CLEMENTE_excel.xlsx" download>📥 Descargar .xlsx</a>
+        <button type="button" class="xl-btn zoom" onclick="toggleCompact()">🔍 Compacto</button>
+      </div>
+    </div>
+  </header>
+  
+
+  <div class="xl-toolbar">
+    <input type="text" id="qInput" class="xl-search" placeholder="🔍 Buscar Paso, Cliente, Cuenta, Medidor, Dirección, Barrio..." oninput="renderRows()"/>
+    <div class="xl-chips">
+      <button type="button" class="chip active" data-f="all" onclick="setFilter('all', this)">Todas (15)</button>
+      
+      <button type="button" class="chip" data-f="cortes" onclick="setFilter('cortes', this)">Cortes</button>
+      <button type="button" class="chip" data-f="recox" onclick="setFilter('recox', this)">Reconexiones</button>
+      <button type="button" class="chip" data-f="pend" onclick="setFilter('pend', this)">⏳ Pendientes</button>
+      <button type="button" class="chip" data-f="done" onclick="setFilter('done', this)">✅ Realizadas</button>
+    </div>
+    <span class="xl-stats" id="lblStats">0/15 hechas</span>
+  </div>
+
+  <div class="xl-formula-bar">
+    <span class="fx-tag">fx</span>
+    <span class="fx-val" id="fxBar">Toca cualquier celda para ver completo y copiar; desliza la tabla horizontal o verticalmente.</span>
+    <button type="button" class="chip" onclick="copyFx()" style="padding:2px 8px">📋 Copiar</button>
+  </div>
+
+  <div class="xl-sheet-wrap">
+    <table class="xl-grid">
+      <thead>
+        <tr>
+          <th class="col-fix0" title="Marcar Realizada">✓</th>
+          <th class="col-fix1">Paso</th>
+          <th>Dirección</th><th>Código Cliente</th><th>Número Medidor</th><th>Cuenta</th><th>Tipo TdC</th><th>Deuda ($)</th><th>Barrio</th><th>Municipio</th><th>Ciclo</th><th>Grupo</th><th>Ciclo Trabajo</th><th>Código TdC</th><th>TdC Externo</th><th>Estado TdC</th><th>Historial Visitas (Reciente &gt; Antiguo)</th><th>Tipificación Histórica</th><th>Motivo Corte</th><th>Alerta Desenrutamiento</th><th>Blindaje Camioneta</th><th>Zona Peligrosa</th><th>Motivo Riesgo</th><th>Antigüedad (Días)</th><th>Correlativo</th><th>Criterio Asignación</th><th>Cuadrilla</th><th>Fecha Creación</th><th>GPS Google Maps</th><th>Latitud</th><th>Longitud</th><th>Manzana</th><th>Origen Ubicación</th>
+          <th>GPS / Maps</th>
+        </tr>
+      </thead>
+      <tbody id="gridBody"></tbody>
+    </table>
+  </div>
+
+  <footer class="xl-sheet-tab">
+    <span class="tab-pill">Consolidado (MOTO-SP-05)</span>
+    <span id="lblVisibleCount">15 filas · Desliza → para ver todas las columnas</span>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = "deltec_done_2027-01-02_MOTO-SP-05";
+const HEADERS = ["Dirección", "Código Cliente", "Número Medidor", "Cuenta", "Tipo TdC", "Deuda ($)", "Barrio", "Municipio", "Ciclo", "Grupo", "Ciclo Trabajo", "Código TdC", "TdC Externo", "Estado TdC", "Historial Visitas (Reciente > Antiguo)", "Tipificación Histórica", "Motivo Corte", "Alerta Desenrutamiento", "Blindaje Camioneta", "Zona Peligrosa", "Motivo Riesgo", "Antigüedad (Días)", "Correlativo", "Criterio Asignación", "Cuadrilla", "Fecha Creación", "GPS Google Maps", "Latitud", "Longitud", "Manzana", "Origen Ubicación"];
+const ROWS = [{"paso": 1, "no_asignada": false, "motivo_no_asignada": "", "is_recox": true, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "TV 63 G NO 21 A - 67", "cliente": "4057973", "medidor": "202508012632", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32792138,-74.399842", "cells": ["TV 63 G NO 21 A - 67", "4057973", "202508012632.0", "5057973", "Reconexión", "$0", "ACROPOLIS", "FUSAGASUGA", "19", "531", "Ciclo 2 CO-Reconexion Masiva", "1035500739", "333951092", "Pre-asignado", "411 [23/11] > 460 [23/07] > 420 [08/07] > 411 [18/06]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "DEUDA PENDIENTE", "CORRECTO", "False", "False", "", "0", "310", "Reconexión Efectiva (Corte previo 411 411 - SUSPENSIÒN EFECTIVA)", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.32792138", "-74.399842", "MSFSU55918", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 2, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "TV 63 E NO 21 A - 42", "cliente": "4057783", "medidor": "8198765", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32836612,-74.399526", "cells": ["TV 63 E NO 21 A - 42", "4057783", "8198765.0", "5057783", "Corte", "$585.255", "ACROPOLIS", "FUSAGASUGA", "19", "531", "Ciclo 5 CO- Recorte Masivo", "1035498711", "333947390", "Pre-asignado", "420 [12/09] > 420 [29/07] > 411 [08/07]", "REITERATIVO 420: SE ENCONTRÓ SUSPENDIDO (2x)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "29", "262", "El predio ya fue cortado y en 2 visitas recientes se constató 420 (Sigue suspendido). Asignar moto para toma de soporte y foto; libera cupo de camioneta.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.32836612", "-74.399526", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 3, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 25 NO 61 - 42", "cliente": "5047737", "medidor": "51338971", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32723067,-74.396237", "cells": ["CL 25 NO 61 - 42", "5047737", "51338971.0", "5610685", "Corte", "$16.952.918", "ACROPOLIS", "FUSAGASUGA", "19", "531", "Ciclo 5 CO- Recorte Masivo", "1035498769", "333946592", "Pre-asignado", "411 [12/12] > 411 [23/11] > 462 [10/07] > 411 [18/06]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "2", "7", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.32723067", "-74.396237", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 4, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CRA 49 N 21A-62 GRAN COLOMBIA", "cliente": "4060509", "medidor": "31111211", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32807626,-74.392524", "cells": ["CRA 49 N 21A-62 GRAN COLOMBIA", "4060509", "31111211.0", "5060509", "Corte", "$854.500", "ACROPOLIS", "FUSAGASUGA", "18", "531", "Ciclo 5 CO- Recorte Masivo", "1035498683", "333947382", "Pre-asignado", "411 [07/12] > 411 [18/11] > 460 [09/10] > 411 [09/10]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "2", "149", "Histórico con 4 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.32807626", "-74.392524", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 5, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 21 NO 47 - 12", "cliente": "4697597", "medidor": "399008", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32920083,-74.391677", "cells": ["CL 21 NO 47 - 12", "4697597", "399008.0", "5338933", "Corte", "$94.298", "ACROPOLIS", "FUSAGASUGA", "17", "533", "Ciclo 5 CO- Recorte Masivo", "1035498680", "333949897", "Pre-asignado", "411 [14/12]", "HISTORIAL REGULAR (411)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "1", "677", "Última visita registrada con resultado 411. Seguir criterio estándar de deuda/altura.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.32920083", "-74.391677", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 6, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 59 A NO 19 - 36 AP 301", "cliente": "4392897", "medidor": "22550255", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33110275,-74.394836", "cells": ["KR 59 A NO 19 - 36 AP 301", "4392897", "22550255.0", "5289109", "Corte", "$199.622", "ACROPOLIS", "FUSAGASUGA", "18", "531", "Ciclo 5 CO- Recorte Masivo", "1035498757", "333949884", "Pre-asignado", "411 [15/12] > 460 [19/11] > 411 [18/11]", "HISTORIAL REGULAR (411)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "1", "443", "Última visita registrada con resultado 411. Seguir criterio estándar de deuda/altura.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.33110275", "-74.394836", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 7, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ L CASA 64", "cliente": "2441188", "medidor": "849901", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.334175,-74.39426", "cells": ["MZ L CASA 64", "2441188", "849901.0", "2441188", "Corte", "$2.384.523", "CASCO URBANO", "FUSAGASUGA", "18", "532", "Ciclo 5 CO- Recorte Masivo", "1035498751", "333947361", "Pre-asignado", "411 [14/12] > 411 [20/11] > 411 [31/10] > 411 [09/10]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "28", "638", "Histórico con 5 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.3341927", "-74.394349", "MSFSU01", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 8, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "MZ L CASA 112", "cliente": "2441236", "medidor": "902186", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33422733,-74.392916", "cells": ["MZ L CASA 112", "2441236", "902186.0", "2441236", "Corte", "$1.212.604", "CASCO URBANO", "FUSAGASUGA", "18", "532", "Ciclo 5 CO- Recorte Masivo", "1035498780", "333947375", "Pre-asignado", "411 [14/12] > 411 [20/11] > 411 [31/10] > 411 [09/10]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "7", "684", "Histórico con 5 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.3342458", "-74.39292", "MSFSU01", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 9, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 22 NO 42 - 58", "cliente": "255294731", "medidor": "62494", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32914722,-74.386128", "cells": ["CL 22 NO 42 - 58", "255294731", "62494.0", "7698749", "Corte", "$36.799.321", "VILLA PATRICIA", "FUSAGASUGA", "17", "531", "Ciclo 6 CO-Recorte Masivo (deuda alta)", "1035498725", "333946589", "Pre-asignado", "420 [05/12] > 411 [15/10] > 420 [25/09] > 420 [31/08]", "REITERATIVO 420: SE ENCONTRÓ SUSPENDIDO (3x)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "51", "630", "El predio ya fue cortado y en 3 visitas recientes se constató 420 (Sigue suspendido). Asignar moto para toma de soporte y foto; libera cupo de camioneta.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.32914722", "-74.386128", "MSFSU54", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 10, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 22 NO 40 05 IN 02", "cliente": "4529300", "medidor": "12170640", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32927327,-74.385126", "cells": ["CL 22 NO 40 05 IN 02", "4529300", "12170640.0", "5312053", "Corte", "$2.848.081", "ACROPOLIS", "FUSAGASUGA", "17", "531", "Ciclo 5 CO- Recorte Masivo", "1035498740", "333947355", "Pre-asignado", "411 [10/12] > 411 [13/11] > nan [15/10] > nan [15/10]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "2", "640", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.32927327", "-74.385126", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 11, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "CL 23 NO 40 - 13", "cliente": "4055716", "medidor": "369901", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.3308209,-74.385296", "cells": ["CL 23 NO 40 - 13", "4055716", "369901.0", "5055716", "Corte", "$133.056", "ACROPOLIS", "FUSAGASUGA", "17", "531", "Ciclo 5 CO- Recorte Masivo", "1035498777", "333949894", "Pre-asignado", "411 [11/12] > 460 [17/11] > 411 [13/11] > 433 [13/06]", "CLIENTE AUTORECONECTADO (462 - FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "1", "563", "Cliente con antecedente de autoreconexión (462). Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.3308209", "-74.385296", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 12, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 39 NO 20 23 U SAN MARCOS", "cliente": "4058209", "medidor": "22543303", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32992163,-74.384", "cells": ["KR 39 NO 20 23 U SAN MARCOS", "4058209", "22543303.0", "5058209", "Corte", "$146.423", "ACROPOLIS", "FUSAGASUGA", "17", "531", "Ciclo 5 CO- Recorte Masivo", "1035498772", "333949891", "Pre-asignado", "411 [11/12] > 460 [13/11] > 411 [13/11] > 460 [14/10]", "HISTORIAL REGULAR (411)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "1", "431", "Última visita registrada con resultado 411. Seguir criterio estándar de deuda/altura.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.32992163", "-74.384", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 13, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "TV 11 NO 24 30 IN 4 TERESITA", "cliente": "4076171", "medidor": "23612439", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.33105668,-74.372715", "cells": ["TV 11 NO 24 30 IN 4 TERESITA", "4076171", "23612439.0", "5076171", "Corte", "$16.547.843", "ACROPOLIS", "FUSAGASUGA", "16", "531", "Ciclo 5 CO- Recorte Masivo", "1035498770", "333946593", "Pre-asignado", "418 [05/12] > 418 [12/11] > 418 [26/10] > 418 [04/09]", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "124", "250", "418-2: MEDIDOR INTERNO / CONJUNTO (ASIGNAR MOTO). Camioneta no sería efectiva por afectación a terceros o acceso cerrado. Asignar moto.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.33105668", "-74.372715", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 14, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": false, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "FCA NIKI MANILA II SECT VIA PLAN", "cliente": "4216348", "medidor": "32216", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.32661414,-74.372361", "cells": ["FCA NIKI MANILA II SECT VIA PLAN", "4216348", "32216.0", "5216348", "Corte", "$60.422", "CASCO URBANO", "FUSAGASUGA", "16", "531", "Ciclo 5 CO- Recorte Masivo", "1035498707", "333947408", "Pre-asignado", "411 [09/12] > 460 [14/09] > 411 [14/09]", "HISTORIAL REGULAR (411)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "1", "866", "Última visita registrada con resultado 411. Seguir criterio estándar de deuda/altura.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.32661414", "-74.372361", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}, {"paso": 15, "no_asignada": false, "motivo_no_asignada": "", "is_recox": false, "is_alert": true, "is_nueva": false, "coord_confianza": "VERIFICADA", "coord_alerta": "", "direccion": "KR 7 NO 27 A 30", "cliente": "4376947", "medidor": "13041", "has_gps": true, "maps_url": "https://www.google.com/maps?q=4.323614,-74.369608", "cells": ["KR 7 NO 27 A 30", "4376947", "13041.0", "5286253", "Corte", "$1.947.268", "CASCO URBANO", "FUSAGASUGA", "15", "532", "Ciclo 5 CO- Recorte Masivo", "1035498761", "333947366", "Pre-asignado", "411 [07/12] > 411 [14/11] > 411 [27/10] > 411 [07/10]", "CLIENTE REINCIDENTE AUTORECONECTADO (FRAUDE)", "VERIFICACIÓN DE LA SUSPENSIÓN POR DEUDA", "CORRECTO", "False", "False", "", "4", "464", "Histórico con 5 cortes y evidencia de autoreconexión. Informativo: la camioneta se reserva para Aseguramiento y Top Deuda.", "GUZMAN ERWIN CLEMENTE", "31/12/2026", "📍 Abrir GPS", "4.323578", "-74.369542", "MSFSU55", "MAESTRO COORDENADAS UNIFICADO"]}];
+let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+let curFilter = 'all';
+let selectedRowIdx = -1;
+let lastCellText = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._tTmr);
+  window._tTmr = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function copyText(txt) {
+  if (!txt) return;
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(txt).then(() => showToast('📋 Copiado: ' + txt)).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('📋 Copiado: ' + txt); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+
+function copyFx() {
+  if (lastCellText) copyText(lastCellText);
+}
+
+function toggleCompact() {
+  document.getElementById('xlApp').classList.toggle('compact');
+}
+
+function setFilter(f, btn) {
+  curFilter = f;
+  document.querySelectorAll('.xl-chips .chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRows();
+}
+
+function toggleDone(paso, ev) {
+  if (ev) ev.stopPropagation();
+  const k = String(paso);
+  if (doneMap[k]) delete doneMap[k]; else doneMap[k] = true;
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap));
+  renderRows();
+}
+
+function normStr(s) {
+  return (s || '').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function selectCell(rIdx, cIdx, val, label) {
+  selectedRowIdx = rIdx;
+  lastCellText = val || '';
+  document.getElementById('fxBar').textContent = `[${label}] ${val || '(vacío)'}`;
+  document.querySelectorAll('#gridBody tr').forEach(tr => tr.classList.toggle('row-selected', Number(tr.dataset.ridx) === rIdx));
+}
+
+function renderRows() {
+  const q = normStr(document.getElementById('qInput').value.trim());
+  const tbody = document.getElementById('gridBody');
+  let doneTotal = 0;
+  ROWS.forEach(r => { if (doneMap[String(r.paso)]) doneTotal++; });
+  document.getElementById('lblStats').textContent = `${doneTotal}/${ROWS.length} hechas`;
+
+  const html = [];
+  let vis = 0;
+  ROWS.forEach((r, rIdx) => {
+    const isDone = !!doneMap[String(r.paso)];
+    if (curFilter === 'noasig' && !r.no_asignada) return;
+    if (curFilter === 'cortes' && r.is_recox) return;
+    if (curFilter === 'recox' && !r.is_recox) return;
+    if (curFilter === 'pend' && isDone) return;
+    if (curFilter === 'done' && !isDone) return;
+    if (q) {
+      const hay = normStr(r.paso + ' ' + (r.motivo_no_asignada || '') + ' ' + r.cells.join(' '));
+      if (!hay.includes(q)) return;
+    }
+    vis++;
+    const cls = [
+      r.no_asignada ? 'row-no-asig' : (r.is_recox ? 'row-recox' : (r.is_alert ? 'row-alert' : '')),
+      isDone ? 'row-done' : '',
+      selectedRowIdx === rIdx ? 'row-selected' : ''
+    ].filter(Boolean).join(' ');
+
+    const tds = r.cells.map((v, cIdx) => {
+      const hLow = normStr(HEADERS[cIdx] || '');
+      let tdCls = '';
+      if (hLow.includes('deuda') || hLow.includes('saldo')) tdCls = 'td-num';
+      else if (hLow.includes('direccion')) tdCls = 'td-dir';
+      else if (hLow === 'paso' || hLow === 'ciclo' || hLow === 'grupo' || hLow.includes('medidor') || hLow.includes('cliente') || hLow.includes('cuenta')) tdCls = 'td-center';
+      const safeV = (v || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      let cellHtml = safeV;
+      if (hLow === 'estado despacho') {
+        cellHtml = r.no_asignada
+          ? `<span class="badge-no-asig">${safeV}</span>`
+          : `<span class="badge-ok-asig">${safeV || '✅ Asignada'}</span>`;
+      }
+      return `<td class="${tdCls}" onclick="selectCell(${rIdx}, ${cIdx}, this.textContent, HEADERS[${cIdx}])" ondblclick="copyText(this.textContent)">${cellHtml}</td>`;
+    }).join('');
+
+    const noAsigPillGps = r.no_asignada ? '<span class="badge-no-asig" style="margin-right:4px" title="Orden NO ASIGNADA: Posible motivo anulada o ya ejecutada">🚫 No Asignada</span>' : '';
+    html.push(`<tr class="${cls}" data-ridx="${rIdx}">
+      <td class="col-fix0"><button type="button" class="done-btn ${isDone ? 'on' : ''}" onclick="toggleDone(${JSON.stringify(r.paso)}, event)">${isDone ? '✓' : ''}</button></td>
+      <td class="col-fix1" onclick="selectCell(${rIdx}, -1, 'Paso #${r.paso} · ' + ROWS[${rIdx}].direccion, 'Paso')">#${r.paso}</td>
+      ${tds}
+      <td class="td-center">${noAsigPillGps}${r.is_nueva
+        ? `<a class="gps-link warn" href="${r.maps_url}" target="_blank" rel="noopener" title="GPS Cuenta nueva: Búsqueda por dirección e instalaciones">🆕 Cuenta nueva · Dir./Inst.</a>`
+        : `<a class="gps-link ${(r.has_gps && r.coord_confianza !== 'REVISAR') ? '' : 'warn'}" href="${r.maps_url}" target="_blank" rel="noopener" title="${(r.coord_alerta || '').replace(/"/g, '&quot;')}">${r.has_gps ? (r.coord_confianza === 'REVISAR' ? '⚠️ Revisar GPS' : '🧭 Maps') : '⚠️ No fiable · Dir.'}</a>`}</td>
+    </tr>`);
+  });
+
+  tbody.innerHTML = html.join('') || '<tr><td colspan="30" style="padding:22px;text-align:center;color:#64748b">Sin órdenes para el filtro actual.</td></tr>';
+  document.getElementById('lblVisibleCount').textContent = `${vis}/${ROWS.length} órdenes visibles · Toca celda para ver / doble toque copia`;
+}
+
+renderRows();
+</script>
+</body>
+</html>
